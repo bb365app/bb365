@@ -1,75 +1,66 @@
 {
- "updated": "2026-11-26T16:12:13Z",
+ "updated": "2026-12-01T20:04:55Z",
  "items": [
   {
-   "t": "Sam Sulek Reveals Physique Goals for 2027, Eyes ‘Ramon Dino-Ish’ Look",
-   "url": "https://fitnessvolt.com/sam-sulek-reveals-2027-physique-goals/",
+   "t": "Arnold Schwarzenegger Reveals If Hard Cardio Workouts Burn Fat For Hours Afterward",
+   "url": "https://fitnessvolt.com/arnold-schwarzenegger-talks-hard-cardio-and-fat-burn/",
    "src": "Fitness Volt",
-   "date": "Nov 25, 2026",
-   "ts": 1795638184,
-   "ic": "news",
-   "kind": "news"
-  },
-  {
-   "t": "Jeff Cavaliere Breaks Down 10 Exercise Mistakes Holding Back Your Gains",
-   "url": "https://fitnessvolt.com/jeff-cavaliere-shares-10-exercises-mistakes-to-fix/",
-   "src": "Fitness Volt",
-   "date": "Nov 25, 2026",
-   "ts": 1795630712,
+   "date": "Dec 1, 2026",
+   "ts": 1796149946,
    "ic": "dumbbell",
    "kind": "news"
   },
   {
-   "t": "Bodybuilding Legend Jay Cutler Uses Pyramid Sets to Build 3D Delts at 53",
-   "url": "https://fitnessvolt.com/jay-cutler-3d-delt-workout-at-53/",
+   "t": "Natalia Coelho Fires Back at PMMA Accusations, Releases MRI of Legs; Sarah Villegas Issues Response",
+   "url": "https://fitnessvolt.com/natalia-coelho-reacts-to-pmma-accusations-and-sarah-villegas-responds/",
    "src": "Fitness Volt",
-   "date": "Nov 25, 2026",
-   "ts": 1795623337,
+   "date": "Dec 1, 2026",
+   "ts": 1796141649,
+   "ic": "bolt",
+   "kind": "drama"
+  },
+  {
+   "t": "Blessing Awodibu Wins the 2026 Big Man Weekend Pro in Spain—Earns His Spot at 2027 Olympia",
+   "url": "https://www.muscleandfitness.com/flexonline/flex-news/blessing-awodibu-wins-the-2026-big-man-weekend-pro-in-spain-earns-his-spot-at-2027-olympia/",
+   "src": "Muscle & Fitness",
+   "date": "Dec 1, 2026",
+   "ts": 1796126092,
+   "ic": "trophy",
+   "kind": "result"
+  },
+  {
+   "t": "Samson Dauda and Tristyn Lee Team Up for Brutal Superset Back Workout Ahead of 2027 Arnold Classic",
+   "url": "https://fitnessvolt.com/samson-dauda-and-tristyn-lee-back-workout/",
+   "src": "Fitness Volt",
+   "date": "Nov 30, 2026",
+   "ts": 1796079185,
    "ic": "dumbbell",
    "kind": "news"
   },
   {
-   "t": "30-Year-Old Iraqi Bodybuilder Sajad Jawad Passes Away 3 Days After Winning Contest",
-   "url": "https://fitnessvolt.com/sajad-jawad-obituary/",
+   "t": "Nick Walker Bulldozes Insane Leg Day Workout 14 Weeks Out from the 2027 Arnold Classic",
+   "url": "https://fitnessvolt.com/nick-walker-leg-day-2027-arnold-classic-2/",
    "src": "Fitness Volt",
-   "date": "Nov 24, 2026",
-   "ts": 1795550354,
-   "ic": "trophy",
+   "date": "Nov 30, 2026",
+   "ts": 1796061771,
+   "ic": "dumbbell",
    "kind": "news"
   },
   {
-   "t": "Arnold Schwarzenegger Reveals If Liquid Creatine Is Superior to Powder",
-   "url": "https://fitnessvolt.com/arnold-schwarzenegger-talks-liquid-creatine-vs-powder/",
+   "t": "Jay Cutler Explains Why He Never Does Forced Reps",
+   "url": "https://fitnessvolt.com/jay-cutler-talks-forced-reps/",
    "src": "Fitness Volt",
-   "date": "Nov 24, 2026",
-   "ts": 1795544497,
-   "ic": "news",
+   "date": "Nov 30, 2026",
+   "ts": 1796055458,
+   "ic": "dumbbell",
    "kind": "news"
   },
   {
-   "t": "Bodybuilder Iain Valliere Announces Comeback; To Compete at 2026 Bigman Weekend Championships Pro Show This Weekend",
-   "url": "https://fitnessvolt.com/iain-valliere-announces-comeback/",
-   "src": "Fitness Volt",
-   "date": "Nov 24, 2026",
-   "ts": 1795536640,
-   "ic": "trophy",
-   "kind": "news"
-  },
-  {
-   "t": "Wesley Vissers Reveals the 3 Moves He’s Using to Build a Massive Chest for the 2027 Arnold Classic",
-   "url": "https://fitnessvolt.com/wesley-vissers-3-chest-moves-for-2027-arnold-classic/",
-   "src": "Fitness Volt",
-   "date": "Nov 23, 2026",
-   "ts": 1795464908,
-   "ic": "news",
-   "kind": "news"
-  },
-  {
-   "t": "300-Lb Urs Kalecinski Reveals 2027 Contest Plans, Smashes Back Training With Dorian Yates",
-   "url": "https://fitnessvolt.com/urs-kalecinski-contest-plans-and-trains-back-with-dorian-yates/",
-   "src": "Fitness Volt",
-   "date": "Nov 23, 2026",
-   "ts": 1795459001,
+   "t": "Why ‘Cindy’ Helped Walker Scobell’s Training Work Like Magic",
+   "url": "https://www.muscleandfitness.com/athletes-celebrities/pro-tips/why-cindy-helped-walker-scobells-training-work-like-magic/",
+   "src": "Muscle & Fitness",
+   "date": "Nov 30, 2026",
+   "ts": 1796035946,
    "ic": "dumbbell",
    "kind": "news"
   },
@@ -106,24 +97,6 @@
    "src": "Muscle & Fitness",
    "date": "Nov 20, 2026",
    "ts": 1795175219,
-   "ic": "news",
-   "kind": "news"
-  },
-  {
-   "t": "Nick Walker Shares His Pre-Arnold Classic Upper-Body Workout",
-   "url": "https://www.muscleandfitness.com/workouts/workout-routines/nick-walker-shares-his-pre-arnold-classic-upper-body-workout/",
-   "src": "Muscle & Fitness",
-   "date": "Nov 19, 2026",
-   "ts": 1795087318,
-   "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
-   "t": "How Reverse-Grip Lat Pulldowns Helped Jay Cutler Build an Even Wider Back",
-   "url": "https://www.muscleandfitness.com/flexonline/training/how-reverse-grip-lat-pulldowns-helped-jay-cutler-build-an-even-wider-back/",
-   "src": "Muscle & Fitness",
-   "date": "Nov 19, 2026",
-   "ts": 1795086901,
    "ic": "news",
    "kind": "news"
   }
