@@ -597,6 +597,7 @@ const POLL = [["Karim Nasser", 38], ["Marcus Hale", 31], ["Viktor Lang", 19], ["
 const TOOLS = [
   { id: "coach", name: "Smart coach", sub: "Your weekly plan built from your goal and level", icon: "bolt", img: "tl_coach" },
   { id: "nutrition", name: "Nutrition calculator", sub: "Daily calories, protein, carbs and fat for your goal", icon: "fork", img: "tl_nutrition" },
+  { id: "food", name: "Food calculator", sub: "Calories and protein in what you eat today", icon: "fork", img: "tl_nutrition" },
   { id: "studies", name: "Recent studies", sub: "Research in plain language, with links", icon: "flask", img: "tl_studies" },
   { id: "facts", name: "Bodybuilding facts", sub: "History, science and nutrition", icon: "bulb", img: "tl_facts" },
   { id: "prep", name: "Prep planner", sub: "Show countdown and weight checkpoints", icon: "calendar", img: "tl_prep" },
@@ -657,10 +658,10 @@ const S = {
   body: Object.assign({ age: "", weight: "", height: "", bf: "", act: "1.55", goal: "1" }, saved.body || {}, { sex: "m" }),
   wk: { prog: "coach", day: (new Date().getDay() + 6) % 7, done: saved.wkdone || {} }, fact: 0, factCat: "all", meals: 4,
   prep: Object.assign({ date: "", weight: "", stage: "" }, saved.prep || {}), log: Array.isArray(saved.log) ? saved.log : [], org: saved.org || {}, orgF: "all",
-  tickets: (Array.isArray(saved.tickets) ? saved.tickets : []).filter((t) => t && EV(t.event)), lang: saved.lang === "ar" ? "ar" : "en", coach: Object.assign({ goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [] }, saved.coach || {}), coachPlan: saved.coachPlan || null, photos: Array.isArray(saved.photos) ? saved.photos : [], groups: saved.groups || null, picks: saved.picks && typeof saved.picks === "object" ? saved.picks : {}, rp: saved.rp && typeof saved.rp === "object" ? saved.rp : {}, predOut: !!saved.predOut, seen: saved.seen || {}, tk: null, tkFresh: null, rankDiv: "open",
+  tickets: (Array.isArray(saved.tickets) ? saved.tickets : []).filter((t) => t && EV(t.event)), lang: saved.lang === "ar" ? "ar" : "en", coach: Object.assign({ goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [] }, saved.coach || {}), coachPlan: saved.coachPlan || null, photos: Array.isArray(saved.photos) ? saved.photos : [], groups: saved.groups || null, picks: saved.picks && typeof saved.picks === "object" ? saved.picks : {}, rp: saved.rp && typeof saved.rp === "object" ? saved.rp : {}, food: saved.food && typeof saved.food === "object" && saved.food.items ? saved.food : { day: "", items: {} }, fq: { q: "" }, predOut: !!saved.predOut, seen: saved.seen || {}, tk: null, tkFresh: null, rankDiv: "open",
   orm: { w: "", r: "" }, fat: { neck: "", waist: "", hip: "" }, logIn: { w: "", d: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10) }, s: { q: "" }
 };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ langSet: S.langSet, user: S.user, acct: S.acct, suDone: S.suDone, country: S.country, countryManual: S.countryManual, soonN: S.soonN, regs: S.regs, follow: S.follow, subs: S.subs, body: S.body, wkdone: S.wk.done, prep: S.prep, log: S.log, org: S.org, tickets: S.tickets, seen: S.seen, lang: S.lang, coach: S.coach, coachPlan: S.coachPlan, photos: S.photos, groups: S.groups, picks: S.picks, rp: S.rp, predOut: S.predOut, remind: S.remind })); } catch (e) {} };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ langSet: S.langSet, user: S.user, acct: S.acct, suDone: S.suDone, country: S.country, countryManual: S.countryManual, soonN: S.soonN, regs: S.regs, follow: S.follow, subs: S.subs, body: S.body, wkdone: S.wk.done, prep: S.prep, log: S.log, org: S.org, tickets: S.tickets, seen: S.seen, lang: S.lang, coach: S.coach, coachPlan: S.coachPlan, photos: S.photos, groups: S.groups, picks: S.picks, rp: S.rp, food: S.food, predOut: S.predOut, remind: S.remind })); } catch (e) {} };
 const spotsTaken = (e) => e.taken + S.regs.filter((r) => r.event === e.id).length;
 const newReg = (eventId) => ({ event: eventId, step: 1, busy: false, pay: "knet", photo: null, errors: {},
   data: { category: "", name: "", dob: "", nat: "Kuwait", phone: "", email: "", height: "", weight: "", club: "Independent", ig: "", rules: false, fit: false } });
@@ -1219,6 +1220,41 @@ SCREENS.tools = () => `
     ${TOOLS_LAYOUT === "featured" ? `<div class="sec">${toolTile(TOOLS[0], true)}</div><div class="sec"><div class="tgrid">${TOOLS.slice(1).map((t) => toolTile(t)).join("")}</div></div>`
       : `<div class="sec"><div class="tgrid">${TOOLS.map((t) => toolTile(t)).join("")}</div></div>`}
   </div>${tabbar("tools")}`;
+/* Food calculator: what you ate today, from foods.json (per 100 g; USDA FoodData Central for everyday foods, official Gulf tables for Gulf dishes).
+   The day's list stays on this phone and starts over each new day. */
+let FOODS = null;
+const foodToday = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const loadFoods = () => { if (FOODS || !/^https?:$/.test(location.protocol)) return; FOODS = [];
+  fetch("foods.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((j) => { if (j && Array.isArray(j.foods)) { FOODS = j.foods.filter((f) => f && f.id && f.per100 && f.g > 0); if (route()[0] === "food") render(true); } }).catch(() => {}); };
+const foodName = (f) => (S.lang === "ar" ? f.ar : f.en) || f.en;
+const foodServ = (f) => { const k = f.g / 100; return { kcal: f.per100.kcal * k, p: f.per100.p * k, c: f.per100.c * k, f: f.per100.f * k }; };
+SCREENS.food = () => {
+  loadFoods(); if (S.food.day !== foodToday()) S.food = { day: foodToday(), items: {} };
+  const list = (FOODS || []); const byId = Object.fromEntries(list.map((f) => [f.id, f]));
+  const eaten = Object.entries(S.food.items).filter(([id, q]) => byId[id] && q > 0);
+  const tot = eaten.reduce((t, [id, q]) => { const v = foodServ(byId[id]); return { kcal: t.kcal + v.kcal * q, p: t.p + v.p * q, c: t.c + v.c * q, f: t.f + v.f * q }; }, { kcal: 0, p: 0, c: 0, f: 0 });
+  const st = bodyStats(); const g = S.body.goal; const goalK = st ? st.tdee * parseFloat(g) : 0, goalP = st ? st.w * PROT[g] : 0;
+  const bar = (v, max) => max ? `<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100, Math.round(v / max * 100))}%"></i></div>` : "";
+  return `
+  <div class="scroll view-in">${toolHead("Food calculator")}
+    <div class="sec" style="gap:14px"><p class="muted" style="line-height:1.5">Add what you ate today. It adds up your calories, protein, carbs and fat.</p>
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div class="row" style="justify-content:space-between"><b>Today</b>${eaten.length ? `<button class="btn line sm" data-act="foodReset">${ic("refresh", 16)} Start over</button>` : ""}</div>
+        <div class="two"><div class="fact"><span>Calories</span><b class="disp num" style="font-size:32px;color:var(--gold-2)">${rnd(tot.kcal)}</b>${goalK ? `<span><span>Target</span> ${rnd(goalK)}</span>${bar(tot.kcal, goalK)}` : ""}</div>
+          <div class="fact"><span>Protein</span><b class="disp num" style="font-size:32px;color:var(--gold-2)">${rnd(tot.p)} g</b>${goalP ? `<span><span>Target</span> ${rnd(goalP)} g</span>${bar(tot.p, goalP)}` : ""}</div></div>
+        <div class="two"><div class="fact"><span>Carbs</span><b class="num">${rnd(tot.c)} g</b></div><div class="fact"><span>Fat</span><b class="num">${rnd(tot.f)} g</b></div></div>
+        ${goalK ? "" : `<a href="#nutrition" class="link" style="min-height:0">Set your target in the Nutrition calculator</a>`}
+        ${eaten.map(([id, n]) => { const f = byId[id], v = foodServ(f); return `<div class="rowcard"><div style="flex:1;min-width:0"><b data-keep dir="auto">${esc(foodName(f))}</b><div class="muted" style="font-size:12px;margin-top:2px"><span>${n}</span> × <span data-keep>${esc(S.lang === "ar" ? f.sar : f.sen)}</span> · <span>${rnd(v.kcal * n)} kcal</span></div></div><button class="ibtn" aria-label="Less" data-act="foodDec" data-v="${id}">−</button><button class="ibtn" aria-label="More" data-act="foodAdd" data-v="${id}">+</button></div>`; }).join("")}
+      </div>
+      <input class="input" type="search" placeholder="${S.lang === "ar" ? "دوّر على أكلة..." : "Search a food..."}" value="${esc(S.fq.q)}" data-g="fq.q" id="food-q" aria-label="Search a food">
+      ${FOODS === null || (FOODS && !FOODS.length && /^https?:$/.test(location.protocol)) ? `<div class="card" style="padding:18px;color:#C9C9D1">Loading foods…</div>` : ""}
+      <div id="g-out" data-o="food" style="display:flex;flex-direction:column;gap:8px">${GOUT.food()}</div>
+      <p class="note" style="padding:0">Numbers per 100 g from USDA FoodData Central, worked out for each serving. Gulf dishes are added from official Gulf food tables.</p>${xl("https://fdc.nal.usda.gov/", "USDA FoodData Central")}
+    </div>
+  </div>${tabbar("tools")}`;
+};
+
+
 SCREENS.nutrition = () => `
   <div class="scroll view-in">${toolHead("Nutrition calculator")}
     <div class="sec" style="gap:18px"><p class="muted" style="line-height:1.5">Get your daily calories and macros for your goal.</p>${bodyForm(true)}<div id="calc-out" data-kind="nutrition" aria-live="polite" style="display:flex;flex-direction:column;gap:18px">${bodyOut("nutrition")}</div></div>
@@ -1272,6 +1308,9 @@ const fEmpty = (t) => `<div class="card" style="padding:18px;line-height:1.55;co
 const fNote = (t) => `<p class="note" style="padding:0">${t}</p>`;
 const bigStat = (l, v, sub) => `<div class="fact" style="align-items:flex-start"><span>${l}</span><b class="disp num" style="font-size:30px;line-height:1">${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
 const GOUT = {};
+// the food list, redrawn as you type in the search box
+GOUT.food = () => { const q = S.fq.q.trim().toLowerCase(); return (FOODS || []).filter((f) => !q || (f.ar + " " + f.en).toLowerCase().includes(q)).map((f) => { const v = foodServ(f);
+  return `<div class="rowcard"><div style="flex:1;min-width:0"><b data-keep dir="auto">${esc(foodName(f))}</b><div class="muted" style="font-size:12px;margin-top:2px"><span data-keep>${esc(S.lang === "ar" ? f.sar : f.sen)}</span> · <span>${rnd(v.kcal)} kcal</span> · <span>${rnd(v.p)} g</span> <span>protein</span></div></div><button class="ibtn" aria-label="Add" data-act="foodAdd" data-v="${f.id}" style="color:var(--gold-2)">+</button></div>`; }).join("") || `<div class="card" style="padding:16px;color:#C9C9D1">${esc(S.lang === "ar" ? "ما لقينا هالأكلة." : "No food found.")}</div>`; };
 const wkOut = (k) => (k === 1 ? "1 week out" : k + " weeks out");
 const stOf = (r) => r.status || "pending";
 const stChip = (s, short) => s === "approved" ? `<span class="chip ok">Approved</span>` : s === "rejected" ? `<span class="chip live">Rejected</span>` : `<span class="chip gold">${short ? "Pending" : "Pending review"}</span>`;
@@ -2220,6 +2259,11 @@ Object.assign(ACT, {
 });
 
 
+Object.assign(ACT, {
+  foodAdd: (id) => { if (S.food.day !== foodToday()) S.food = { day: foodToday(), items: {} }; S.food.items[id] = (S.food.items[id] || 0) + 1; persist(); },
+  foodDec: (id) => { const n = (S.food.items[id] || 0) - 1; if (n > 0) S.food.items[id] = n; else delete S.food.items[id]; persist(); },
+  foodReset: () => { S.food = { day: foodToday(), items: {} }; persist(); }
+});
 /* ============ Gold share cards: a 1080x1920 story picture drawn on the phone, shared to WhatsApp / Instagram ============ */
 const SITE = "bb365app.github.io/bb365";
 const cardTx = (en) => (S.lang === "ar" ? T(en) : en);
@@ -3059,7 +3103,9 @@ Object.assign(AR, {
   "Predictions are completely free: no entry fee, no betting and no cash prizes.": "التوقعات مجانية بالكامل: بدون رسوم دخول، ولا رهان، ولا جوائز مالية."
 });
 Object.assign(AR, {
-  "Athletes with results": "لاعبين عندهم نتايج", "Share card": "شارك البطاقة", "Share my picks": "شارك توقعاتي", "Share my points": "شارك نقاطي", "My picks": "توقعاتي", "My points": "نقاطي",
+  "Athletes with results": "لاعبين عندهم نتايج", "Food calculator": "حاسبة الأكل", "Calories and protein in what you eat today": "سعرات وبروتين أكلك اليوم", "Today": "اليوم", "Calories": "السعرات", "Target": "الهدف", "Carbs": "الكارب", "Fat": "الدهون", "protein": "بروتين", "Start over": "من جديد", "Loading foods…": "قاعد أحمّل الأكلات…",
+  "Add what you ate today. It adds up your calories, protein, carbs and fat.": "ضيف اللي أكلته اليوم، ويجمع لك السعرات والبروتين والكارب والدهون.", "Set your target in the Nutrition calculator": "حدد هدفك في حاسبة التغذية",
+  "Numbers per 100 g from USDA FoodData Central, worked out for each serving. Gulf dishes are added from official Gulf food tables.": "الأرقام لكل 100 غرام من قاعدة USDA الأمريكية، ومحسوبة لكل حصة. الأكل الخليجي ينضاف من جداول الأغذية الخليجية الرسمية.", "Share card": "شارك البطاقة", "Share my picks": "شارك توقعاتي", "Share my points": "شارك نقاطي", "My picks": "توقعاتي", "My points": "نقاطي",
   "Making your card…": "قاعد أسوي بطاقتك…", "Full pro record on BB365": "سجله الكامل على BB365", "Pick yours on BB365": "توقّع معي على BB365", "Can you beat my score?": "تقدر تغلبني؟",
   "Save picture": "احفظ الصورة", "Close": "سكّر", "Press and hold the picture to save it, then share it on WhatsApp or Instagram.": "اضغط على الصورة مطولاً عشان تحفظها، وبعدين نزلها بالواتساب أو الإنستقرام.", "Real round": "الجولة الحقيقية", "Open": "مفتوحة", "Locked": "مقفلة", "Pro wins": "فوز احترافي", "Official result": "النتيجة الرسمية", "Picks are closed.": "التوقعات تسكرت.",
   "Pick the top 3 from the official competitor list. Picks close when the show day starts.": "اختار أول 3 من قائمة المشاركين الرسمية. التوقعات تتسكر أول ما يبدا يوم البطولة.",
