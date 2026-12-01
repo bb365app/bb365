@@ -84,7 +84,7 @@ img{display:block}
 .tile .ico{width:44px;height:44px;border-radius:14px;background:rgba(214,176,76,.14);color:var(--gold);display:flex;align-items:center;justify-content:center}
 
 /* tab bar */
-.tabbar{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:rgba(17,17,19,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(17,17,19,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:10px;font-weight:600;color:#8D8D96}
 .tabbar a.on{color:var(--gold)}
 .tabbar a.on::before{content:"";position:absolute;top:-7px;width:28px;height:3px;border-radius:2px;background:var(--gold)}
@@ -103,6 +103,9 @@ img{display:block}
 .seg button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--s2);color:#DADAE0;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1A1405}
 .cta{flex:none;display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(17,17,19,.98);border-top:1px solid var(--line)}
+.card-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+.card-box{width:min(380px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:14px;color:var(--text)}
+.card-box img{width:100%;border-radius:12px;display:block}.card-box p{margin:0;font-size:13px;line-height:1.5;color:#C9C9D1;text-align:center}
 .rowcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--s2);border:1px solid var(--line)}
 .medal{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-weight:700}
 
@@ -390,11 +393,11 @@ button.link{background:none;border:0;padding:0}
 .tile2{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#141210,#0d0c0b);border:1px solid #2a2418;transition:transform .15s,border-color .2s}
 .tile2:active{transform:scale(.98)}.tile2:hover{border-color:#4a3c16}
 .tart{display:block;height:112px;overflow:hidden;border-bottom:1px solid #221d12}
-.tart img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.3);transform-origin:center 35%}
+.tart img{width:100%;height:100%;object-fit:cover;object-position:center}
 .ttxt{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;min-width:0}
 .ttxt b{font-size:15px;line-height:1.25;color:var(--text)}
 .ttxt span{font-size:12px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tile2.big .tart{height:190px}.tile2.big .tart img{transform:scale(1.15)}
+.tile2.big .tart{height:190px}
 .tile2.big .ttxt{padding:16px 18px 18px}.tile2.big .ttxt b{font-family:var(--display);font-size:28px;text-transform:uppercase;letter-spacing:.02em}.tile2.big .ttxt span{font-size:13px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -478,7 +481,7 @@ const figure = () => `<svg viewBox="60 20 280 260" preserveAspectRatio="xMidYMax
 /* ============ photos (embedded) ============ */
 const IMG = {
   splash: "__IMG_splash_art__", ev1: "__IMG_ev1_gold__", ev2: "__IMG_ev2_gold__", ev3: "__IMG_ev3_gold__", ev4: "__IMG_ev4_gold__", ev5: "__IMG_ev5_gold__",
-  cv_gulfcrown: "__IMG_cv_gulfcrown__", cv_riyadh: "__IMG_cv_riyadh__", cv_arabian: "__IMG_cv_arabian__", cv_gulfpro: "__IMG_cv_gulfpro__", cv_royalcup: "__IMG_cv_royalcup__", cv_empire: "__IMG_cv_empire__", cv_kwpro26: "__IMG_cv_kwpro26__", cv_saudipro: "__IMG_cv_saudipro__", cv_arnold27: "__IMG_cv_arnold27__", cv_arnolduk27: "__IMG_cv_arnolduk27__", cv_olympia26: "__IMG_cv_olympia26__", cv_spain: "__IMG_cv_spain__", cv_hangzhou: "__IMG_cv_hangzhou__", cv_taiwan: "__IMG_cv_taiwan__", cv_safrica: "__IMG_cv_safrica__", cv_austria: "__IMG_cv_austria__", cv_beijing: "__IMG_cv_beijing__", cv_argentina: "__IMG_cv_argentina__", cv_mumbai: "__IMG_cv_mumbai__", cv_generic: "__IMG_cv_generic__", tl_coach: "__IMG_tl_coach__", tl_nutrition: "__IMG_tl_nutrition__", tl_studies: "__IMG_tl_studies__", tl_facts: "__IMG_tl_facts__", tl_prep: "__IMG_tl_prep__", tl_progress: "__IMG_tl_progress__", tl_onerm: "__IMG_tl_onerm__", tl_bodyfat: "__IMG_tl_bodyfat__",
+  cv_gulfcrown: "__IMG_cv_gulfcrown__", cv_riyadh: "__IMG_cv_riyadh__", cv_arabian: "__IMG_cv_arabian__", cv_gulfpro: "__IMG_cv_gulfpro__", cv_royalcup: "__IMG_cv_royalcup__", cv_empire: "__IMG_cv_empire__", cv_kwpro26: "__IMG_cv_kwpro26__", cv_saudipro: "__IMG_cv_saudipro__", cv_arnold27: "__IMG_cv_arnold27__", cv_arnolduk27: "__IMG_cv_arnolduk27__", cv_olympia26: "__IMG_cv_olympia26__", cv_spain: "__IMG_cv_spain__", cv_hangzhou: "__IMG_cv_hangzhou__", cv_taiwan: "__IMG_cv_taiwan__", cv_safrica: "__IMG_cv_safrica__", cv_austria: "__IMG_cv_austria__", cv_beijing: "__IMG_cv_beijing__", cv_argentina: "__IMG_cv_argentina__", cv_mumbai: "__IMG_cv_mumbai__", cv_generic: "__IMG_cv_generic__", tl_coach: "__IMG_tl_coach__", tl_nutrition: "__IMG_tl_nutrition__", tl_studies: "__IMG_tl_studies__", tl_facts: "__IMG_tl_facts__", tl_prep: "__IMG_tl_prep__", tl_progress: "__IMG_tl_progress__", tl_onerm: "__IMG_tl_onerm__", tl_bodyfat: "__IMG_tl_bodyfat__", tl_food: "__IMG_tl_food__",
   ath_karim: "__IMG_ath_karim__", ath_marcus: "__IMG_ath_marcus__", ath_cover: "__IMG_ath_cover__",
   club_shpooov: "__IMG_club_shpooov__", club_oxygen: "__IMG_club_oxygen__",
   prod_snickers: "__IMG_prod_snickers__", prod_critical: "__IMG_prod_critical__"
@@ -594,6 +597,7 @@ const POLL = [["Karim Nasser", 38], ["Marcus Hale", 31], ["Viktor Lang", 19], ["
 const TOOLS = [
   { id: "coach", name: "Smart coach", sub: "Your weekly plan built from your goal and level", icon: "bolt", img: "tl_coach" },
   { id: "nutrition", name: "Nutrition calculator", sub: "Daily calories, protein, carbs and fat for your goal", icon: "fork", img: "tl_nutrition" },
+  { id: "food", name: "Food calculator", sub: "Calories and protein in what you eat today", icon: "fork", img: "tl_food" },
   { id: "studies", name: "Recent studies", sub: "Research in plain language, with links", icon: "flask", img: "tl_studies" },
   { id: "facts", name: "Bodybuilding facts", sub: "History, science and nutrition", icon: "bulb", img: "tl_facts" },
   { id: "prep", name: "Prep planner", sub: "Show countdown and weight checkpoints", icon: "calendar", img: "tl_prep" },
@@ -654,10 +658,10 @@ const S = {
   body: Object.assign({ age: "", weight: "", height: "", bf: "", act: "1.55", goal: "1" }, saved.body || {}, { sex: "m" }),
   wk: { prog: "coach", day: (new Date().getDay() + 6) % 7, done: saved.wkdone || {} }, fact: 0, factCat: "all", meals: 4,
   prep: Object.assign({ date: "", weight: "", stage: "" }, saved.prep || {}), log: Array.isArray(saved.log) ? saved.log : [], org: saved.org || {}, orgF: "all",
-  tickets: (Array.isArray(saved.tickets) ? saved.tickets : []).filter((t) => t && EV(t.event)), lang: saved.lang === "ar" ? "ar" : "en", coach: Object.assign({ goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [] }, saved.coach || {}), coachPlan: saved.coachPlan || null, photos: Array.isArray(saved.photos) ? saved.photos : [], groups: saved.groups || null, picks: saved.picks && typeof saved.picks === "object" ? saved.picks : {}, rp: saved.rp && typeof saved.rp === "object" ? saved.rp : {}, predOut: !!saved.predOut, seen: saved.seen || {}, tk: null, tkFresh: null, rankDiv: "open",
+  tickets: (Array.isArray(saved.tickets) ? saved.tickets : []).filter((t) => t && EV(t.event)), lang: saved.lang === "ar" ? "ar" : "en", coach: Object.assign({ goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [] }, saved.coach || {}), coachPlan: saved.coachPlan || null, photos: Array.isArray(saved.photos) ? saved.photos : [], groups: saved.groups || null, picks: saved.picks && typeof saved.picks === "object" ? saved.picks : {}, rp: saved.rp && typeof saved.rp === "object" ? saved.rp : {}, food: saved.food && typeof saved.food === "object" && saved.food.items && saved.food.v === 2 ? saved.food : { v: 2, day: "", items: {} }, fq: { q: "" }, predOut: !!saved.predOut, seen: saved.seen || {}, tk: null, tkFresh: null, rankDiv: "open",
   orm: { w: "", r: "" }, fat: { neck: "", waist: "", hip: "" }, logIn: { w: "", d: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10) }, s: { q: "" }
 };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ langSet: S.langSet, user: S.user, acct: S.acct, suDone: S.suDone, country: S.country, countryManual: S.countryManual, soonN: S.soonN, regs: S.regs, follow: S.follow, subs: S.subs, body: S.body, wkdone: S.wk.done, prep: S.prep, log: S.log, org: S.org, tickets: S.tickets, seen: S.seen, lang: S.lang, coach: S.coach, coachPlan: S.coachPlan, photos: S.photos, groups: S.groups, picks: S.picks, rp: S.rp, predOut: S.predOut, remind: S.remind })); } catch (e) {} };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ langSet: S.langSet, user: S.user, acct: S.acct, suDone: S.suDone, country: S.country, countryManual: S.countryManual, soonN: S.soonN, regs: S.regs, follow: S.follow, subs: S.subs, body: S.body, wkdone: S.wk.done, prep: S.prep, log: S.log, org: S.org, tickets: S.tickets, seen: S.seen, lang: S.lang, coach: S.coach, coachPlan: S.coachPlan, photos: S.photos, groups: S.groups, picks: S.picks, rp: S.rp, food: S.food, predOut: S.predOut, remind: S.remind })); } catch (e) {} };
 const spotsTaken = (e) => e.taken + S.regs.filter((r) => r.event === e.id).length;
 const newReg = (eventId) => ({ event: eventId, step: 1, busy: false, pay: "knet", photo: null, errors: {},
   data: { category: "", name: "", dob: "", nat: "Kuwait", phone: "", email: "", height: "", weight: "", club: "Independent", ig: "", rules: false, fit: false } });
@@ -681,7 +685,7 @@ const athCard = (a, h, w) => `
     <div class="pc-body"><div class="pc-title" dir="auto" style="font-size:24px">${esc(a.name)}</div>
       <div class="pc-sub"><span dir="auto">${esc(a.handle)}</span></div></div>
   </a>`;
-const tabbar = (a) => `<nav class="tabbar" aria-label="Main">${[["home", "Home", "home"], ["events", "Events", "trophy"], ["clubs", "Clubs", "dumbbell"], ["tools", "Tools", "calc"], ["shop", "Shop", "bag"], ["profile", "Profile", "user"]]
+const tabbar = (a) => `<nav class="tabbar" aria-label="Main">${[["home", "Home", "home"], ["events", "Events", "trophy"], ["tools", "Tools", "calc"], ["profile", "Profile", "user"]]
   .map(([r, l, i]) => `<a href="#${r}" class="${a === r ? "on" : ""}"${a === r ? ' aria-current="page"' : ""}>${ic(i)}<span>${l}</span></a>`).join("")}</nav>`;
 const cartCount = () => PRODUCTS.reduce((s, p) => s + (S.cart[p.id] || 0), 0);
 const cartTotal = () => PRODUCTS.reduce((s, p) => s + (S.cart[p.id] || 0) * p.price, 0);
@@ -969,7 +973,7 @@ const proPage = (a) => {
       <p class="note" style="padding:0">Only results from published sources, each with its link. More shows are added as they are checked.</p>
     </div>
   </div>
-  <div class="cta"><button class="btn ${on ? "line" : "gold"}" style="flex:1" aria-pressed="${on}" data-act="follow" data-v="${a.id}">${on ? "Following" : "Follow"}</button><button class="btn line" data-act="share" data-v="${esc(a.name)}">${ic("share", 18)} Share</button></div>`;
+  <div class="cta"><button class="btn ${on ? "line" : "gold"}" style="flex:1" aria-pressed="${on}" data-act="follow" data-v="${a.id}">${on ? "Following" : "Follow"}</button><button class="btn line" data-act="cardAth" data-v="${a.id}">${ic("share", 18)} Share card</button></div>`;
 };
 
 SCREENS.athlete = (id) => {
@@ -1216,6 +1220,41 @@ SCREENS.tools = () => `
     ${TOOLS_LAYOUT === "featured" ? `<div class="sec">${toolTile(TOOLS[0], true)}</div><div class="sec"><div class="tgrid">${TOOLS.slice(1).map((t) => toolTile(t)).join("")}</div></div>`
       : `<div class="sec"><div class="tgrid">${TOOLS.map((t) => toolTile(t)).join("")}</div></div>`}
   </div>${tabbar("tools")}`;
+/* Food calculator: what you ate today, from foods.json (per 100 g; USDA FoodData Central for everyday foods, official Gulf tables for Gulf dishes).
+   The day's list stays on this phone and starts over each new day. */
+let FOODS = null;
+const foodToday = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const loadFoods = () => { if (FOODS || !/^https?:$/.test(location.protocol)) return; FOODS = [];
+  fetch("foods.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((j) => { if (j && Array.isArray(j.foods)) { FOODS = j.foods.filter((f) => f && f.id && f.per100 && f.g > 0); if (route()[0] === "food") render(true); } }).catch(() => {}); };
+const foodName = (f) => (S.lang === "ar" ? f.ar : f.en) || f.en;
+const foodServ = (f) => { const k = f.g / 100; return { kcal: f.per100.kcal * k, p: f.per100.p * k, c: f.per100.c * k, f: f.per100.f * k }; };
+SCREENS.food = () => {
+  loadFoods(); if (S.food.day !== foodToday()) S.food = { v: 2, day: foodToday(), items: {} };
+  const list = (FOODS || []); const byId = Object.fromEntries(list.map((f) => [f.id, f]));
+  const eaten = Object.entries(S.food.items).filter(([id, q]) => byId[id] && q > 0);
+  const tot = eaten.reduce((t, [id, gr]) => { const v = byId[id].per100, k = gr / 100; return { kcal: t.kcal + v.kcal * k, p: t.p + v.p * k, c: t.c + v.c * k, f: t.f + v.f * k }; }, { kcal: 0, p: 0, c: 0, f: 0 });
+  const st = bodyStats(); const g = S.body.goal; const goalK = st ? st.tdee * parseFloat(g) : 0, goalP = st ? st.w * PROT[g] : 0;
+  const bar = (v, max) => max ? `<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100, Math.round(v / max * 100))}%"></i></div>` : "";
+  return `
+  <div class="scroll view-in">${toolHead("Food calculator")}
+    <div class="sec" style="gap:14px"><p class="muted" style="line-height:1.5">Add what you ate today. It adds up your calories, protein, carbs and fat.</p>
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div class="row" style="justify-content:space-between"><b>Today</b>${eaten.length ? `<button class="btn line sm" data-act="foodReset">${ic("refresh", 16)} Start over</button>` : ""}</div>
+        <div class="two"><div class="fact"><span>Calories</span><b class="disp num" style="font-size:32px;color:var(--gold-2)">${rnd(tot.kcal)}</b>${goalK ? `<span><span>Target</span> ${rnd(goalK)}</span>${bar(tot.kcal, goalK)}` : ""}</div>
+          <div class="fact"><span>Protein</span><b class="disp num" style="font-size:32px;color:var(--gold-2)">${rnd(tot.p)} g</b>${goalP ? `<span><span>Target</span> ${rnd(goalP)} g</span>${bar(tot.p, goalP)}` : ""}</div></div>
+        <div class="two"><div class="fact"><span>Carbs</span><b class="num">${rnd(tot.c)} g</b></div><div class="fact"><span>Fat</span><b class="num">${rnd(tot.f)} g</b></div></div>
+        ${goalK ? "" : `<a href="#nutrition" class="link" style="min-height:0">Set your target in the Nutrition calculator</a>`}
+        ${eaten.map(([id, gr]) => { const f = byId[id], v = f.per100; return `<div class="rowcard"><div style="flex:1;min-width:0"><b data-keep dir="auto">${esc(foodName(f))}</b><div class="muted" style="font-size:12px;margin-top:2px"><span>${rnd(v.kcal * gr / 100)} kcal</span> · <span>${rnd(v.p * gr / 100)} g</span> <span>protein</span></div></div><label class="row" style="gap:6px;flex:none"><input class="input" type="number" inputmode="decimal" min="1" max="2000" value="${Math.round(gr)}" data-fg="${f.id}" aria-label="${esc(foodName(f))} · grams" style="width:84px;text-align:center;padding:8px"><span class="muted" style="font-size:13px" data-keep>${S.lang === "ar" ? "غ" : "g"}</span></label><button class="ibtn" aria-label="Remove" data-act="foodDel" data-v="${id}">×</button></div>`; }).join("")}
+      </div>
+      <input class="input" type="search" placeholder="${S.lang === "ar" ? "دوّر على أكلة..." : "Search a food..."}" value="${esc(S.fq.q)}" data-g="fq.q" id="food-q" aria-label="Search a food">
+      ${FOODS === null || (FOODS && !FOODS.length && /^https?:$/.test(location.protocol)) ? `<div class="card" style="padding:18px;color:#C9C9D1">Loading foods…</div>` : ""}
+      <div id="g-out" data-o="food" style="display:flex;flex-direction:column;gap:8px">${GOUT.food()}</div>
+      <p class="note" style="padding:0">Numbers per 100 g from USDA FoodData Central, worked out for each serving. Gulf dishes are added from official Gulf food tables.</p>${xl("https://fdc.nal.usda.gov/", "USDA FoodData Central")}
+    </div>
+  </div>${tabbar("tools")}`;
+};
+
+
 SCREENS.nutrition = () => `
   <div class="scroll view-in">${toolHead("Nutrition calculator")}
     <div class="sec" style="gap:18px"><p class="muted" style="line-height:1.5">Get your daily calories and macros for your goal.</p>${bodyForm(true)}<div id="calc-out" data-kind="nutrition" aria-live="polite" style="display:flex;flex-direction:column;gap:18px">${bodyOut("nutrition")}</div></div>
@@ -1269,6 +1308,9 @@ const fEmpty = (t) => `<div class="card" style="padding:18px;line-height:1.55;co
 const fNote = (t) => `<p class="note" style="padding:0">${t}</p>`;
 const bigStat = (l, v, sub) => `<div class="fact" style="align-items:flex-start"><span>${l}</span><b class="disp num" style="font-size:30px;line-height:1">${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
 const GOUT = {};
+// the food list, redrawn as you type in the search box
+GOUT.food = () => { const q = S.fq.q.trim().toLowerCase(); return (FOODS || []).filter((f) => !q || (f.ar + " " + f.en).toLowerCase().includes(q)).map((f) => { const v = foodServ(f);
+  return `<div class="rowcard"><div style="flex:1;min-width:0"><b data-keep dir="auto">${esc(foodName(f))}</b><div class="muted" style="font-size:12px;margin-top:2px"><span data-keep>${esc(S.lang === "ar" ? f.sar : f.sen)}</span> (<span>${f.g}</span> g) · <span>${rnd(v.kcal)} kcal</span> · <span>${rnd(v.p)} g</span> <span>protein</span></div></div><button class="ibtn" aria-label="Add" data-act="foodAdd" data-v="${f.id}" style="color:var(--gold-2)">+</button></div>`; }).join("") || `<div class="card" style="padding:16px;color:#C9C9D1">${esc(S.lang === "ar" ? "ما لقينا هالأكلة." : "No food found.")}</div>`; };
 const wkOut = (k) => (k === 1 ? "1 week out" : k + " weeks out");
 const stOf = (r) => r.status || "pending";
 const stChip = (s, short) => s === "approved" ? `<span class="chip ok">Approved</span>` : s === "rejected" ? `<span class="chip live">Rejected</span>` : `<span class="chip gold">${short ? "Pending" : "Pending review"}</span>`;
@@ -1800,6 +1842,11 @@ document.addEventListener("input", (ev) => {
   const [o, k] = g.split("."); S[o][k] = ev.target.value; persist();
   const out = document.getElementById("g-out"); if (out && GOUT[out.dataset.o] && o !== "logIn") { out.innerHTML = GOUT[out.dataset.o](); if (S.lang === "ar") trTree(out); }
 });
+document.addEventListener("change", (ev) => { // food calculator: grams typed for a food
+  const id = ev.target.dataset && ev.target.dataset.fg; if (!id) return;
+  const g = parseFloat(ev.target.value); if (g > 0 && g <= 2000) S.food.items[id] = g; else { toast(S.lang === "ar" ? "اكتب وزن من 1 إلى 2000 غرام" : "Enter 1 to 2000 grams"); }
+  persist(); render(true);
+});
 document.addEventListener("input", (ev) => {
   const k = ev.target.dataset && ev.target.dataset.tk; if (!k || !S.tk) return;
   S.tk[k] = ev.target.value;
@@ -1822,7 +1869,8 @@ function route() {
   if (!m) return h ? away : ["splash"]; // an empty address still opens with the animated logo
   const [, n, a] = m;
   if (n === "register" || n === "event" || n === "athlete" || n === "tickets" || n === "ticket" || n === "group") return [n, a];
-  return SCREENS[n] && !(n === "splash" && away[0] === "home") ? [n] : away;
+  const hidden = ["clubs", "shop", "clubsFull", "shopFull"]; // off until partners sign (owner's decision); old links go Home
+  return SCREENS[n] && !hidden.includes(n) && !(n === "splash" && away[0] === "home") ? [n] : away;
 }
 let lastRoute = "";
 function render(keepScroll) {
@@ -2148,6 +2196,7 @@ const rpSection = () => {
     </div></div>
     <div class="seg" role="group" aria-label="Division">${divs.map((k) => `<button aria-pressed="${d === k}" data-act="rpDiv" data-v="${k}">${DIV_NAMES[k] || k}</button>`).join("")}</div>
     <div class="sec" style="gap:12px"><div class="row g8" style="flex-wrap:wrap"><b class="disp" style="font-size:22px;text-transform:uppercase;letter-spacing:.03em">${DIV_NAMES[d] || d}</b><span class="chip">${o.divs[d].length}</span></div>${body}
+      ${divs.some((x) => rpPick(sh, x).length) ? `<button class="btn gold block" data-act="cardPicks">${ic("share", 18)} ${done ? "Share my points" : "Share my picks"}</button>` : ""}
       ${xl(o.url, "IFBB Pro League")}<p class="note" style="padding:0">Official competitor list. Sorted by pro wins, from each athlete's record.</p></div>`;
 };
 
@@ -2212,6 +2261,80 @@ Object.assign(ACT, {
   predClear: (c) => { delete S.picks[c]; persist(); },
   predReveal: () => { if (!Object.keys(PRED).some((c) => pdPick(c).length)) { toast("Make your picks first."); return; } S.predOut = true; persist(); toast("Real results are in"); },
   predReset: () => { S.predOut = false; S.picks = {}; persist(); }
+});
+
+
+Object.assign(ACT, {
+  foodAdd: (id) => { if (S.food.day !== foodToday()) S.food = { v: 2, day: foodToday(), items: {} }; const f = (FOODS || []).find((x) => x.id === id); if (!f) return;
+    S.food.items[id] = (S.food.items[id] || 0) + f.g; persist(); toast(S.lang === "ar" ? "انضاف. تقدر تغير الغرامات فوق." : "Added. You can change the grams above."); },
+  foodDel: (id) => { delete S.food.items[id]; persist(); },
+  foodReset: () => { S.food = { v: 2, day: foodToday(), items: {} }; persist(); }
+});
+/* ============ Gold share cards: a 1080x1920 story picture drawn on the phone, shared to WhatsApp / Instagram ============ */
+const SITE = "bb365app.github.io/bb365";
+const cardTx = (en) => (S.lang === "ar" ? T(en) : en);
+const cardImg = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const cardBase = async () => {
+  try { await document.fonts.ready; await Promise.all(["800 italic 80px 'Barlow Condensed'", "800 80px 'Noto Kufi Arabic'"].map((f) => document.fonts.load(f))); } catch (e) {}
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
+  x.fillStyle = "#070605"; x.fillRect(0, 0, 1080, 1920);
+  return [c, x, S.lang === "ar"];
+};
+const gold = (x, y0, y1) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, "#F6E3A1"); g.addColorStop(0.55, "#D6B04C"); g.addColorStop(1, "#9A7524"); return g; };
+const fitFont = (x, txt, weight, max, width, fam) => { let n = max; do { x.font = `${weight} ${n}px ${fam}`; n -= 4; } while (x.measureText(txt).width > width && n > 30); };
+const cardText = (x, ar, txt, y, size, color, opts = {}) => { x.direction = ar ? "rtl" : "ltr"; x.textAlign = opts.align || "center"; x.fillStyle = color;
+  if (opts.fit) fitFont(x, txt, opts.weight || 800, size, opts.fit, opts.fam || "'Noto Kufi Arabic', sans-serif"); else x.font = `${opts.weight || 600} ${size}px ${opts.fam || "'Noto Kufi Arabic', sans-serif"}`;
+  x.fillText(txt, opts.x || 540, y); };
+const cardFooter = (x, ar, line) => {
+  x.strokeStyle = "rgba(214,176,76,.45)"; x.lineWidth = 2; x.beginPath(); x.moveTo(140, 1690); x.lineTo(940, 1690); x.stroke();
+  if (line) cardText(x, ar, line, 1650, 40, "#E8E2CF");
+  x.direction = "ltr"; x.textAlign = "center"; x.font = "italic 800 110px 'Barlow Condensed', Impact, sans-serif"; x.fillStyle = gold(x, 1720, 1820); x.fillText("BB365", 540, 1810);
+  cardText(x, false, SITE, 1870, 34, "#9D978A", { weight: 500 });
+};
+const cardRound = (x, cx, y, w, h, r) => { x.beginPath(); x.moveTo(cx + r, y); x.arcTo(cx + w, y, cx + w, y + h, r); x.arcTo(cx + w, y + h, cx, y + h, r); x.arcTo(cx, y + h, cx, y, r); x.arcTo(cx, y, cx + w, y, r); x.closePath(); };
+// the picture, then the phone's share sheet (or a preview to save where there is none)
+const cardShare = async (c, title) => {
+  const blob = await new Promise((ok) => c.toBlob(ok, "image/png")); const file = blob && new File([blob], "bb365.png", { type: "image/png" });
+  try { if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title, text: title + " · " + SITE }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const url = c.toDataURL("image/png"); const ov = document.createElement("div"); ov.className = "card-ov";
+  ov.innerHTML = `<div class="card-box"><img src="${url}" alt=""><p>${esc(cardTx("Press and hold the picture to save it, then share it on WhatsApp or Instagram."))}</p><div class="row g8"><a class="btn gold" style="flex:1" download="bb365.png" href="${url}">${esc(cardTx("Save picture"))}</a><button class="btn line" style="flex:1" data-close>${esc(cardTx("Close"))}</button></div></div>`;
+  ov.addEventListener("click", (ev) => { if (ev.target === ov || ev.target.closest("[data-close]")) ov.remove(); }); document.body.appendChild(ov);
+};
+const athRank = (a) => { const t = a.country === "Kuwait" ? "kw" : a.country === "Saudi Arabia" ? "sa" : GULF.includes(a.country) ? "gulf" : "world";
+  const hit = rkList(t).find(([b]) => b.id === a.id); if (!hit) return ""; const n = hit[1];
+  if (n === 1) return cardTx(RK_NO1[t]); const where = { kw: "Kuwait", sa: "Saudi Arabia", gulf: "Gulf", world: "World level" }[t];
+  return S.lang === "ar" ? `رقم ${n} في ${t === "world" ? "العالم" : T(where)}` : `No. ${n} · ${where}`; };
+Object.assign(ACT, {
+  cardAth: async (id) => { const a = PROS()[id]; if (!a) return; toast(cardTx("Making your card…"));
+    const [c, x, ar] = await cardBase(); const img = await cardImg(IMG.ath_cover);
+    if (img) { const sc = Math.max(1080 / img.width, 1040 / img.height); const w = img.width * sc, h = img.height * sc; x.drawImage(img, (1080 - w) / 2, 0, w, h); }
+    const fade = x.createLinearGradient(0, 560, 0, 1040); fade.addColorStop(0, "rgba(7,6,5,0)"); fade.addColorStop(1, "#070605"); x.fillStyle = fade; x.fillRect(0, 0, 1080, 1060);
+    const rank = athRank(a);
+    if (rank) { x.font = "700 40px 'Noto Kufi Arabic', sans-serif"; const w = x.measureText(rank).width + 80; cardRound(x, 540 - w / 2, 960, w, 76, 38); x.fillStyle = "rgba(214,176,76,.22)"; x.fill(); cardText(x, ar, rank, 1012, 40, "#F1D888", { weight: 700 }); }
+    cardText(x, ar, cardTx(a.name), 1170, 120, "#FFFFFF", { fit: 960, weight: 800 });
+    cardText(x, ar, [a.country ? cardTx(a.country) : "", cardTx(mainDiv(a))].filter(Boolean).join(" · "), 1250, 42, "#B9B3A3", { weight: 500 });
+    [[nPlace(a, 1), "Wins", "#D6B04C"], [nPlace(a, 2), "2nd place", "#C4C4CC"], [nPlace(a, 3), "3rd place", "#CD7F32"]].forEach(([v, l, col], i) => {
+      const bx = ar ? 740 - i * 320 : 100 + i * 320; cardRound(x, bx, 1320, 240, 250, 28); x.fillStyle = "#15130F"; x.fill(); x.strokeStyle = "rgba(214,176,76,.35)"; x.lineWidth = 2; x.stroke();
+      x.direction = "ltr"; x.textAlign = "center"; x.fillStyle = col; x.font = "800 120px 'Barlow Condensed', sans-serif"; x.fillText(String(v), bx + 120, 1460);
+      cardText(x, ar, cardTx(l), 1530, 36, "#B9B3A3", { x: bx + 120, weight: 500 }); });
+    cardFooter(x, ar, cardTx("Full pro record on BB365"));
+    cardShare(c, cardTx(a.name)); },
+  cardPicks: async () => { const shows = rpShows(); const sh = (shows.find(([n]) => n === S.rpEv) || shows[0] || [])[0]; if (!sh) return; const o = COMP.events[sh];
+    toast(cardTx("Making your card…")); const [c, x, ar] = await cardBase();
+    const glow = x.createRadialGradient(540, 0, 40, 540, 0, 900); glow.addColorStop(0, "rgba(241,216,136,.35)"); glow.addColorStop(1, "rgba(7,6,5,0)"); x.fillStyle = glow; x.fillRect(0, 0, 1080, 900);
+    const divs = RP_ORDER.filter((d) => (o.divs[d] || []).length && rpPick(sh, d).length); const done = divs.some((d) => rpTop(o, d).length >= 3);
+    cardText(x, ar, cardTx(done ? "My points" : "My picks"), 230, 120, "#FFFFFF", { weight: 800 });
+    cardText(x, ar, cardTx(sh), 320, 64, "#F1D888", { fit: 960, weight: 700 });
+    const ev = EVENTS.find((e) => e.name === sh); if (ev) cardText(x, ar, cardTx(ev.date) + " · " + cardTx(ev.place), 390, 38, "#B9B3A3", { weight: 500 });
+    let y = divs.length > 2 ? 500 : 560; const rowH = divs.length > 2 ? 70 : 88;
+    divs.slice(0, 4).forEach((d) => { cardText(x, ar, cardTx(DIV_NAMES[d] || d), y, 46, "#D6B04C", { weight: 700 }); y += 26;
+      rpPick(sh, d).forEach((n, i) => { y += rowH; const side = ar ? 960 : 120; const top = rpTop(o, d); const hit = top.length >= 3 && top[i] === n;
+        x.direction = "ltr"; x.textAlign = "center"; x.font = "800 52px 'Barlow Condensed', sans-serif"; x.fillStyle = medalColor(i); x.fillText(String(i + 1), side, y);
+        cardText(x, ar, cardTx(n) + (hit ? "  ✓" : ""), y, 48, hit ? "#7EE2A8" : "#FFFFFF", { align: ar ? "right" : "left", x: ar ? 890 : 190, weight: 600 }); });
+      y += 130; });
+    if (done) { cardText(x, ar, `${rpTotal(sh)} / ${Object.keys(o.divs).filter((d) => o.divs[d].length).length * 10}`, Math.min(y + 90, 1560), 130, "#F1D888", { weight: 800, fam: "'Barlow Condensed', sans-serif" }); }
+    cardFooter(x, ar, cardTx(done ? "Can you beat my score?" : "Pick yours on BB365"));
+    cardShare(c, cardTx(done ? "My points" : "My picks") + " · " + cardTx(sh)); }
 });
 
 /* ============ Arabic / English (UI is written in English; Arabic is applied to the DOM after each render) ============ */
@@ -2986,7 +3109,11 @@ Object.assign(AR, {
   "Predictions are completely free: no entry fee, no betting and no cash prizes.": "التوقعات مجانية بالكامل: بدون رسوم دخول، ولا رهان، ولا جوائز مالية."
 });
 Object.assign(AR, {
-  "Athletes with results": "لاعبين عندهم نتايج", "Real round": "الجولة الحقيقية", "Open": "مفتوحة", "Locked": "مقفلة", "Pro wins": "فوز احترافي", "Official result": "النتيجة الرسمية", "Picks are closed.": "التوقعات تسكرت.",
+  "Athletes with results": "لاعبين عندهم نتايج", "Remove": "شيل", "Food calculator": "حاسبة الأكل", "Calories and protein in what you eat today": "سعرات وبروتين أكلك اليوم", "Today": "اليوم", "Calories": "السعرات", "Target": "الهدف", "Carbs": "الكارب", "Fat": "الدهون", "protein": "بروتين", "Start over": "من جديد", "Loading foods…": "قاعد أحمّل الأكلات…",
+  "Add what you ate today. It adds up your calories, protein, carbs and fat.": "ضيف اللي أكلته اليوم، ويجمع لك السعرات والبروتين والكارب والدهون.", "Set your target in the Nutrition calculator": "حدد هدفك في حاسبة التغذية",
+  "Numbers per 100 g from USDA FoodData Central, worked out for each serving. Gulf dishes are added from official Gulf food tables.": "الأرقام لكل 100 غرام من قاعدة USDA الأمريكية، ومحسوبة لكل حصة. الأكل الخليجي ينضاف من جداول الأغذية الخليجية الرسمية.", "Share card": "شارك البطاقة", "Share my picks": "شارك توقعاتي", "Share my points": "شارك نقاطي", "My picks": "توقعاتي", "My points": "نقاطي",
+  "Making your card…": "قاعد أسوي بطاقتك…", "Full pro record on BB365": "سجله الكامل على BB365", "Pick yours on BB365": "توقّع معي على BB365", "Can you beat my score?": "تقدر تغلبني؟",
+  "Save picture": "احفظ الصورة", "Close": "سكّر", "Press and hold the picture to save it, then share it on WhatsApp or Instagram.": "اضغط على الصورة مطولاً عشان تحفظها، وبعدين نزلها بالواتساب أو الإنستقرام.", "Real round": "الجولة الحقيقية", "Open": "مفتوحة", "Locked": "مقفلة", "Pro wins": "فوز احترافي", "Official result": "النتيجة الرسمية", "Picks are closed.": "التوقعات تسكرت.",
   "Pick the top 3 from the official competitor list. Picks close when the show day starts.": "اختار أول 3 من قائمة المشاركين الرسمية. التوقعات تتسكر أول ما يبدا يوم البطولة.",
   "Your picks are saved. You can change them until the show starts.": "انحفظت توقعاتك، وتقدر تغيرها لين تبدا البطولة.",
   "Picks are locked. The official results appear here after the show.": "التوقعات مقفلة. النتايج الرسمية تطلع هني بعد البطولة.",

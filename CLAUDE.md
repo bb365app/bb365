@@ -7,11 +7,11 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
 - He reviews on an iPhone (Safari) and a Windows PC.
 
 ## Rules that he has set
-- **Design: black and gold, 6 tabs** (Home, Events, Clubs, Tools, Shop, Profile). He rejected other looks several times (navy/lime, a simplified 4-tab version, a red "Fight Night" version). Do not redesign without asking; show options first.
+- **Design: black and gold** (tabs: see the Clubs/Shop rule below). He rejected other looks several times (navy/lime, a simplified 4-tab version, a red "Fight Night" version). Do not redesign without asking; show options first.
 - **Men only.** No women's divisions or women's news anywhere (no Bikini, Wellness, Figure, Women's Physique, Ms. Olympia).
 - **Everything real and sourced.** Events, results and news must come from real sources (IFBB Pro League, Fitness Volt, Generation Iron, Muscle & Fitness, NPC News Online). Never guess a date or a result; write "Date not announced" when it isn't. Put a source link on what you add.
 - **Arabic everywhere** when the app is in Arabic, including athlete names (see the Arabic name list near the end of `src/template.html`).
-- Clubs and Shop show "Coming soon" until partners sign (full screens kept as `clubsFull` / `shopFull`).
+- Clubs and Shop are **hidden** (owner, Dec 1, 2026): the bar has 4 tabs (Home, Events, Tools, Profile) until partners sign. Their screens stay in the code (`clubs`, `shop`, `clubsFull`, `shopFull`); old links go Home.
 - Prices: KD for Kuwait, SAR for Saudi Arabia; country is detected from the phone's time zone and can be changed in Profile.
 - Welcome flow: animated logo and stage light, then Create account / Sign in (English), then language choice last. Accounts are demo only (saved on the phone; passwords never stored).
 - Tools page: two-column grid of gold drawings.
@@ -33,6 +33,7 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
   - `streams.json` live-stream links by event id (YouTube plays inside the app; Instagram/TikTok open a button)
   - `athletes.json` full pro records (men only) from the Fitness Volt database, by `scripts/fetch_athletes.py` (weekly, `.github/workflows/athletes.yml`): the world's top athletes by wins, every Gulf athlete, and every athlete named in the app's own results. The Rankings screen (Kuwait, Saudi Arabia, Gulf, World level) ranks by first places, then second, then third, with no extra weight for any show (owner's rule).
   - `competitors.json` official competitor lists and results of the next shows, read hourly from each show's IFBB Pro League page by `scripts/fetch_competitors.py`. Powers the real predictions round (picks close at 00:00 Gulf time on show day, scored from the official results).
+  - `foods.json` the Food calculator list, per 100 g: everyday foods from the USDA FoodData Central download (`scripts/build_foods.py`, run by hand); Gulf dishes to be added from official Gulf tables (Saudi SFDA food composition tables), each with its source.
   - `athletes_ar.json` Arabic athlete names, countries, divisions and the words inside contest names. New names the robot brings in need adding here.
 - `.github/workflows/publish.yml` runs the robots and publishes to GitHub Pages on every push to `main` and every hour.
 

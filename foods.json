@@ -1,0 +1,464 @@
+{
+ "about": "Per 100 g. USDA FoodData Central (SR Legacy) for everyday foods; Gulf dishes from official Gulf food composition tables. Each item links its source.",
+ "foods": [
+  {
+   "id": "chicken-breast",
+   "ar": "صدر دجاج مشوي",
+   "en": "Chicken breast, roasted",
+   "g": 150,
+   "sar": "قطعة متوسطة",
+   "sen": "1 medium piece",
+   "per100": {
+    "kcal": 165.0,
+    "p": 31.0,
+    "c": 0.0,
+    "f": 3.6
+   },
+   "src": "USDA",
+   "srcName": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+   "url": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+  },
+  {
+   "id": "rice-white",
+   "ar": "رز أبيض مطبوخ",
+   "en": "White rice, cooked",
+   "g": 160,
+   "sar": "كوب",
+   "sen": "1 cup",
+   "per100": {
+    "kcal": 130.0,
+    "p": 2.7,
+    "c": 28.2,
+    "f": 0.3
+   },
+   "src": "USDA",
+   "srcName": "Rice, white, long-grain, regular, enriched, cooked",
+   "url": "https://fdc.nal.usda.gov/food-details/168878/nutrients"
+  },
+  {
+   "id": "rice-brown",
+   "ar": "رز بني مطبوخ",
+   "en": "Brown rice, cooked",
+   "g": 200,
+   "sar": "كوب",
+   "sen": "1 cup",
+   "per100": {
+    "kcal": 123.0,
+    "p": 2.7,
+    "c": 25.6,
+    "f": 1.0
+   },
+   "src": "USDA",
+   "srcName": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+   "url": "https://fdc.nal.usda.gov/food-details/169704/nutrients"
+  },
+  {
+   "id": "egg",
+   "ar": "بيضة مسلوقة",
+   "en": "Egg, hard-boiled",
+   "g": 50,
+   "sar": "حبة",
+   "sen": "1 egg",
+   "per100": {
+    "kcal": 155.0,
+    "p": 12.6,
+    "c": 1.1,
+    "f": 10.6
+   },
+   "src": "USDA",
+   "srcName": "Egg, whole, cooked, hard-boiled",
+   "url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+  },
+  {
+   "id": "egg-white",
+   "ar": "بياض بيض",
+   "en": "Egg white",
+   "g": 33,
+   "sar": "بياض حبة",
+   "sen": "1 egg white",
+   "per100": {
+    "kcal": 52.0,
+    "p": 10.9,
+    "c": 0.7,
+    "f": 0.2
+   },
+   "src": "USDA",
+   "srcName": "Egg, white, raw, fresh",
+   "url": "https://fdc.nal.usda.gov/food-details/172183/nutrients"
+  },
+  {
+   "id": "oats",
+   "ar": "شوفان",
+   "en": "Oats, dry",
+   "g": 40,
+   "sar": "نص كوب",
+   "sen": "1/2 cup",
+   "per100": {
+    "kcal": 379.0,
+    "p": 13.2,
+    "c": 67.7,
+    "f": 6.5
+   },
+   "src": "USDA",
+   "srcName": "Cereals, oats, regular and quick, not fortified, dry",
+   "url": "https://fdc.nal.usda.gov/food-details/173904/nutrients"
+  },
+  {
+   "id": "banana",
+   "ar": "موز",
+   "en": "Banana",
+   "g": 120,
+   "sar": "حبة",
+   "sen": "1 banana",
+   "per100": {
+    "kcal": 89.0,
+    "p": 1.1,
+    "c": 22.8,
+    "f": 0.3
+   },
+   "src": "USDA",
+   "srcName": "Bananas, raw",
+   "url": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+  },
+  {
+   "id": "dates",
+   "ar": "تمر",
+   "en": "Dates",
+   "g": 24,
+   "sar": "حبة",
+   "sen": "1 date",
+   "per100": {
+    "kcal": 277.0,
+    "p": 1.8,
+    "c": 75.0,
+    "f": 0.1
+   },
+   "src": "USDA",
+   "srcName": "Dates, medjool",
+   "url": "https://fdc.nal.usda.gov/food-details/168191/nutrients"
+  },
+  {
+   "id": "milk",
+   "ar": "حليب كامل الدسم",
+   "en": "Whole milk",
+   "g": 244,
+   "sar": "كوب",
+   "sen": "1 cup",
+   "per100": {
+    "kcal": 61.0,
+    "p": 3.1,
+    "c": 4.8,
+    "f": 3.2
+   },
+   "src": "USDA",
+   "srcName": "Milk, whole, 3.25% milkfat, with added vitamin D",
+   "url": "https://fdc.nal.usda.gov/food-details/171265/nutrients"
+  },
+  {
+   "id": "yogurt-greek",
+   "ar": "زبادي يوناني قليل الدسم",
+   "en": "Greek yogurt, nonfat",
+   "g": 170,
+   "sar": "علبة",
+   "sen": "1 cup",
+   "per100": {
+    "kcal": 59.0,
+    "p": 10.2,
+    "c": 3.6,
+    "f": 0.4
+   },
+   "src": "USDA",
+   "srcName": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+   "url": "https://fdc.nal.usda.gov/food-details/170894/nutrients"
+  },
+  {
+   "id": "tuna",
+   "ar": "تونة بالماي",
+   "en": "Tuna in water",
+   "g": 120,
+   "sar": "علبة",
+   "sen": "1 can",
+   "per100": {
+    "kcal": 86.0,
+    "p": 19.4,
+    "c": 0.0,
+    "f": 1.0
+   },
+   "src": "USDA",
+   "srcName": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+   "url": "https://fdc.nal.usda.gov/food-details/173709/nutrients"
+  },
+  {
+   "id": "salmon",
+   "ar": "سلمون مطبوخ",
+   "en": "Salmon, cooked",
+   "g": 150,
+   "sar": "قطعة",
+   "sen": "1 fillet",
+   "per100": {
+    "kcal": 206.0,
+    "p": 22.1,
+    "c": 0.0,
+    "f": 12.3
+   },
+   "src": "USDA",
+   "srcName": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+   "url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+  },
+  {
+   "id": "beef-lean",
+   "ar": "لحم مفروم قليل الدهن",
+   "en": "Lean ground beef",
+   "g": 120,
+   "sar": "حصة",
+   "sen": "1 portion",
+   "per100": {
+    "kcal": 230.0,
+    "p": 28.4,
+    "c": 0.0,
+    "f": 12.0
+   },
+   "src": "USDA",
+   "srcName": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+   "url": "https://fdc.nal.usda.gov/food-details/171794/nutrients"
+  },
+  {
+   "id": "potato",
+   "ar": "بطاط مسلوق",
+   "en": "Potato, boiled",
+   "g": 150,
+   "sar": "حبة",
+   "sen": "1 potato",
+   "per100": {
+    "kcal": 86.0,
+    "p": 1.7,
+    "c": 20.0,
+    "f": 0.1
+   },
+   "src": "USDA",
+   "srcName": "Potatoes, boiled, cooked without skin, flesh, without salt",
+   "url": "https://fdc.nal.usda.gov/food-details/170440/nutrients"
+  },
+  {
+   "id": "sweet-potato",
+   "ar": "بطاط حلو مشوي",
+   "en": "Sweet potato, baked",
+   "g": 150,
+   "sar": "حبة",
+   "sen": "1 potato",
+   "per100": {
+    "kcal": 90.0,
+    "p": 2.0,
+    "c": 20.7,
+    "f": 0.1
+   },
+   "src": "USDA",
+   "srcName": "Sweet potato, cooked, baked in skin, flesh, without salt",
+   "url": "https://fdc.nal.usda.gov/food-details/168483/nutrients"
+  },
+  {
+   "id": "pita",
+   "ar": "خبز عربي",
+   "en": "Pita bread",
+   "g": 60,
+   "sar": "رغيف",
+   "sen": "1 pita",
+   "per100": {
+    "kcal": 275.0,
+    "p": 9.1,
+    "c": 55.7,
+    "f": 1.2
+   },
+   "src": "USDA",
+   "srcName": "Bread, pita, white, enriched",
+   "url": "https://fdc.nal.usda.gov/food-details/174915/nutrients"
+  },
+  {
+   "id": "hummus",
+   "ar": "حمص بطحينة",
+   "en": "Hummus",
+   "g": 60,
+   "sar": "4 ملاعق",
+   "sen": "4 tbsp",
+   "per100": {
+    "kcal": 237.0,
+    "p": 7.8,
+    "c": 15.0,
+    "f": 17.8
+   },
+   "src": "USDA",
+   "srcName": "Hummus, commercial",
+   "url": "https://fdc.nal.usda.gov/food-details/174289/nutrients"
+  },
+  {
+   "id": "olive-oil",
+   "ar": "زيت زيتون",
+   "en": "Olive oil",
+   "g": 14,
+   "sar": "ملعقة",
+   "sen": "1 tbsp",
+   "per100": {
+    "kcal": 884.0,
+    "p": 0.0,
+    "c": 0.0,
+    "f": 100.0
+   },
+   "src": "USDA",
+   "srcName": "Oil, olive, salad or cooking",
+   "url": "https://fdc.nal.usda.gov/food-details/171413/nutrients"
+  },
+  {
+   "id": "peanut-butter",
+   "ar": "زبدة فول سوداني",
+   "en": "Peanut butter",
+   "g": 32,
+   "sar": "ملعقتين",
+   "sen": "2 tbsp",
+   "per100": {
+    "kcal": 598.0,
+    "p": 22.2,
+    "c": 22.3,
+    "f": 51.4
+   },
+   "src": "USDA",
+   "srcName": "Peanut butter, smooth style, without salt",
+   "url": "https://fdc.nal.usda.gov/food-details/172470/nutrients"
+  },
+  {
+   "id": "almonds",
+   "ar": "لوز",
+   "en": "Almonds",
+   "g": 28,
+   "sar": "حفنة",
+   "sen": "1 handful",
+   "per100": {
+    "kcal": 579.0,
+    "p": 21.1,
+    "c": 21.6,
+    "f": 49.9
+   },
+   "src": "USDA",
+   "srcName": "Nuts, almonds",
+   "url": "https://fdc.nal.usda.gov/food-details/170567/nutrients"
+  },
+  {
+   "id": "apple",
+   "ar": "تفاح",
+   "en": "Apple",
+   "g": 180,
+   "sar": "حبة",
+   "sen": "1 apple",
+   "per100": {
+    "kcal": 52.0,
+    "p": 0.3,
+    "c": 13.8,
+    "f": 0.2
+   },
+   "src": "USDA",
+   "srcName": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+   "url": "https://fdc.nal.usda.gov/food-details/171688/nutrients"
+  },
+  {
+   "id": "whey",
+   "ar": "بروتين واي",
+   "en": "Whey protein powder",
+   "g": 30,
+   "sar": "سكوب",
+   "sen": "1 scoop",
+   "per100": {
+    "kcal": 352.0,
+    "p": 78.1,
+    "c": 6.2,
+    "f": 1.6
+   },
+   "src": "USDA",
+   "srcName": "Beverages, Protein powder whey based",
+   "url": "https://fdc.nal.usda.gov/food-details/173180/nutrients"
+  },
+  {
+   "id": "lentils",
+   "ar": "عدس مطبوخ",
+   "en": "Lentils, cooked",
+   "g": 200,
+   "sar": "كوب",
+   "sen": "1 cup",
+   "per100": {
+    "kcal": 116.0,
+    "p": 9.0,
+    "c": 20.1,
+    "f": 0.4
+   },
+   "src": "USDA",
+   "srcName": "Lentils, mature seeds, cooked, boiled, without salt",
+   "url": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+  },
+  {
+   "id": "pasta",
+   "ar": "معكرونة مطبوخة",
+   "en": "Pasta, cooked",
+   "g": 140,
+   "sar": "كوب",
+   "sen": "1 cup",
+   "per100": {
+    "kcal": 158.0,
+    "p": 5.8,
+    "c": 30.9,
+    "f": 0.9
+   },
+   "src": "USDA",
+   "srcName": "Pasta, cooked, enriched, without added salt",
+   "url": "https://fdc.nal.usda.gov/food-details/169737/nutrients"
+  },
+  {
+   "id": "avocado",
+   "ar": "أفوكادو",
+   "en": "Avocado",
+   "g": 100,
+   "sar": "نص حبة",
+   "sen": "1/2 avocado",
+   "per100": {
+    "kcal": 160.0,
+    "p": 2.0,
+    "c": 8.5,
+    "f": 14.7
+   },
+   "src": "USDA",
+   "srcName": "Avocados, raw, all commercial varieties",
+   "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients"
+  },
+  {
+   "id": "feta",
+   "ar": "جبن فيتا",
+   "en": "Feta cheese",
+   "g": 30,
+   "sar": "قطعة",
+   "sen": "1 piece",
+   "per100": {
+    "kcal": 265.0,
+    "p": 14.2,
+    "c": 3.9,
+    "f": 21.5
+   },
+   "src": "USDA",
+   "srcName": "Cheese, feta",
+   "url": "https://fdc.nal.usda.gov/food-details/173420/nutrients"
+  },
+  {
+   "id": "honey",
+   "ar": "عسل",
+   "en": "Honey",
+   "g": 21,
+   "sar": "ملعقة",
+   "sen": "1 tbsp",
+   "per100": {
+    "kcal": 304.0,
+    "p": 0.3,
+    "c": 82.4,
+    "f": 0.0
+   },
+   "src": "USDA",
+   "srcName": "Honey",
+   "url": "https://fdc.nal.usda.gov/food-details/169640/nutrients"
+  }
+ ]
+}
