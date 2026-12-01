@@ -84,7 +84,7 @@ img{display:block}
 .tile .ico{width:44px;height:44px;border-radius:14px;background:rgba(214,176,76,.14);color:var(--gold);display:flex;align-items:center;justify-content:center}
 
 /* tab bar */
-.tabbar{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:rgba(17,17,19,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(17,17,19,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:10px;font-weight:600;color:#8D8D96}
 .tabbar a.on{color:var(--gold)}
 .tabbar a.on::before{content:"";position:absolute;top:-7px;width:28px;height:3px;border-radius:2px;background:var(--gold)}
@@ -684,7 +684,7 @@ const athCard = (a, h, w) => `
     <div class="pc-body"><div class="pc-title" dir="auto" style="font-size:24px">${esc(a.name)}</div>
       <div class="pc-sub"><span dir="auto">${esc(a.handle)}</span></div></div>
   </a>`;
-const tabbar = (a) => `<nav class="tabbar" aria-label="Main">${[["home", "Home", "home"], ["events", "Events", "trophy"], ["clubs", "Clubs", "dumbbell"], ["tools", "Tools", "calc"], ["shop", "Shop", "bag"], ["profile", "Profile", "user"]]
+const tabbar = (a) => `<nav class="tabbar" aria-label="Main">${[["home", "Home", "home"], ["events", "Events", "trophy"], ["tools", "Tools", "calc"], ["profile", "Profile", "user"]]
   .map(([r, l, i]) => `<a href="#${r}" class="${a === r ? "on" : ""}"${a === r ? ' aria-current="page"' : ""}>${ic(i)}<span>${l}</span></a>`).join("")}</nav>`;
 const cartCount = () => PRODUCTS.reduce((s, p) => s + (S.cart[p.id] || 0), 0);
 const cartTotal = () => PRODUCTS.reduce((s, p) => s + (S.cart[p.id] || 0) * p.price, 0);
@@ -1825,7 +1825,8 @@ function route() {
   if (!m) return h ? away : ["splash"]; // an empty address still opens with the animated logo
   const [, n, a] = m;
   if (n === "register" || n === "event" || n === "athlete" || n === "tickets" || n === "ticket" || n === "group") return [n, a];
-  return SCREENS[n] && !(n === "splash" && away[0] === "home") ? [n] : away;
+  const hidden = ["clubs", "shop", "clubsFull", "shopFull"]; // off until partners sign (owner's decision); old links go Home
+  return SCREENS[n] && !hidden.includes(n) && !(n === "splash" && away[0] === "home") ? [n] : away;
 }
 let lastRoute = "";
 function render(keepScroll) {

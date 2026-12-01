@@ -7,11 +7,11 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
 - He reviews on an iPhone (Safari) and a Windows PC.
 
 ## Rules that he has set
-- **Design: black and gold, 6 tabs** (Home, Events, Clubs, Tools, Shop, Profile). He rejected other looks several times (navy/lime, a simplified 4-tab version, a red "Fight Night" version). Do not redesign without asking; show options first.
+- **Design: black and gold** (tabs: see the Clubs/Shop rule below). He rejected other looks several times (navy/lime, a simplified 4-tab version, a red "Fight Night" version). Do not redesign without asking; show options first.
 - **Men only.** No women's divisions or women's news anywhere (no Bikini, Wellness, Figure, Women's Physique, Ms. Olympia).
 - **Everything real and sourced.** Events, results and news must come from real sources (IFBB Pro League, Fitness Volt, Generation Iron, Muscle & Fitness, NPC News Online). Never guess a date or a result; write "Date not announced" when it isn't. Put a source link on what you add.
 - **Arabic everywhere** when the app is in Arabic, including athlete names (see the Arabic name list near the end of `src/template.html`).
-- Clubs and Shop show "Coming soon" until partners sign (full screens kept as `clubsFull` / `shopFull`).
+- Clubs and Shop are **hidden** (owner, Dec 1, 2026): the bar has 4 tabs (Home, Events, Tools, Profile) until partners sign. Their screens stay in the code (`clubs`, `shop`, `clubsFull`, `shopFull`); old links go Home.
 - Prices: KD for Kuwait, SAR for Saudi Arabia; country is detected from the phone's time zone and can be changed in Profile.
 - Welcome flow: animated logo and stage light, then Create account / Sign in (English), then language choice last. Accounts are demo only (saved on the phone; passwords never stored).
 - Tools page: two-column grid of gold drawings.
