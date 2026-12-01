@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-01T15:20:28Z",
+ "updated": "2026-12-01T16:52:56Z",
  "items": [
+  {
+   "t": "Natalia Coelho Fires Back at PMMA Accusations, Releases MRI of Legs; Sarah Villegas Issues Response",
+   "url": "https://fitnessvolt.com/natalia-coelho-reacts-to-pmma-accusations-and-sarah-villegas-responds/",
+   "src": "Fitness Volt",
+   "date": "Dec 1, 2026",
+   "ts": 1796141649,
+   "ic": "bolt",
+   "kind": "drama"
+  },
   {
    "t": "Blessing Awodibu Wins the 2026 Big Man Weekend Pro in Spain—Earns His Spot at 2027 Olympia",
    "url": "https://www.muscleandfitness.com/flexonline/flex-news/blessing-awodibu-wins-the-2026-big-man-weekend-pro-in-spain-earns-his-spot-at-2027-olympia/",
@@ -9,6 +18,15 @@
    "ts": 1796126092,
    "ic": "trophy",
    "kind": "result"
+  },
+  {
+   "t": "Samson Dauda and Tristyn Lee Team Up for Brutal Superset Back Workout Ahead of 2027 Arnold Classic",
+   "url": "https://fitnessvolt.com/samson-dauda-and-tristyn-lee-back-workout/",
+   "src": "Fitness Volt",
+   "date": "Nov 30, 2026",
+   "ts": 1796079185,
+   "ic": "dumbbell",
+   "kind": "news"
   },
   {
    "t": "Nick Walker Bulldozes Insane Leg Day Workout 14 Weeks Out from the 2027 Arnold Classic",
@@ -43,42 +61,6 @@
    "src": "Fitness Volt",
    "date": "Nov 30, 2026",
    "ts": 1796026179,
-   "ic": "trophy",
-   "kind": "result"
-  },
-  {
-   "t": "2026 Huanji China Pro Hangzhou Results: Gao Jian Wins Classic Physique",
-   "url": "https://fitnessvolt.com/2026-huanji-china-pro-hangzhou-results/",
-   "src": "Fitness Volt",
-   "date": "Nov 30, 2026",
-   "ts": 1796025845,
-   "ic": "trophy",
-   "kind": "result"
-  },
-  {
-   "t": "Train Like Serge Nubret for 4 Weeks: The High-Rep, 30-Second-Rest Pump Method of Arnold’s Rival",
-   "url": "https://fitnessvolt.com/train-like-serge-nubret-4-weeks/",
-   "src": "Fitness Volt",
-   "date": "Nov 30, 2026",
-   "ts": 1796023518,
-   "ic": "news",
-   "kind": "news"
-  },
-  {
-   "t": "I Put a Natural Lifter Through Tom Platz’s Legendary Leg Day: Here Is How They Held Up",
-   "url": "https://fitnessvolt.com/tom-platz-leg-day-challenge-results/",
-   "src": "Fitness Volt",
-   "date": "Nov 30, 2026",
-   "ts": 1796020999,
-   "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
-   "t": "2026 Bigman Weekend Pro Results: Blessing Awodibu Wins Men’s Open Bodybuilding Title",
-   "url": "https://fitnessvolt.com/2026-bigman-weekend-pro-results/",
-   "src": "Fitness Volt",
-   "date": "Nov 30, 2026",
-   "ts": 1796009454,
    "ic": "trophy",
    "kind": "result"
   },
