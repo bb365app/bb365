@@ -393,11 +393,11 @@ button.link{background:none;border:0;padding:0}
 .tile2{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#141210,#0d0c0b);border:1px solid #2a2418;transition:transform .15s,border-color .2s}
 .tile2:active{transform:scale(.98)}.tile2:hover{border-color:#4a3c16}
 .tart{display:block;height:112px;overflow:hidden;border-bottom:1px solid #221d12}
-.tart img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.3);transform-origin:center 35%}
+.tart img{width:100%;height:100%;object-fit:cover;object-position:center}
 .ttxt{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;min-width:0}
 .ttxt b{font-size:15px;line-height:1.25;color:var(--text)}
 .ttxt span{font-size:12px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tile2.big .tart{height:190px}.tile2.big .tart img{transform:scale(1.15)}
+.tile2.big .tart{height:190px}
 .tile2.big .ttxt{padding:16px 18px 18px}.tile2.big .ttxt b{font-family:var(--display);font-size:28px;text-transform:uppercase;letter-spacing:.02em}.tile2.big .ttxt span{font-size:13px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -481,7 +481,7 @@ const figure = () => `<svg viewBox="60 20 280 260" preserveAspectRatio="xMidYMax
 /* ============ photos (embedded) ============ */
 const IMG = {
   splash: "__IMG_splash_art__", ev1: "__IMG_ev1_gold__", ev2: "__IMG_ev2_gold__", ev3: "__IMG_ev3_gold__", ev4: "__IMG_ev4_gold__", ev5: "__IMG_ev5_gold__",
-  cv_gulfcrown: "__IMG_cv_gulfcrown__", cv_riyadh: "__IMG_cv_riyadh__", cv_arabian: "__IMG_cv_arabian__", cv_gulfpro: "__IMG_cv_gulfpro__", cv_royalcup: "__IMG_cv_royalcup__", cv_empire: "__IMG_cv_empire__", cv_kwpro26: "__IMG_cv_kwpro26__", cv_saudipro: "__IMG_cv_saudipro__", cv_arnold27: "__IMG_cv_arnold27__", cv_arnolduk27: "__IMG_cv_arnolduk27__", cv_olympia26: "__IMG_cv_olympia26__", cv_spain: "__IMG_cv_spain__", cv_hangzhou: "__IMG_cv_hangzhou__", cv_taiwan: "__IMG_cv_taiwan__", cv_safrica: "__IMG_cv_safrica__", cv_austria: "__IMG_cv_austria__", cv_beijing: "__IMG_cv_beijing__", cv_argentina: "__IMG_cv_argentina__", cv_mumbai: "__IMG_cv_mumbai__", cv_generic: "__IMG_cv_generic__", tl_coach: "__IMG_tl_coach__", tl_nutrition: "__IMG_tl_nutrition__", tl_studies: "__IMG_tl_studies__", tl_facts: "__IMG_tl_facts__", tl_prep: "__IMG_tl_prep__", tl_progress: "__IMG_tl_progress__", tl_onerm: "__IMG_tl_onerm__", tl_bodyfat: "__IMG_tl_bodyfat__",
+  cv_gulfcrown: "__IMG_cv_gulfcrown__", cv_riyadh: "__IMG_cv_riyadh__", cv_arabian: "__IMG_cv_arabian__", cv_gulfpro: "__IMG_cv_gulfpro__", cv_royalcup: "__IMG_cv_royalcup__", cv_empire: "__IMG_cv_empire__", cv_kwpro26: "__IMG_cv_kwpro26__", cv_saudipro: "__IMG_cv_saudipro__", cv_arnold27: "__IMG_cv_arnold27__", cv_arnolduk27: "__IMG_cv_arnolduk27__", cv_olympia26: "__IMG_cv_olympia26__", cv_spain: "__IMG_cv_spain__", cv_hangzhou: "__IMG_cv_hangzhou__", cv_taiwan: "__IMG_cv_taiwan__", cv_safrica: "__IMG_cv_safrica__", cv_austria: "__IMG_cv_austria__", cv_beijing: "__IMG_cv_beijing__", cv_argentina: "__IMG_cv_argentina__", cv_mumbai: "__IMG_cv_mumbai__", cv_generic: "__IMG_cv_generic__", tl_coach: "__IMG_tl_coach__", tl_nutrition: "__IMG_tl_nutrition__", tl_studies: "__IMG_tl_studies__", tl_facts: "__IMG_tl_facts__", tl_prep: "__IMG_tl_prep__", tl_progress: "__IMG_tl_progress__", tl_onerm: "__IMG_tl_onerm__", tl_bodyfat: "__IMG_tl_bodyfat__", tl_food: "__IMG_tl_food__",
   ath_karim: "__IMG_ath_karim__", ath_marcus: "__IMG_ath_marcus__", ath_cover: "__IMG_ath_cover__",
   club_shpooov: "__IMG_club_shpooov__", club_oxygen: "__IMG_club_oxygen__",
   prod_snickers: "__IMG_prod_snickers__", prod_critical: "__IMG_prod_critical__"
@@ -597,7 +597,7 @@ const POLL = [["Karim Nasser", 38], ["Marcus Hale", 31], ["Viktor Lang", 19], ["
 const TOOLS = [
   { id: "coach", name: "Smart coach", sub: "Your weekly plan built from your goal and level", icon: "bolt", img: "tl_coach" },
   { id: "nutrition", name: "Nutrition calculator", sub: "Daily calories, protein, carbs and fat for your goal", icon: "fork", img: "tl_nutrition" },
-  { id: "food", name: "Food calculator", sub: "Calories and protein in what you eat today", icon: "fork", img: "tl_nutrition" },
+  { id: "food", name: "Food calculator", sub: "Calories and protein in what you eat today", icon: "fork", img: "tl_food" },
   { id: "studies", name: "Recent studies", sub: "Research in plain language, with links", icon: "flask", img: "tl_studies" },
   { id: "facts", name: "Bodybuilding facts", sub: "History, science and nutrition", icon: "bulb", img: "tl_facts" },
   { id: "prep", name: "Prep planner", sub: "Show countdown and weight checkpoints", icon: "calendar", img: "tl_prep" },
