@@ -131,6 +131,9 @@ img{display:block}
 .seg button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--s2);color:#DADAE0;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1A1405}
 .cta{flex:none;display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(17,17,19,.98);border-top:1px solid var(--line)}
+.card-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+.card-box{width:min(380px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:14px;color:var(--text)}
+.card-box img{width:100%;border-radius:12px;display:block}.card-box p{margin:0;font-size:13px;line-height:1.5;color:#C9C9D1;text-align:center}
 .rowcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--s2);border:1px solid var(--line)}
 .medal{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-weight:700}
 
@@ -997,7 +1000,7 @@ const proPage = (a) => {
       <p class="note" style="padding:0">Only results from published sources, each with its link. More shows are added as they are checked.</p>
     </div>
   </div>
-  <div class="cta"><button class="btn ${on ? "line" : "gold"}" style="flex:1" aria-pressed="${on}" data-act="follow" data-v="${a.id}">${on ? "Following" : "Follow"}</button><button class="btn line" data-act="share" data-v="${esc(a.name)}">${ic("share", 18)} Share</button></div>`;
+  <div class="cta"><button class="btn ${on ? "line" : "gold"}" style="flex:1" aria-pressed="${on}" data-act="follow" data-v="${a.id}">${on ? "Following" : "Follow"}</button><button class="btn line" data-act="cardAth" data-v="${a.id}">${ic("share", 18)} Share card</button></div>`;
 };
 
 SCREENS.athlete = (id) => {
@@ -2176,6 +2179,7 @@ const rpSection = () => {
     </div></div>
     <div class="seg" role="group" aria-label="Division">${divs.map((k) => `<button aria-pressed="${d === k}" data-act="rpDiv" data-v="${k}">${DIV_NAMES[k] || k}</button>`).join("")}</div>
     <div class="sec" style="gap:12px"><div class="row g8" style="flex-wrap:wrap"><b class="disp" style="font-size:22px;text-transform:uppercase;letter-spacing:.03em">${DIV_NAMES[d] || d}</b><span class="chip">${o.divs[d].length}</span></div>${body}
+      ${divs.some((x) => rpPick(sh, x).length) ? `<button class="btn gold block" data-act="cardPicks">${ic("share", 18)} ${done ? "Share my points" : "Share my picks"}</button>` : ""}
       ${xl(o.url, "IFBB Pro League")}<p class="note" style="padding:0">Official competitor list. Sorted by pro wins, from each athlete's record.</p></div>`;
 };
 
@@ -2240,6 +2244,74 @@ Object.assign(ACT, {
   predClear: (c) => { delete S.picks[c]; persist(); },
   predReveal: () => { if (!Object.keys(PRED).some((c) => pdPick(c).length)) { toast("Make your picks first."); return; } S.predOut = true; persist(); toast("Real results are in"); },
   predReset: () => { S.predOut = false; S.picks = {}; persist(); }
+});
+
+
+/* ============ Gold share cards: a 1080x1920 story picture drawn on the phone, shared to WhatsApp / Instagram ============ */
+const SITE = "bb365app.github.io/bb365";
+const cardTx = (en) => (S.lang === "ar" ? T(en) : en);
+const cardImg = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const cardBase = async () => {
+  try { await document.fonts.ready; await Promise.all(["800 italic 80px 'Barlow Condensed'", "800 80px 'Noto Kufi Arabic'"].map((f) => document.fonts.load(f))); } catch (e) {}
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
+  x.fillStyle = "#070605"; x.fillRect(0, 0, 1080, 1920);
+  return [c, x, S.lang === "ar"];
+};
+const gold = (x, y0, y1) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, "#F6E3A1"); g.addColorStop(0.55, "#D6B04C"); g.addColorStop(1, "#9A7524"); return g; };
+const fitFont = (x, txt, weight, max, width, fam) => { let n = max; do { x.font = `${weight} ${n}px ${fam}`; n -= 4; } while (x.measureText(txt).width > width && n > 30); };
+const cardText = (x, ar, txt, y, size, color, opts = {}) => { x.direction = ar ? "rtl" : "ltr"; x.textAlign = opts.align || "center"; x.fillStyle = color;
+  if (opts.fit) fitFont(x, txt, opts.weight || 800, size, opts.fit, opts.fam || "'Noto Kufi Arabic', sans-serif"); else x.font = `${opts.weight || 600} ${size}px ${opts.fam || "'Noto Kufi Arabic', sans-serif"}`;
+  x.fillText(txt, opts.x || 540, y); };
+const cardFooter = (x, ar, line) => {
+  x.strokeStyle = "rgba(214,176,76,.45)"; x.lineWidth = 2; x.beginPath(); x.moveTo(140, 1690); x.lineTo(940, 1690); x.stroke();
+  if (line) cardText(x, ar, line, 1650, 40, "#E8E2CF");
+  x.direction = "ltr"; x.textAlign = "center"; x.font = "italic 800 110px 'Barlow Condensed', Impact, sans-serif"; x.fillStyle = gold(x, 1720, 1820); x.fillText("BB365", 540, 1810);
+  cardText(x, false, SITE, 1870, 34, "#9D978A", { weight: 500 });
+};
+const cardRound = (x, cx, y, w, h, r) => { x.beginPath(); x.moveTo(cx + r, y); x.arcTo(cx + w, y, cx + w, y + h, r); x.arcTo(cx + w, y + h, cx, y + h, r); x.arcTo(cx, y + h, cx, y, r); x.arcTo(cx, y, cx + w, y, r); x.closePath(); };
+// the picture, then the phone's share sheet (or a preview to save where there is none)
+const cardShare = async (c, title) => {
+  const blob = await new Promise((ok) => c.toBlob(ok, "image/png")); const file = blob && new File([blob], "bb365.png", { type: "image/png" });
+  try { if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title, text: title + " · " + SITE }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const url = c.toDataURL("image/png"); const ov = document.createElement("div"); ov.className = "card-ov";
+  ov.innerHTML = `<div class="card-box"><img src="${url}" alt=""><p>${esc(cardTx("Press and hold the picture to save it, then share it on WhatsApp or Instagram."))}</p><div class="row g8"><a class="btn gold" style="flex:1" download="bb365.png" href="${url}">${esc(cardTx("Save picture"))}</a><button class="btn line" style="flex:1" data-close>${esc(cardTx("Close"))}</button></div></div>`;
+  ov.addEventListener("click", (ev) => { if (ev.target === ov || ev.target.closest("[data-close]")) ov.remove(); }); document.body.appendChild(ov);
+};
+const athRank = (a) => { const t = a.country === "Kuwait" ? "kw" : a.country === "Saudi Arabia" ? "sa" : GULF.includes(a.country) ? "gulf" : "world";
+  const hit = rkList(t).find(([b]) => b.id === a.id); if (!hit) return ""; const n = hit[1];
+  if (n === 1) return cardTx(RK_NO1[t]); const where = { kw: "Kuwait", sa: "Saudi Arabia", gulf: "Gulf", world: "World level" }[t];
+  return S.lang === "ar" ? `رقم ${n} في ${t === "world" ? "العالم" : T(where)}` : `No. ${n} · ${where}`; };
+Object.assign(ACT, {
+  cardAth: async (id) => { const a = PROS()[id]; if (!a) return; toast(cardTx("Making your card…"));
+    const [c, x, ar] = await cardBase(); const img = await cardImg(IMG.ath_cover);
+    if (img) { const sc = Math.max(1080 / img.width, 1040 / img.height); const w = img.width * sc, h = img.height * sc; x.drawImage(img, (1080 - w) / 2, 0, w, h); }
+    const fade = x.createLinearGradient(0, 560, 0, 1040); fade.addColorStop(0, "rgba(7,6,5,0)"); fade.addColorStop(1, "#070605"); x.fillStyle = fade; x.fillRect(0, 0, 1080, 1060);
+    const rank = athRank(a);
+    if (rank) { x.font = "700 40px 'Noto Kufi Arabic', sans-serif"; const w = x.measureText(rank).width + 80; cardRound(x, 540 - w / 2, 960, w, 76, 38); x.fillStyle = "rgba(214,176,76,.22)"; x.fill(); cardText(x, ar, rank, 1012, 40, "#F1D888", { weight: 700 }); }
+    cardText(x, ar, cardTx(a.name), 1170, 120, "#FFFFFF", { fit: 960, weight: 800 });
+    cardText(x, ar, [a.country ? cardTx(a.country) : "", cardTx(mainDiv(a))].filter(Boolean).join(" · "), 1250, 42, "#B9B3A3", { weight: 500 });
+    [[nPlace(a, 1), "Wins", "#D6B04C"], [nPlace(a, 2), "2nd place", "#C4C4CC"], [nPlace(a, 3), "3rd place", "#CD7F32"]].forEach(([v, l, col], i) => {
+      const bx = ar ? 740 - i * 320 : 100 + i * 320; cardRound(x, bx, 1320, 240, 250, 28); x.fillStyle = "#15130F"; x.fill(); x.strokeStyle = "rgba(214,176,76,.35)"; x.lineWidth = 2; x.stroke();
+      x.direction = "ltr"; x.textAlign = "center"; x.fillStyle = col; x.font = "800 120px 'Barlow Condensed', sans-serif"; x.fillText(String(v), bx + 120, 1460);
+      cardText(x, ar, cardTx(l), 1530, 36, "#B9B3A3", { x: bx + 120, weight: 500 }); });
+    cardFooter(x, ar, cardTx("Full pro record on BB365"));
+    cardShare(c, cardTx(a.name)); },
+  cardPicks: async () => { const shows = rpShows(); const sh = (shows.find(([n]) => n === S.rpEv) || shows[0] || [])[0]; if (!sh) return; const o = COMP.events[sh];
+    toast(cardTx("Making your card…")); const [c, x, ar] = await cardBase();
+    const glow = x.createRadialGradient(540, 0, 40, 540, 0, 900); glow.addColorStop(0, "rgba(241,216,136,.35)"); glow.addColorStop(1, "rgba(7,6,5,0)"); x.fillStyle = glow; x.fillRect(0, 0, 1080, 900);
+    const divs = RP_ORDER.filter((d) => (o.divs[d] || []).length && rpPick(sh, d).length); const done = divs.some((d) => rpTop(o, d).length >= 3);
+    cardText(x, ar, cardTx(done ? "My points" : "My picks"), 230, 120, "#FFFFFF", { weight: 800 });
+    cardText(x, ar, cardTx(sh), 320, 64, "#F1D888", { fit: 960, weight: 700 });
+    const ev = EVENTS.find((e) => e.name === sh); if (ev) cardText(x, ar, cardTx(ev.date) + " · " + cardTx(ev.place), 390, 38, "#B9B3A3", { weight: 500 });
+    let y = divs.length > 2 ? 500 : 560; const rowH = divs.length > 2 ? 70 : 88;
+    divs.slice(0, 4).forEach((d) => { cardText(x, ar, cardTx(DIV_NAMES[d] || d), y, 46, "#D6B04C", { weight: 700 }); y += 26;
+      rpPick(sh, d).forEach((n, i) => { y += rowH; const side = ar ? 960 : 120; const top = rpTop(o, d); const hit = top.length >= 3 && top[i] === n;
+        x.direction = "ltr"; x.textAlign = "center"; x.font = "800 52px 'Barlow Condensed', sans-serif"; x.fillStyle = medalColor(i); x.fillText(String(i + 1), side, y);
+        cardText(x, ar, cardTx(n) + (hit ? "  ✓" : ""), y, 48, hit ? "#7EE2A8" : "#FFFFFF", { align: ar ? "right" : "left", x: ar ? 890 : 190, weight: 600 }); });
+      y += 130; });
+    if (done) { cardText(x, ar, `${rpTotal(sh)} / ${Object.keys(o.divs).filter((d) => o.divs[d].length).length * 10}`, Math.min(y + 90, 1560), 130, "#F1D888", { weight: 800, fam: "'Barlow Condensed', sans-serif" }); }
+    cardFooter(x, ar, cardTx(done ? "Can you beat my score?" : "Pick yours on BB365"));
+    cardShare(c, cardTx(done ? "My points" : "My picks") + " · " + cardTx(sh)); }
 });
 
 /* ============ Arabic / English (UI is written in English; Arabic is applied to the DOM after each render) ============ */
@@ -3014,7 +3086,9 @@ Object.assign(AR, {
   "Predictions are completely free: no entry fee, no betting and no cash prizes.": "التوقعات مجانية بالكامل: بدون رسوم دخول، ولا رهان، ولا جوائز مالية."
 });
 Object.assign(AR, {
-  "Athletes with results": "لاعبين عندهم نتايج", "Real round": "الجولة الحقيقية", "Open": "مفتوحة", "Locked": "مقفلة", "Pro wins": "فوز احترافي", "Official result": "النتيجة الرسمية", "Picks are closed.": "التوقعات تسكرت.",
+  "Athletes with results": "لاعبين عندهم نتايج", "Share card": "شارك البطاقة", "Share my picks": "شارك توقعاتي", "Share my points": "شارك نقاطي", "My picks": "توقعاتي", "My points": "نقاطي",
+  "Making your card…": "قاعد أسوي بطاقتك…", "Full pro record on BB365": "سجله الكامل على BB365", "Pick yours on BB365": "توقّع معي على BB365", "Can you beat my score?": "تقدر تغلبني؟",
+  "Save picture": "احفظ الصورة", "Close": "سكّر", "Press and hold the picture to save it, then share it on WhatsApp or Instagram.": "اضغط على الصورة مطولاً عشان تحفظها، وبعدين نزلها بالواتساب أو الإنستقرام.", "Real round": "الجولة الحقيقية", "Open": "مفتوحة", "Locked": "مقفلة", "Pro wins": "فوز احترافي", "Official result": "النتيجة الرسمية", "Picks are closed.": "التوقعات تسكرت.",
   "Pick the top 3 from the official competitor list. Picks close when the show day starts.": "اختار أول 3 من قائمة المشاركين الرسمية. التوقعات تتسكر أول ما يبدا يوم البطولة.",
   "Your picks are saved. You can change them until the show starts.": "انحفظت توقعاتك، وتقدر تغيرها لين تبدا البطولة.",
   "Picks are locked. The official results appear here after the show.": "التوقعات مقفلة. النتايج الرسمية تطلع هني بعد البطولة.",
