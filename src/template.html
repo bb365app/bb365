@@ -672,7 +672,7 @@ const evChip = (e) => e.status === "live" ? `<span class="chip live"><i class="d
   : e.reg ? `<span class="chip ok">Registration open</span>` : e.real ? `<span class="chip gold">Upcoming</span>` : `<span class="chip gold">Opens ${esc(e.opens)}</span>`;
 const evCard = (e, h, w) => `
   <a href="#event-${e.id}" class="pc" style="height:${h}px${w ? `;width:${w}px` : ""}">
-    <img src="${IMG[e.img]}" alt="" loading="lazy">
+    <img src="${IMG[e.img]}" alt="" loading="lazy" style="object-position:50% 0">
     <div class="pc-body"><div>${evChip(e)}</div><div class="pc-title">${esc(e.name)}</div>
       <div class="pc-sub">${ic("pin", 14)}<span>${esc(e.place)} · ${esc(e.date)}</span></div></div>
   </a>`;
@@ -1310,7 +1310,7 @@ const bigStat = (l, v, sub) => `<div class="fact" style="align-items:flex-start"
 const GOUT = {};
 // the food list, redrawn as you type in the search box
 GOUT.food = () => { const q = S.fq.q.trim().toLowerCase(); return (FOODS || []).filter((f) => !q || (f.ar + " " + f.en).toLowerCase().includes(q)).map((f) => { const v = foodServ(f);
-  return `<div class="rowcard"><div style="flex:1;min-width:0"><b data-keep dir="auto">${esc(foodName(f))}</b><div class="muted" style="font-size:12px;margin-top:2px"><span data-keep>${esc(S.lang === "ar" ? f.sar : f.sen)}</span> (<span>${f.g}</span> g) · <span>${rnd(v.kcal)} kcal</span> · <span>${rnd(v.p)} g</span> <span>protein</span></div></div><button class="ibtn" aria-label="Add" data-act="foodAdd" data-v="${f.id}" style="color:var(--gold-2)">+</button></div>`; }).join("") || `<div class="card" style="padding:16px;color:#C9C9D1">${esc(S.lang === "ar" ? "ما لقينا هالأكلة." : "No food found.")}</div>`; };
+  return `<div class="rowcard"><div style="flex:1;min-width:0"><b data-keep dir="auto">${esc(foodName(f))}</b><div class="muted" style="font-size:12px;margin-top:2px"><span data-keep>${esc(S.lang === "ar" ? f.sar : f.sen)}</span> <span data-keep>(${f.g} ${S.lang === "ar" ? "غ" : "g"})</span> · <span>${rnd(v.kcal)} kcal</span> · <span>${rnd(v.p)} g</span> <span>protein</span></div></div><button class="ibtn" aria-label="Add" data-act="foodAdd" data-v="${f.id}" style="color:var(--gold-2)">+</button></div>`; }).join("") || `<div class="card" style="padding:16px;color:#C9C9D1">${esc(S.lang === "ar" ? "ما لقينا هالأكلة." : "No food found.")}</div>`; };
 const wkOut = (k) => (k === 1 ? "1 week out" : k + " weeks out");
 const stOf = (r) => r.status || "pending";
 const stChip = (s, short) => s === "approved" ? `<span class="chip ok">Approved</span>` : s === "rejected" ? `<span class="chip live">Rejected</span>` : `<span class="chip gold">${short ? "Pending" : "Pending review"}</span>`;
