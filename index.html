@@ -682,10 +682,10 @@ const S = {
   body: Object.assign({ age: "", weight: "", height: "", bf: "", act: "1.55", goal: "1" }, saved.body || {}, { sex: "m" }),
   wk: { prog: "coach", day: (new Date().getDay() + 6) % 7, done: saved.wkdone || {} }, fact: 0, factCat: "all", meals: 4,
   prep: Object.assign({ date: "", weight: "", stage: "" }, saved.prep || {}), log: Array.isArray(saved.log) ? saved.log : [], org: saved.org || {}, orgF: "all",
-  tickets: (Array.isArray(saved.tickets) ? saved.tickets : []).filter((t) => t && EV(t.event)), lang: saved.lang === "ar" ? "ar" : "en", coach: Object.assign({ goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [] }, saved.coach || {}), coachPlan: saved.coachPlan || null, photos: Array.isArray(saved.photos) ? saved.photos : [], groups: saved.groups || null, picks: saved.picks && typeof saved.picks === "object" ? saved.picks : {}, predOut: !!saved.predOut, seen: saved.seen || {}, tk: null, tkFresh: null, rankDiv: "open",
+  tickets: (Array.isArray(saved.tickets) ? saved.tickets : []).filter((t) => t && EV(t.event)), lang: saved.lang === "ar" ? "ar" : "en", coach: Object.assign({ goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [] }, saved.coach || {}), coachPlan: saved.coachPlan || null, photos: Array.isArray(saved.photos) ? saved.photos : [], groups: saved.groups || null, picks: saved.picks && typeof saved.picks === "object" ? saved.picks : {}, rp: saved.rp && typeof saved.rp === "object" ? saved.rp : {}, predOut: !!saved.predOut, seen: saved.seen || {}, tk: null, tkFresh: null, rankDiv: "open",
   orm: { w: "", r: "" }, fat: { neck: "", waist: "", hip: "" }, logIn: { w: "", d: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10) }, s: { q: "" }
 };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ langSet: S.langSet, user: S.user, acct: S.acct, suDone: S.suDone, country: S.country, countryManual: S.countryManual, soonN: S.soonN, regs: S.regs, follow: S.follow, subs: S.subs, body: S.body, wkdone: S.wk.done, prep: S.prep, log: S.log, org: S.org, tickets: S.tickets, seen: S.seen, lang: S.lang, coach: S.coach, coachPlan: S.coachPlan, photos: S.photos, groups: S.groups, picks: S.picks, predOut: S.predOut, remind: S.remind })); } catch (e) {} };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ langSet: S.langSet, user: S.user, acct: S.acct, suDone: S.suDone, country: S.country, countryManual: S.countryManual, soonN: S.soonN, regs: S.regs, follow: S.follow, subs: S.subs, body: S.body, wkdone: S.wk.done, prep: S.prep, log: S.log, org: S.org, tickets: S.tickets, seen: S.seen, lang: S.lang, coach: S.coach, coachPlan: S.coachPlan, photos: S.photos, groups: S.groups, picks: S.picks, rp: S.rp, predOut: S.predOut, remind: S.remind })); } catch (e) {} };
 const spotsTaken = (e) => e.taken + S.regs.filter((r) => r.event === e.id).length;
 const newReg = (eventId) => ({ event: eventId, step: 1, busy: false, pay: "knet", photo: null, errors: {},
   data: { category: "", name: "", dob: "", nat: "Kuwait", phone: "", email: "", height: "", weight: "", club: "Independent", ig: "", rules: false, fit: false } });
@@ -1860,7 +1860,7 @@ function render(keepScroll) {
   const changed = key !== lastRoute;
   if (changed && lastRoute === "alerts-") markSeen();
   if (changed) { S.sheet = null; if (name === "event") { const ev = EV(arg); S.evTab = ev && ev.status === "finished" ? "results" : "overview"; if (ev && ev.res && !ev.res[S.evCat]) S.evCat = (ev.divs || Object.keys(ev.res)).find((d) => ev.res[d]); } if (name === "register" && S.reg && S.reg.justDone) S.reg.justDone = false; }
-  if (["rankings", "athletes", "athlete", "search", "event"].includes(name)) loadFV();
+  if (["rankings", "athletes", "athlete", "search", "event", "predict"].includes(name)) loadFV();
   try { view.innerHTML = SCREENS[name](arg); } catch (err) { console.error(err); view.innerHTML = notFound(); }
   const ns = view.querySelector(".scroll"); if (ns) ns.scrollTop = top;
   if (!changed) view.querySelectorAll(".view-in").forEach((x) => x.classList.remove("view-in"));
@@ -2133,6 +2133,52 @@ const pdMine = () => (S.predOut ? Object.keys(PRED).reduce((t, c) => t + pdDiv(c
 const pdRows = () => [["You", pdMine(), true], ...PD_FR.map(([n, a, b]) => [n, a + (S.predOut ? b : 0), false])].sort((a, b) => b[1] - a[1] || (a[2] ? -1 : b[2] ? 1 : 0));
 const pdRank = () => { const r = pdRows(); return [r.findIndex((x) => x[2]) + 1, r.length]; };
 const pdDone = () => Object.keys(PRED).filter((c) => pdPick(c).length === 3).length;
+/* Real round: the official competitor list of the next shows (competitors.json, read from each show's IFBB Pro League page by
+   scripts/fetch_competitors.py). Picks close when the show day starts in the Gulf (00:00, UTC+3) and are scored from the official
+   results on the same page. Same points as the practice round. */
+let COMP = null;
+const RP_ORDER = ["open", "212", "classic", "physique", "wheelchair"];
+const rpLock = (o) => Date.parse(o.start + "T00:00:00+03:00");
+const rpShows = () => COMP ? Object.entries(COMP.events).filter(([, o]) => o && o.divs && Object.keys(o.divs).some((d) => (o.divs[d] || []).length) && /^\d{4}-\d\d-\d\d$/.test(o.start || ""))
+  .sort((a, b) => (/saudi|kuwait|dubai|bahrain|oman|qatar|emirates/i.test(b[0]) - /saudi|kuwait|dubai|bahrain|oman|qatar|emirates/i.test(a[0])) || a[1].start.localeCompare(b[1].start)) : [];
+const rpPick = (sh, d) => { const o = COMP && COMP.events[sh]; const p = S.rp[sh] && Array.isArray(S.rp[sh][d]) ? S.rp[sh][d] : [];
+  return o && o.divs[d] ? p.filter((n) => o.divs[d].some((x) => x[0] === n)).slice(0, 3) : []; };
+const rpTop = (o, d) => ((o.results || {})[d] || []).filter((r) => r[0] <= 3).sort((a, b) => a[0] - b[0]).map((r) => r[1]);
+const rpPts = (o, sh, d, i) => { const n = rpPick(sh, d)[i], r = rpTop(o, d); return !n || r.length < 3 ? 0 : r[i] === n ? PD_PTS[i] : r.includes(n) ? 1 : 0; };
+const rpTotal = (sh) => { const o = COMP.events[sh]; return Object.keys(o.divs).reduce((t, d) => t + [0, 1, 2].reduce((u, i) => u + rpPts(o, sh, d, i), 0), 0); };
+const rpWins = (n) => { const a = PROS()[athKey(n, "")]; return a ? nPlace(a, 1) : 0; };
+const rpSection = () => {
+  const shows = rpShows(); if (!shows.length) return "";
+  const sh = shows.some(([n]) => n === S.rpEv) ? S.rpEv : shows[0][0]; const o = COMP.events[sh];
+  const divs = RP_ORDER.filter((d) => (o.divs[d] || []).length); const d = divs.includes(S.rpDiv) ? S.rpDiv : divs[0];
+  const ev = EVENTS.find((e) => e.name === sh); const locked = Date.now() >= rpLock(o); const top = rpTop(o, d); const done = top.length >= 3;
+  const pick = rpPick(sh, d); const picked = divs.filter((x) => rpPick(sh, x).length === 3).length;
+  const list = o.divs[d].slice().sort((a, b) => rpWins(b[0]) - rpWins(a[0]) || a[0].localeCompare(b[0]));
+  let body;
+  if (!locked) {
+    const left = 3 - pick.length;
+    body = `<p class="pd-hint">${left === 3 ? "Tap 3 athletes in the order you think they will finish." : left ? left + " more to pick." : "Your picks are saved. You can change them until the show starts."}</p>
+      <div class="pd-slots" role="group" aria-label="Your top 3">${[0, 1, 2].map((i) => `<div class="pd-slot${pick[i] ? " f" : ""}"><span>${ORD[i]}</span><b dir="auto">${pick[i] ? esc(pick[i]) : "–"}</b></div>`).join("")}</div>
+      <div class="pd-list">${list.map(([n, cc]) => { const i = pick.indexOf(n), w = rpWins(n); return `<button class="pd-row" aria-pressed="${i >= 0}" data-act="rpPick" data-v="${d}|${esc(n)}"><span class="pd-n">${i >= 0 ? i + 1 : ""}</span><span style="flex:1;min-width:0"><b dir="auto" style="display:block;font-size:14px">${esc(n)}</b><span class="muted" style="font-size:12px"><span>${esc(cc)}</span>${w ? ` · <span>${w}</span> <span>Pro wins</span>` : ""}</span></span></button>`; }).join("")}</div>
+      ${pick.length ? `<button class="btn line sm" style="align-self:flex-start" data-act="rpClear" data-v="${d}">${ic("refresh", 16)} Clear picks</button>` : ""}`;
+  } else if (done) {
+    body = `<h3 class="pd-h">Official result</h3>${top.map((n, i) => { const cc = (o.divs[d].find((x) => x[0] === n) || [])[1] || ""; return `<div class="rowcard"><div class="medal" style="color:${medalColor(i)};border-color:${medalColor(i)}">${i + 1}</div><div dir="auto" style="flex:1;min-width:0;font-weight:600">${esc(n)}</div><span class="muted" style="font-weight:600;font-size:12px">${esc(cc)}</span></div>`; }).join("")}
+      <h3 class="pd-h">Your picks</h3>${pick.length ? pick.map((n, i) => { const pts = rpPts(o, sh, d, i), at = top.indexOf(n); return `<div class="pd-out${at === i ? " hit" : ""}"><b class="pd-o">${ORD[i]}</b><div style="flex:1;min-width:0"><b dir="auto" style="display:block;font-size:14px">${esc(n)}</b><span class="muted" style="font-size:12px">${at === i ? "Correct" : at >= 0 ? "Finished " + ORD[at] : "Outside the top 3"}</span></div><span class="pts num">+${pts} pts</span></div>`; }).join("") : fEmpty("You did not pick this division.")}`;
+  } else {
+    body = `<p class="pd-hint">Picks are locked. The official results appear here after the show.</p>${pick.length ? pick.map((n, i) => `<div class="pd-out"><b class="pd-o">${ORD[i]}</b><div style="flex:1;min-width:0"><b dir="auto" style="display:block;font-size:14px">${esc(n)}</b></div></div>`).join("") : fEmpty("You did not pick this division.")}`;
+  }
+  return `<div class="sec"><div class="sec-h"><h2>Real round</h2><span class="chip ${locked ? (done ? "ok" : "live") : "gold"}">${locked ? (done ? "Final" : "Locked") : "Open"}</span></div></div>
+    ${shows.length > 1 ? `<div class="seg" role="group" aria-label="Show">${shows.map(([n]) => `<button aria-pressed="${n === sh}" data-act="rpEv" data-v="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
+    <div class="sec"><div class="card pd-ev">
+      ${ev ? `<a href="#event-${ev.id}" class="row" style="gap:12px"><img src="${IMG[ev.img]}" alt="" style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none"><div style="flex:1;min-width:0"><b style="font-size:15px">${esc(ev.name)}</b><div class="muted" style="font-size:12px;margin-top:2px"><span>${esc(ev.date)}</span> · <span>${esc(ev.place)}</span></div></div>${ic("chev", 18)}</a>` : `<b style="font-size:15px">${esc(sh)}</b>`}
+      <p class="pd-hint" style="font-size:13px">${locked ? (done ? "The official results are in. Your points are below." : "The show has started. Picks are closed.") : "Pick the top 3 from the official competitor list. Picks close when the show day starts."}</p>
+      <div class="pd-stat"><div><span>Your points</span><b class="num">${rpTotal(sh)}</b></div><div><span>Most possible</span><b class="num">${divs.length * 10}</b></div><div><span>Divisions picked</span><b class="num">${picked} / ${divs.length}</b></div></div>
+    </div></div>
+    <div class="seg" role="group" aria-label="Division">${divs.map((k) => `<button aria-pressed="${d === k}" data-act="rpDiv" data-v="${k}">${DIV_NAMES[k] || k}</button>`).join("")}</div>
+    <div class="sec" style="gap:12px"><div class="row g8" style="flex-wrap:wrap"><b class="disp" style="font-size:22px;text-transform:uppercase;letter-spacing:.03em">${DIV_NAMES[d] || d}</b><span class="chip">${o.divs[d].length}</span></div>${body}
+      ${xl(o.url, "IFBB Pro League")}<p class="note" style="padding:0">Official competitor list. Sorted by pro wins, from each athlete's record.</p></div>`;
+};
+
 SCREENS.predict = () => {
   const e = homeEv() || EV("olympia26"); const c = PD_ORDER.includes(S.predCat) ? S.predCat : "classic"; const st = pdState(c); const P = PRED[c]; const pick = pdPick(c);
   const cn = CATS.find((x) => x.id === c).name; const [rk, of] = pdRank();
@@ -2156,24 +2202,35 @@ SCREENS.predict = () => {
   return `
   <div class="scroll view-in"><div class="toolhead"><a href="#home" class="ibtn" aria-label="Back to home">${ic("back")}</a><h1 tabindex="-1" data-focus>Predictions</h1><span style="width:44px"></span></div>
     <p class="lead">Pick the top 3 in each division. You earn points when the results come in.</p>
-    <div class="sec"><div class="card pd-ev">
+    ${rpSection()}
+    ${rpShows().length ? `<div class="sec"><div class="sec-h"><h2>Practice round</h2><span class="chip">Olympia 2026</span></div></div>` : `<div class="sec"><div class="card pd-ev">
       <a href="#event-${e.id}" class="row" style="gap:12px"><img src="${IMG[e.img]}" alt="" style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none"><div style="flex:1;min-width:0"><b style="font-size:15px">${esc(e.name)}</b><div class="muted" style="font-size:12px;margin-top:2px"><span>${esc(e.date)}</span> · <span>${esc(e.place)}</span></div></div><span class="chip gold">Upcoming</span></a>
       <p class="pd-hint" style="font-size:13px">Real picks open when the start list is published. Until then, practise on Mr. Olympia 2026: pick the top 3, then see the real results.</p>
       <div class="pd-stat"><div><span>Your points</span><b class="num">${pdMine()}</b></div><div><span>Most possible</span><b class="num">${Object.keys(PRED).length * 10}</b></div><div><span>Divisions picked</span><b class="num">${pdDone()} / ${Object.keys(PRED).length}</b></div></div>
     </div></div>
-    <div class="sec"><div class="sec-h"><h2>Practice round</h2><span class="chip">Olympia 2026</span></div></div>
+    <div class="sec"><div class="sec-h"><h2>Practice round</h2><span class="chip">Olympia 2026</span></div></div>`}
     <div class="seg" role="group" aria-label="Division">${PD_ORDER.map((k) => `<button aria-pressed="${c === k}" data-act="predCat" data-v="${k}">${CATS.find((x) => x.id === k).name}</button>`).join("")}</div>
     <div class="sec" style="gap:12px"><div class="row g8" style="flex-wrap:wrap"><b class="disp" style="font-size:22px;text-transform:uppercase;letter-spacing:.03em">${cn}</b>${chip}${st === "open" && pdLock(c) ? `<span class="muted" style="font-size:12px">Picks lock at ${pdLock(c)}</span>` : ""}</div>${body}</div>
     <div class="sec"><div class="card form" style="gap:12px"><b style="font-size:16px">Real results</b><p style="margin:0;font-size:14px;line-height:1.5;color:#D8D8DE">${S.predOut ? "The real Olympia 2026 results are in. Open each division to see your points." : "When you have made your picks, bring in the real Olympia 2026 results to see your points."}</p>
       ${S.predOut ? `<button class="btn line block" data-act="predReset">${ic("refresh", 18)} Start over</button>` : `<button class="btn gold block" data-act="predReveal">${ic("flame", 18)} Show the real results</button>`}${xl(PRED_SRC, "Fitness Volt")}</div></div>
     <div class="sec" style="gap:10px"><div class="sec-h"><h2>How points work</h2></div><div class="card" style="padding:6px 16px">${[["Correct winner", 5], ["Correct 2nd place", 3], ["Correct 3rd place", 2], ["In the top 3, wrong place", 1]].map(([l, p]) => `<div class="sum"><span>${l}</span><b class="num">+${p}</b></div>`).join("")}</div></div>
-    <div class="sec" style="gap:10px"><div class="sec-h"><h2>Coming up</h2></div><a href="#event-${e.id}" class="rowcard"><span class="chip gold" style="padding:10px;flex:none">${ic("calendar", 20)}</span><div style="flex:1;min-width:0"><b>${esc(e.name)}</b><div class="muted" style="font-size:12px;margin-top:2px">Predictions open when the start list is published.</div></div>${ic("chev", 18)}</a></div>
+    ${rpShows().length ? "" : `<div class="sec" style="gap:10px"><div class="sec-h"><h2>Coming up</h2></div><a href="#event-${e.id}" class="rowcard"><span class="chip gold" style="padding:10px;flex:none">${ic("calendar", 20)}</span><div style="flex:1;min-width:0"><b>${esc(e.name)}</b><div class="muted" style="font-size:12px;margin-top:2px">Predictions open when the start list is published.</div></div>${ic("chev", 18)}</a></div>`}
     <p class="note" style="padding:0 20px">The practice round uses the real Mr. Olympia 2026 top 5 and results. Points with friends start when real accounts are ready.</p>
     <p class="note" style="padding:0 20px">Predictions are completely free: no entry fee, no betting and no cash prizes.</p>
   </div>${tabbar("home")}`;
 };
 Object.assign(ACT, {
   predCat: (v) => { S.predCat = v; },
+  rpEv: (v) => { S.rpEv = v; S.rpDiv = null; },
+  rpDiv: (v) => { S.rpDiv = v; },
+  rpPick: (v) => {
+    const k = v.indexOf("|"); const d = v.slice(0, k), n = v.slice(k + 1); const sh = (rpShows().find(([x]) => x === S.rpEv) || rpShows()[0] || [])[0];
+    const o = sh && COMP.events[sh]; if (!o || Date.now() >= rpLock(o)) { toast("Picks are closed."); return; }
+    const p = rpPick(sh, d); const i = p.indexOf(n);
+    if (i >= 0) p.splice(i, 1); else if (p.length < 3) p.push(n); else { toast("You already picked 3. Tap one to remove it."); return; }
+    S.rp[sh] = Object.assign({}, S.rp[sh], { [d]: p }); persist();
+  },
+  rpClear: (d) => { const sh = (rpShows().find(([x]) => x === S.rpEv) || rpShows()[0] || [])[0]; if (sh && S.rp[sh]) { delete S.rp[sh][d]; persist(); } },
   pick: (v) => {
     const k = v.indexOf("|"); const c = v.slice(0, k), n = v.slice(k + 1); if (pdState(c) !== "open") return;
     const p = pdPick(c); const i = p.indexOf(n);
@@ -2919,7 +2976,13 @@ function loadFV() { return fvLoading || (fvLoading = (async () => {
   } catch (e) {}
 })()); }
 const FV_WORDS = {}; // words inside contest names, from athletes_ar.json
-const FV_NEED = ["rankings", "athletes", "athlete", "search", "event"]; // screens that use athletes.json
+const FV_NEED = ["rankings", "athletes", "athlete", "search", "event", "predict"]; // screens that use athletes.json
+(async () => { // competitors.json: official competitor lists and results for the real predictions round
+  if (!/^https?:$/.test(location.protocol)) return;
+  try { const r = await fetch("competitors.json", { cache: "no-cache" }); if (!r.ok) return; const j = await r.json();
+    if (j && j.events && typeof j.events === "object") { COMP = { updated: String(j.updated || ""), events: j.events }; if (["predict", "home"].includes(route()[0])) render(true); }
+  } catch (e) {}
+})();
 AR_RX.push([/^(\d+)(?:st|nd|rd|th)$/, (m, n) => `المركز ${n}`]);
 AR_RX.push([/^Masters (\d+)\+$/, (m, n) => `ماسترز فوق ${n}`]);
 Object.assign(AR, {
@@ -2951,7 +3014,12 @@ Object.assign(AR, {
   "Predictions are completely free: no entry fee, no betting and no cash prizes.": "التوقعات مجانية بالكامل: بدون رسوم دخول، ولا رهان، ولا جوائز مالية."
 });
 Object.assign(AR, {
-  "Athletes with results": "لاعبين عندهم نتايج", "Share": "مشاركة", "Link copied": "انتسخ الرابط", "BB365 Rankings": "تصنيف BB365",
+  "Athletes with results": "لاعبين عندهم نتايج", "Real round": "الجولة الحقيقية", "Open": "مفتوحة", "Locked": "مقفلة", "Pro wins": "فوز احترافي", "Official result": "النتيجة الرسمية", "Picks are closed.": "التوقعات تسكرت.",
+  "Pick the top 3 from the official competitor list. Picks close when the show day starts.": "اختار أول 3 من قائمة المشاركين الرسمية. التوقعات تتسكر أول ما يبدا يوم البطولة.",
+  "Your picks are saved. You can change them until the show starts.": "انحفظت توقعاتك، وتقدر تغيرها لين تبدا البطولة.",
+  "Picks are locked. The official results appear here after the show.": "التوقعات مقفلة. النتايج الرسمية تطلع هني بعد البطولة.",
+  "The show has started. Picks are closed.": "البطولة بدت، والتوقعات تسكرت.", "The official results are in. Your points are below.": "نزلت النتايج الرسمية، ونقاطك تحت.",
+  "Official competitor list. Sorted by pro wins, from each athlete's record.": "قائمة المشاركين الرسمية، مرتبة حسب عدد انتصارات كل لاعب في بطولات المحترفين.", "Share": "مشاركة", "Link copied": "انتسخ الرابط", "BB365 Rankings": "تصنيف BB365",
   "Reminders show inside the app, in Alerts. Phone notifications come later.": "التذكيرات تطلع داخل البرنامج في صفحة التنبيهات. تنبيهات التلفون نضيفها بعدين.", "Unplaced": "بدون مركز", "Full record · Fitness Volt": "السجل الكامل · Fitness Volt", "Wins:": "الانتصارات:", "Updated:": "آخر تحديث:",
   "Every professional contest counts, from each athlete’s first show until now.": "كل بطولات المحترفين محسوبة، من أول بطولة للاعب لين اليوم.",
   "Source: the Fitness Volt pro database, recorded from NPC Contests and the IFBB Pro League.": "المصدر: قاعدة بيانات Fitness Volt للمحترفين، ونتايجها من NPC Contests وIFBB Pro League.", "World level": "مستوى عالمي", "Kuwait No. 1": "الأول في الكويت", "Saudi No. 1": "الأول في السعودية", "Gulf No. 1": "الأول في الخليج", "World No. 1": "الأول عالمياً",

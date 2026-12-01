@@ -1,0 +1,450 @@
+{
+ "updated": "2026-12-01T21:18:38Z",
+ "source": "IFBB Pro League",
+ "events": {
+  "Taiwan Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-taiwan-pro-grand-finale/",
+   "start": "2026-12-04",
+   "divs": {
+    "212": [
+     [
+      "Halil Bakirci",
+      "Turkey"
+     ],
+     [
+      "Jae Sang Choi",
+      "South Korea"
+     ],
+     [
+      "Yeong Hong Chua",
+      "Malaysia"
+     ],
+     [
+      "Seojin Ham",
+      "South Korea"
+     ],
+     [
+      "Seonghwan Kim",
+      "South Korea"
+     ],
+     [
+      "Young Beom Kim",
+      "South Korea"
+     ],
+     [
+      "Young Gyu Kim",
+      "South Korea"
+     ],
+     [
+      "Seongil Lyu",
+      "South Korea"
+     ],
+     [
+      "Andrei Melnikov",
+      "Russia"
+     ],
+     [
+      "Asmawi Zolkifli",
+      "Malaysia"
+     ]
+    ],
+    "classic": [
+     [
+      "Piotr Borecki",
+      "Poland"
+     ],
+     [
+      "Kent Cabugsa",
+      "Philippines"
+     ],
+     [
+      "Shao-Tsu Chih",
+      "Taiwan, China"
+     ],
+     [
+      "Kei Furukoshi",
+      "Japan"
+     ],
+     [
+      "Jun Lang Han",
+      "Taiwan, China"
+     ],
+     [
+      "Choi Heewon",
+      "South Korea"
+     ],
+     [
+      "Wen Hsin Huang",
+      "Taiwan, China"
+     ],
+     [
+      "Jonas Jamena",
+      "Philippines"
+     ],
+     [
+      "Jongmin Lee",
+      "South Korea"
+     ],
+     [
+      "Jordan Madaschi",
+      "Australia"
+     ],
+     [
+      "Mohamed Mowafi",
+      "UAE"
+     ],
+     [
+      "Munkhod Munkhnar",
+      "Mongolia"
+     ],
+     [
+      "Jenev Varghese",
+      "UAE"
+     ],
+     [
+      "Szu Chi Wang",
+      "Taiwan, China"
+     ],
+     [
+      "Chi Hung Wu",
+      "Taiwan, China"
+     ]
+    ],
+    "physique": [
+     [
+      "Gantulga Altankhuyag",
+      "Mongolia"
+     ],
+     [
+      "Chien Hsin Chen",
+      "Taiwan, China"
+     ],
+     [
+      "Surojit Dey",
+      "India"
+     ],
+     [
+      "Son Hong",
+      "Vietnam"
+     ],
+     [
+      "Farouq Ishimoto",
+      "Japan"
+     ],
+     [
+      "Dylan Lin",
+      "USA"
+     ],
+     [
+      "Chuan-Yu Liu",
+      "Taiwan, China"
+     ],
+     [
+      "Chung Jen Liu",
+      "Taiwan, China"
+     ],
+     [
+      "Shoya Morita",
+      "Japan"
+     ],
+     [
+      "Juma Mubarak",
+      "UAE"
+     ],
+     [
+      "Fendik Novianto",
+      "Indonesia"
+     ],
+     [
+      "Khrisna Purnama Putra",
+      "Indonesia"
+     ],
+     [
+      "Muhammad Rifqi",
+      "Indonesia"
+     ],
+     [
+      "Natsuki Takaramura",
+      "Japan"
+     ],
+     [
+      "Kazuya Tsuzuki",
+      "Japan"
+     ],
+     [
+      "Hung Yi Wu",
+      "Taiwan, China"
+     ],
+     [
+      "Kung Yi Ming",
+      "Malaysia"
+     ]
+    ]
+   },
+   "results": {}
+  },
+  "Saudi Arabia Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-saudi-arabia-pro/",
+   "start": "2026-12-05",
+   "divs": {
+    "212": [
+     [
+      "Mahmoud Abdelhalim",
+      "Egypt"
+     ],
+     [
+      "Khalid Afousse",
+      "UAE"
+     ],
+     [
+      "Galal Ahmed",
+      "Egypt"
+     ],
+     [
+      "Mohamed Al Zahmi",
+      "UAE"
+     ],
+     [
+      "Ahmad Adel Dokhy",
+      "Norway"
+     ],
+     [
+      "Kamal El Gargni",
+      "USA"
+     ],
+     [
+      "Omar Ghafari",
+      "Palestine"
+     ],
+     [
+      "Mohamed Gomaa",
+      "Egypt"
+     ],
+     [
+      "Moukhlise Hassoune",
+      "Morocco"
+     ],
+     [
+      "Osama Hikmat",
+      "Iraq"
+     ],
+     [
+      "Haji Khalid",
+      "Iraq"
+     ],
+     [
+      "Rajakumaran Mathavan",
+      "UAE"
+     ],
+     [
+      "Yasin Qaderi",
+      "Afghanistan"
+     ],
+     [
+      "Ibrahim Salama",
+      "Egypt"
+     ],
+     [
+      "Adel Senani",
+      "Algeria"
+     ],
+     [
+      "Abdel Hameed Shabaan",
+      "Egypt"
+     ],
+     [
+      "Abdelfatah Smail",
+      "Egypt"
+     ]
+    ],
+    "classic": [
+     [
+      "Bader Al Antaif",
+      "Saudi Arabia"
+     ],
+     [
+      "Ahmed Alkhalifah",
+      "Egypt"
+     ],
+     [
+      "Ali Alsaeedi",
+      "Iraq"
+     ],
+     [
+      "Hadif Alsuwaidi",
+      "UAE"
+     ],
+     [
+      "Ahmed Chafni",
+      "UAE"
+     ],
+     [
+      "Mohamed Gouda",
+      "UAE"
+     ],
+     [
+      "Edgard John-Augustin",
+      "France"
+     ],
+     [
+      "Hashem Mahmoud",
+      "Egypt"
+     ],
+     [
+      "Mohammed Murshed",
+      "Iraq"
+     ],
+     [
+      "Fabrice Simofotso",
+      "Cameroon"
+     ],
+     [
+      "Jimmy Tonkinson",
+      "UK"
+     ]
+    ],
+    "physique": [
+     [
+      "Saleh Al Hashemi",
+      "Oman"
+     ],
+     [
+      "Abdullah Al Sabea",
+      "Kuwait"
+     ],
+     [
+      "Mahmut Alan",
+      "Turkey"
+     ],
+     [
+      "Qaisar Alasi",
+      "Bahrain"
+     ],
+     [
+      "Ali Albaghli",
+      "Kuwait"
+     ],
+     [
+      "Hashem Alfotewi",
+      "Saudi Arabia"
+     ],
+     [
+      "Mishal Alhassan",
+      "Saudi Arabia"
+     ],
+     [
+      "Mahmood Al-Maghrabi",
+      "Bahrain"
+     ],
+     [
+      "Mohammad Almansouri",
+      "Kuwait"
+     ],
+     [
+      "Omar Almershad",
+      "Kuwait"
+     ],
+     [
+      "Mohammad Almutawah",
+      "Kuwait"
+     ],
+     [
+      "Waleed Alodhaibi",
+      "Saudi Arabia"
+     ],
+     [
+      "Bader Alsabri",
+      "Kuwait"
+     ],
+     [
+      "Sanad Alsanad",
+      "Kuwait"
+     ],
+     [
+      "Ahmad Alshammari",
+      "Kuwait"
+     ],
+     [
+      "Faisal Altararwah",
+      "Kuwait"
+     ],
+     [
+      "Sultan Bash",
+      "Saudi Arabia"
+     ],
+     [
+      "Abdurrazag Benyazid",
+      "Libya"
+     ],
+     [
+      "Saad Binhashim",
+      "Saudi Arabia"
+     ],
+     [
+      "Ibrahim Cheikh Ousmane",
+      "Saudi Arabia"
+     ],
+     [
+      "Karim Esmat",
+      "Kuwait"
+     ],
+     [
+      "Hassan Farag",
+      "Egypt"
+     ],
+     [
+      "Youssef Hassan",
+      "Egypt"
+     ],
+     [
+      "Mowafaq Ismael",
+      "Hungary"
+     ],
+     [
+      "Ozcan Kirant",
+      "Turkey"
+     ],
+     [
+      "Husain Manowchehri",
+      "Bahrain"
+     ],
+     [
+      "Maged Mansour",
+      "Egypt"
+     ],
+     [
+      "Joseph Pappoe",
+      "UK"
+     ],
+     [
+      "Azad Selivanay",
+      "Iraq"
+     ],
+     [
+      "Michael Van Niekerk",
+      "Kuwait"
+     ]
+    ]
+   },
+   "results": {}
+  },
+  "Austria Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-musclecontest-austria-pro/",
+   "start": "2026-12-12",
+   "divs": {},
+   "results": {}
+  },
+  "Argentina Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-argentina-sur-pro-cup/",
+   "start": "2026-12-13",
+   "divs": {},
+   "results": {}
+  },
+  "Huanji China Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-huanji-china-pro-7/",
+   "start": "2026-12-13",
+   "divs": {},
+   "results": {}
+  }
+ }
+}

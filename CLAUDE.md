@@ -32,6 +32,7 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
   - `events_manual.json` hand-checked events not on that schedule yet (updated by a weekly scheduled Claude check, Saturdays 09:34 Riyadh)
   - `streams.json` live-stream links by event id (YouTube plays inside the app; Instagram/TikTok open a button)
   - `athletes.json` full pro records (men only) from the Fitness Volt database, by `scripts/fetch_athletes.py` (weekly, `.github/workflows/athletes.yml`): the world's top athletes by wins, every Gulf athlete, and every athlete named in the app's own results. The Rankings screen (Kuwait, Saudi Arabia, Gulf, World level) ranks by first places, then second, then third, with no extra weight for any show (owner's rule).
+  - `competitors.json` official competitor lists and results of the next shows, read hourly from each show's IFBB Pro League page by `scripts/fetch_competitors.py`. Powers the real predictions round (picks close at 00:00 Gulf time on show day, scored from the official results).
   - `athletes_ar.json` Arabic athlete names, countries, divisions and the words inside contest names. New names the robot brings in need adding here.
 - `.github/workflows/publish.yml` runs the robots and publishes to GitHub Pages on every push to `main` and every hour.
 
