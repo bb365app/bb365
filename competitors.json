@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T22:49:19Z",
+ "updated": "2026-12-04T01:20:36Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -443,6 +443,12 @@
   "Huanji China Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-huanji-china-pro-7/",
    "start": "2026-12-13",
+   "divs": {},
+   "results": {}
+  },
+  "India Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-india-pro/",
+   "start": "2026-12-18",
    "divs": {},
    "results": {}
   }
