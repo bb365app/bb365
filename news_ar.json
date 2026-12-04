@@ -1,8 +1,6 @@
 {
   "note": "Arabic headlines for news.json, keyed by the story link. Filled by the translation check; the app shows them when the language is Arabic.",
   "titles": {
-    "https://www.muscleandfitness.com/flexonline/flex-news/when-was-ronnie-colemans-best-year-tmp-picks-the-bodybuilding-icons-greatest-stage-look/": "متى كانت أفضل سنة لروني كولمان؟ برنامج TMP يختار أقوى ظهور له على المسرح",
-    "https://www.muscleandfitness.com/flexonline/flex-news/2026-amateur-olympia-las-vegas-results/": "نتائج أولمبيا الهواة 2026 في لاس فيغاس",
     "https://www.muscleandfitness.com/athletes-celebrities/pro-tips/why-cindy-helped-walker-scobells-training-work-like-magic/": "لماذا جعل تمرين «سيندي» تدريبات ووكر سكوبل تنجح بشكل مذهل",
     "https://www.muscleandfitness.com/flexonline/flex-news/blessing-awodibu-wins-the-2026-big-man-weekend-pro-in-spain-earns-his-spot-at-2027-olympia/": "بليسينغ أووديبو يفوز ببطولة بيغ مان ويكند برو 2026 في إسبانيا ويحجز مقعده في أولمبيا 2027",
     "https://fitnessvolt.com/arnold-schwarzenegger-talks-hard-cardio-and-fat-burn/": "أرنولد شوارزنيجر يكشف: هل يستمر حرق الدهون لساعات بعد تمارين الكارديو الشاقة؟",
