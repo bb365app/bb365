@@ -13,7 +13,7 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
 - **Arabic everywhere** when the app is in Arabic, including athlete names (see the Arabic name list near the end of `src/template.html`).
 - Clubs and Shop are **hidden** (owner, Dec 1, 2026): the bar has 4 tabs (Home, Events, Tools, Profile) until partners sign. Their screens stay in the code (`clubs`, `shop`, `clubsFull`, `shopFull`); old links go Home.
 - Prices: KD for Kuwait, SAR for Saudi Arabia; country is detected from the phone's time zone and can be changed in Profile.
-- Welcome flow: animated logo and stage light, then Create account / Sign in (English), then language choice last. Accounts are demo only (saved on the phone; passwords never stored).
+- Welcome flow: animated logo and stage light, then Create account / Sign in (English), then language choice last. Accounts are real (owner, Dec 4, 2026): email + password through Supabase project `rnjljbtpxdbvomiklrpf` (Europe). Tables and rules are in `supabase/*.sql` (the owner pastes them in Supabase > SQL Editor). Predictions sync to the `predictions` table and lock per the `shows` table. "Confirm email" is off because the free mailer only sends to the owner. Only the publishable key lives in the app; never ask for or store the secret key.
 - Tools page: two-column grid of gold drawings.
 - Featured athletes: عشوي العنزي (@3shwe) and بدران (@vbadrann). Featured clubs: SHPOOOV and OXYGEN.
 
