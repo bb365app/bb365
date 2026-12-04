@@ -678,7 +678,7 @@ const S = {
     try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; if (tz === "Asia/Riyadh") return "sa"; if (tz === "Asia/Kuwait") return "kw"; } catch (e) {}
     try { const r = (navigator.languages || [navigator.language || ""]).join(" "); if (/-SA\b/i.test(r)) return "sa"; } catch (e) {}
     return "kw"; })(),
-  user: saved.user && typeof saved.user === "object" && saved.user.phone ? saved.user : null, acct: saved.acct && typeof saved.acct === "object" && saved.acct.phone ? saved.acct : saved.user && saved.user.phone ? saved.user : null, suDone: !!saved.suDone, langSet: !!saved.langSet || (!!saved.lang && !!saved.suDone),
+  user: saved.user && typeof saved.user === "object" && saved.user.id ? saved.user : null, acct: null, suDone: !!saved.suDone, langSet: !!saved.langSet || (!!saved.lang && !!saved.suDone),
   su: { mode: "up", f: { name: "", phone: "", email: "", pass: "" }, err: {} },
   regs: (Array.isArray(saved.regs) ? saved.regs : []).filter((r) => r && EV(r.event)), follow: saved.follow || {}, subs: saved.subs || {}, soonN: saved.soonN && typeof saved.soonN === "object" ? saved.soonN : {}, plan: {}, remind: saved.remind && typeof saved.remind === "object" ? saved.remind : {},
   filter: "all", liveCat: "open", evTab: "overview", evCat: "open", shopCat: "supplements", cart: {}, sheet: null,
@@ -1118,7 +1118,7 @@ SCREENS.profile = () => {
   return `
   <div class="scroll view-in">
     <div class="top"><h1 class="title" tabindex="-1" data-focus>Profile</h1></div>
-    <div class="sec">${S.user ? `<div class="rowcard"><span class="chip gold" style="padding:10px;flex:none">${ic("user", 20)}</span><div style="flex:1;min-width:0"><b dir="auto">${esc(S.user.name)}</b><div class="muted" style="font-size:12px;margin-top:2px" dir="ltr" data-keep>${esc(S.user.cc + " " + S.user.phone)}</div></div><button class="btn line sm" data-act="signOut">Sign out</button></div>`
+    <div class="sec">${S.user ? `<div class="rowcard"><span class="chip gold" style="padding:10px;flex:none">${ic("user", 20)}</span><div style="flex:1;min-width:0"><b dir="auto">${esc(S.user.name)}</b><div class="muted" style="font-size:12px;margin-top:2px" dir="ltr" data-keep>${esc(S.user.email || "")}</div></div><button class="btn line sm" data-act="signOut">Sign out</button></div>`
       : `<a href="#signup" class="btn gold block">${ic("user", 18)} Create account</a>`}</div>
     <div class="sec"><div class="card row" style="gap:16px;padding:16px"><div class="avatar-lg" style="width:72px;height:72px">${last && last.photo ? `<img src="${last.photo}" alt="">` : ic("user", 32)}</div><div style="min-width:0"><div style="font-size:18px;font-weight:700" dir="auto">${last ? esc(last.name) : S.user ? esc(S.user.name) : "Guest athlete"}</div><div class="muted" style="font-size:13px">${last ? esc(last.club) + " · " + (S.country === "sa" ? "Saudi Arabia" : "Kuwait") : S.user ? "BB365 member" : "Register for an event to build your athlete profile"}</div></div></div></div>
     <div class="sec" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${[[S.regs.length, "Entries"], [following.length, "Following"], [pdDone(), "Predictions"]].map(([n, l]) => `<div class="fact" style="align-items:center"><b class="disp" style="font-size:30px;line-height:1">${n}</b><span>${l}</span></div>`).join("")}</div>
@@ -1175,13 +1175,13 @@ SCREENS.about = () => { const L = S.lang === "ar" ? "ar" : "en";
     { h: { en: "Business details", ar: "بيانات النشاط" }, p: { en: [BB_CONTACT.licence ? `Commercial registration: ${esc(BB_CONTACT.licence)}` : "BB365 is free and takes no payments. The commercial registration number will be shown here before any paid service starts."], ar: [BB_CONTACT.licence ? `رقم السجل التجاري: <bdi>${esc(BB_CONTACT.licence)}</bdi>` : "BB365 مجاني وما ياخذ أي مدفوعات. رقم السجل التجاري ينعرض هني قبل ما تبدأ أي خدمة مدفوعة."] } },
   ]); };
 SCREENS.privacy = () => legalPage({ en: "Privacy policy", ar: "سياسة الخصوصية" }, [
-  { h: { en: "In short", ar: "باختصار" }, p: { en: ["BB365 keeps your data on your own phone. We do not have a server that stores your account, we do not sell data and we do not share it."], ar: ["BB365 يحفظ بياناتك على جوالك أنت. ما عندنا سيرفر يحفظ حسابك، وما نبيع بياناتك ولا نشاركها مع أحد."] } },
-  { h: { en: "What is saved, and where", ar: "شنو ينحفظ ووين" }, p: { en: ["When you create an account: your name, mobile number and email (optional). They are saved in this browser on this phone only.", "Your password is never saved. It is only checked for length.", "Your predictions, saved events, alerts, workouts and tool entries are saved on this phone only.", "Photos you add to an event entry stay on this phone."], ar: ["لما تسوي حساب: اسمك، ورقم جوالك، والإيميل (اختياري). ينحفظون في المتصفح على هذا الجوال بس.", "كلمة المرور ما تنحفظ أبدًا، نتأكد بس من طولها.", "توقعاتك، والبطولات المحفوظة، والتنبيهات، وتمارينك، وبيانات الأدوات تنحفظ على هذا الجوال بس.", "الصور اللي تضيفها في تسجيل البطولة تبقى على هذا الجوال."] } },
-  { h: { en: "Why", ar: "ليش" }, p: { en: ["Only to run the features you use: show your name, keep your predictions and remind you about events."], ar: ["بس عشان تشتغل المزايا اللي تستخدمها: يطلع اسمك، وتنحفظ توقعاتك، ونذكرك بالبطولات."] } },
-  { h: { en: "Other services the app uses", ar: "خدمات ثانية يستخدمها التطبيق" }, p: { en: ["The app is hosted on GitHub Pages and loads fonts from Google Fonts. Like any website, these services receive your device's IP address when the page loads.", "News and source links open other websites, which have their own privacy policies."], ar: ["التطبيق مستضاف على GitHub Pages ويحمّل الخطوط من Google Fonts. مثل أي موقع، هالخدمات توصلها عنوان الـ IP لجهازك لما تفتح الصفحة.", "روابط الأخبار والمصادر تفتح مواقع ثانية، ولكل موقع سياسة خصوصية خاصة فيه."] } },
-  { h: { en: "Your control", ar: "التحكم بيدك" }, p: { en: ["You can see your details in Profile and delete your account and all saved data at any time with “Delete my account”. Clearing this site's data in your browser also deletes it."], ar: ["تقدر تشوف بياناتك في حسابي، وتحذف حسابك وكل بياناتك المحفوظة بأي وقت من زر «احذف حسابي». ومسح بيانات الموقع من المتصفح يحذفها بعد."] } },
+  { h: { en: "In short", ar: "باختصار" }, p: { en: ["If you create an account, your name, email and predictions are kept on our account server (Supabase) so you can sign in on any phone. Everything else stays on your phone. We do not sell data and we do not share it."], ar: ["إذا سويت حساب، ينحفظ اسمك وإيميلك وتوقعاتك على سيرفر الحسابات (Supabase) عشان تقدر تدخل من أي جوال. وكل شي غيره يبقى على جوالك. ما نبيع بياناتك ولا نشاركها مع أحد."] } },
+  { h: { en: "What is saved, and where", ar: "شنو ينحفظ ووين" }, p: { en: ["On the account server: your name, email, country, language and your predictions. Your password is stored by the account server in scrambled (hashed) form; BB365 never sees or keeps it.", "Your predictions stay private until the show's picks close; after that, other members can see them.", "On this phone only: saved events, alerts, workouts, food and tool entries, and photos you add.", "Without an account, nothing about you leaves this phone."], ar: ["على سيرفر الحسابات: اسمك وإيميلك ودولتك ولغتك وتوقعاتك. كلمة المرور يحفظها سيرفر الحسابات مشفّرة، وBB365 ما يشوفها ولا يحفظها.", "توقعاتك تبقى خاصة لين تتسكر التوقعات للبطولة، وبعدها يقدر يشوفها باقي الأعضاء.", "على جوالك بس: البطولات المحفوظة والتنبيهات والتمارين والأكل وبيانات الأدوات والصور اللي تضيفها.", "إذا ما سويت حساب، ولا شي عنك يطلع من جوالك."] } },
+  { h: { en: "Why", ar: "ليش" }, p: { en: ["Only to run the features you use: let you sign in, show your name, keep your predictions and score them."], ar: ["بس عشان تشتغل المزايا اللي تستخدمها: تدخل حسابك، ويطلع اسمك، وتنحفظ توقعاتك وتنحسب نقاطها."] } },
+  { h: { en: "Other services the app uses", ar: "خدمات ثانية يستخدمها التطبيق" }, p: { en: ["Accounts and predictions are kept by Supabase (servers in Europe). The app is hosted on GitHub Pages and loads fonts from Google Fonts. Like any website, these services receive your device's IP address.", "News and source links open other websites, which have their own privacy policies."], ar: ["الحسابات والتوقعات محفوظة عند Supabase (سيرفرات في أوروبا). التطبيق مستضاف على GitHub Pages ويحمّل الخطوط من Google Fonts. ومثل أي موقع، هالخدمات توصلها عنوان IP مال جهازك.", "روابط الأخبار والمصادر تفتح مواقع ثانية، ولكل موقع سياسة خصوصية خاصة فيه."] } },
+  { h: { en: "Your control", ar: "التحكم بيدك" }, p: { en: ["You can see your details in Profile. “Delete my account” deletes your account and predictions from the server and all data on this phone, at any time."], ar: ["تقدر تشوف بياناتك في حسابي. وزر «احذف حسابي» يحذف حسابك وتوقعاتك من السيرفر وكل البيانات على جوالك، بأي وقت."] } },
   { h: { en: "Age", ar: "العمر" }, p: { en: ["BB365 is meant for adults (18 and over)."], ar: ["BB365 مخصص للكبار (18 سنة وفوق)."] } },
-  { h: { en: "Changes and contact", ar: "التحديثات والتواصل" }, p: { en: ["If accounts move to a server in the future, this policy will be updated first and you will be asked to agree again. " + contactLine("en")], ar: ["إذا انتقلت الحسابات لسيرفر بالمستقبل، بنحدّث هالسياسة أول ونطلب موافقتك من جديد. " + contactLine("ar")] } },
+  { h: { en: "Changes and contact", ar: "التحديثات والتواصل" }, p: { en: ["If this policy changes in an important way, we will tell you in the app first. " + contactLine("en")], ar: ["إذا تغيرت هالسياسة بشي مهم، بنقولك داخل التطبيق أول. " + contactLine("ar")] } },
 ]);
 SCREENS.terms = () => legalPage({ en: "Terms of use", ar: "الشروط والأحكام" }, [
   { h: { en: "Using BB365", ar: "استخدام BB365" }, p: { en: ["BB365 is free. By using it you agree to these terms. If you do not agree, please do not use the app."], ar: ["BB365 مجاني. استخدامك للتطبيق يعني إنك موافق على هالشروط، وإذا مو موافق لا تستخدمه."] } },
@@ -1190,7 +1190,7 @@ SCREENS.terms = () => legalPage({ en: "Terms of use", ar: "الشروط والأ
   { h: { en: "Not medical advice", ar: "مو استشارة طبية" }, p: { en: ["The coach and tools give general estimates. They are not medical, diet or training advice for your case. Talk to a doctor before a big change in diet or training, and never use banned or unsafe substances."], ar: ["المدرب والأدوات يعطونك تقديرات عامة، ومو استشارة طبية أو غذائية أو تدريبية لحالتك. كلّم طبيب قبل أي تغيير كبير في أكلك أو تمرينك، ولا تستخدم أي مواد ممنوعة أو خطرة."] } },
   { h: { en: "Content and names", ar: "المحتوى والأسماء" }, p: { en: ["News headlines link to their publishers, who own the articles. BB365 is not linked to the IFBB Pro League or any federation. Athlete photos are only added with permission."], ar: ["عناوين الأخبار مربوطة بمواقعها، والمقالات ملك ناشريها. BB365 ما يتبع IFBB Pro League ولا أي اتحاد. صور اللاعبين ما تنضاف إلا بموافقتهم."] } },
   { h: { en: "Ads and sponsors", ar: "الإعلانات والرعاية" }, p: { en: ["Any paid or sponsored content is always labelled “Ad”."], ar: ["أي محتوى مدفوع أو برعاية يكون مكتوب عليه دايمًا «إعلان»."] } },
-  { h: { en: "Your account", ar: "حسابك" }, p: { en: ["For now your account is saved on this phone only. Use a real name and your own number. You can delete it at any time from Profile."], ar: ["حاليًا حسابك ينحفظ على هذا الجوال بس. استخدم اسمك الحقيقي ورقمك أنت. وتقدر تحذفه بأي وقت من حسابي."] } },
+  { h: { en: "Your account", ar: "حسابك" }, p: { en: ["Use your real name and your own email, and keep your password to yourself. You can delete your account at any time from Profile."], ar: ["استخدم اسمك الحقيقي وإيميلك أنت، ولا تعطي كلمة المرور لأحد. وتقدر تحذف حسابك بأي وقت من حسابي."] } },
   { h: { en: "Law", ar: "القانون" }, p: { en: ["These terms follow the laws of the State of Kuwait. " + contactLine("en")], ar: ["هالشروط تخضع لقوانين دولة الكويت. " + contactLine("ar")] } },
 ]);
 
@@ -2277,9 +2277,9 @@ Object.assign(ACT, {
     const o = sh && COMP.events[sh]; if (!o || Date.now() >= rpLock(o)) { toast("Picks are closed."); return; }
     const p = rpPick(sh, d); const i = p.indexOf(n);
     if (i >= 0) p.splice(i, 1); else if (p.length < 3) p.push(n); else { toast("You already picked 3. Tap one to remove it."); return; }
-    S.rp[sh] = Object.assign({}, S.rp[sh], { [d]: p }); persist();
+    S.rp[sh] = Object.assign({}, S.rp[sh], { [d]: p }); persist(); sbSavePick(sh, d, p);
   },
-  rpClear: (d) => { const sh = (rpShows().find(([x]) => x === S.rpEv) || rpShows()[0] || [])[0]; if (sh && S.rp[sh]) { delete S.rp[sh][d]; persist(); } },
+  rpClear: (d) => { const sh = (rpShows().find(([x]) => x === S.rpEv) || rpShows()[0] || [])[0]; if (sh && S.rp[sh]) { delete S.rp[sh][d]; persist(); sbSavePick(sh, d, []); } },
   pick: (v) => {
     const k = v.indexOf("|"); const c = v.slice(0, k), n = v.slice(k + 1); if (pdState(c) !== "open") return;
     const p = pdPick(c); const i = p.indexOf(n);
@@ -2925,7 +2925,63 @@ AR_RX.push(
   [/^Register · ([\d.,]+) SAR$/, (m, a) => `سجّل · ${a} ر.س`]
 );
 
-/* ============ Sign up (demo): the account is kept on this phone only until real accounts are connected ============ */
+/* ============ Real accounts (Supabase): email + password; predictions saved in the database ============ */
+const SB_URL = "https://rnjljbtpxdbvomiklrpf.supabase.co", SB_ANON = "sb_publishable_LE4O04EUVb3NCN6-32nX9w_02j9gQVT"; // public key, made to live in the app
+const SB_KEY = "bb365-sb";
+let SB_SES = (() => { try { const v = JSON.parse(localStorage.getItem(SB_KEY) || "null"); return v && v.access_token ? v : null; } catch (e) { return null; } })();
+const sbStore = (v) => { SB_SES = v; try { v ? localStorage.setItem(SB_KEY, JSON.stringify(v)) : localStorage.removeItem(SB_KEY); } catch (e) {} };
+const sbSession = (j) => ({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), uid: j.user && j.user.id });
+const sbReq = async (path, opt = {}, auth = true) => {
+  if (auth && SB_SES && SB_SES.expires_at - 60 < Date.now() / 1000) await sbRefresh();
+  const h = Object.assign({ apikey: SB_ANON, "Content-Type": "application/json" }, auth && SB_SES ? { Authorization: "Bearer " + SB_SES.access_token } : {}, opt.headers || {});
+  const r = await fetch(SB_URL + path, Object.assign({}, opt, { headers: h }));
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  return { ok: r.ok, status: r.status, j };
+};
+let sbRefreshing = null;
+const sbRefresh = () => sbRefreshing || (sbRefreshing = (async () => {
+  try { const r = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SB_ANON, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: SB_SES.refresh_token }) });
+    const j = await r.json().catch(() => null);
+    if (r.ok && j && j.access_token) sbStore(sbSession(j)); else if (r.status >= 400 && r.status < 500) { sbStore(null); S.user = null; persist(); }
+  } catch (e) {} finally { sbRefreshing = null; } })());
+const sbErr = (r) => { const m = ((r.j && (r.j.msg || r.j.error_description || r.j.message || r.j.error_code)) || "") + "";
+  if (/invalid login|invalid_credentials/i.test(m)) return { error: "Wrong email or password.", field: "pass" };
+  if (/already registered|already exists|user_already_exists/i.test(m)) return { error: "This email already has an account. Sign in instead." };
+  if (/not confirmed|email_not_confirmed/i.test(m)) return { error: "Confirm your email first: open the message we sent you." };
+  if (/weak|pwned|password/i.test(m)) return { error: "Choose a stronger password.", field: "pass" };
+  if (r.status === 429 || /rate limit/i.test(m)) return { error: "Too many tries. Wait a few minutes and try again." };
+  return { error: "Couldn't reach the server. Check your connection and try again." }; };
+const sbSignUp = async (email, pass, name) => {
+  try { const r = await sbReq("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password: pass, data: { name } }) }, false);
+    if (!r.ok) return sbErr(r);
+    if (r.j && r.j.access_token) { sbStore(sbSession(r.j)); S.user = { id: r.j.user.id, name, email }; sbReq("/rest/v1/profiles?id=eq." + r.j.user.id, { method: "PATCH", body: JSON.stringify({ country: S.country === "sa" ? "sa" : "kw", lang: S.lang }) }).catch(() => {}); return {}; }
+    return { confirm: true };
+  } catch (e) { return sbErr({ status: 0 }); } };
+const sbSignIn = async (email, pass) => {
+  try { const r = await sbReq("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password: pass }) }, false);
+    if (!r.ok || !r.j || !r.j.access_token) return sbErr(r);
+    sbStore(sbSession(r.j)); const u = r.j.user || {};
+    S.user = { id: u.id, name: (u.user_metadata && u.user_metadata.name) || email.split("@")[0], email: u.email || email }; return {};
+  } catch (e) { return sbErr({ status: 0 }); } };
+const sbSignOut = () => { if (SB_SES) sbReq("/auth/v1/logout", { method: "POST" }).catch(() => {}); sbStore(null); };
+const sbDeleteMe = async () => { try { const r = await sbReq("/rest/v1/rpc/delete_me", { method: "POST", body: "{}" }); if (r.ok) sbStore(null); return r.ok; } catch (e) { return false; } };
+// save one division's picks (an empty list removes them); the database refuses changes after the show locks
+const sbSavePick = (sh, d, p) => { if (!S.user || !SB_SES) return;
+  const q = "/rest/v1/predictions";
+  (p.length ? sbReq(q + "?on_conflict=user_id,show_id,division", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ user_id: S.user.id, show_id: sh, division: d, picks: p, updated_at: new Date().toISOString() }) })
+    : sbReq(q + "?user_id=eq." + S.user.id + "&show_id=eq." + encodeURIComponent(sh) + "&division=eq." + encodeURIComponent(d), { method: "DELETE" }))
+    .then((r) => { if (!r.ok && r.status !== 404) toast("Your pick is saved on this phone, but not online yet."); }).catch(() => {}); };
+// after signing in: bring picks from the account, then send this phone's picks the account doesn't have yet
+const sbAfterSignIn = async () => { if (!S.user || !SB_SES) return;
+  try { const r = await sbReq("/rest/v1/predictions?select=show_id,division,picks&user_id=eq." + S.user.id); if (!r.ok || !Array.isArray(r.j)) return;
+    const have = {}; r.j.forEach((x) => { have[x.show_id + "|" + x.division] = 1; S.rp[x.show_id] = Object.assign({}, S.rp[x.show_id], { [x.division]: x.picks }); });
+    Object.entries(S.rp).forEach(([sh, o]) => Object.entries(o || {}).forEach(([d, p]) => { if (!have[sh + "|" + d] && Array.isArray(p) && p.length) sbSavePick(sh, d, p); }));
+    persist(); render(true);
+  } catch (e) {} };
+if (S.user && !SB_SES) { S.user = null; } // signed out elsewhere
+if (S.user) setTimeout(sbAfterSignIn, 1500);
+
+/* ============ Sign up form ============ */
 const SU_CC = () => (S.country === "sa" ? "+966" : "+965");
 const suPhoneOk = (p) => (S.country === "sa" ? /^5\d{8}$/ : /^[569]\d{7}$/).test(p);
 Object.assign(IC, {
@@ -2953,15 +3009,14 @@ SCREENS.signup = () => {
         <div class="au-tabs" role="group" aria-label="Account"><i class="au-pill${m === "in" ? " r" : ""}"></i>${[["up", "Sign up"], ["in", "Sign in"]].map(([k, l]) => `<button aria-pressed="${m === k}" data-act="suMode" data-v="${k}">${l}</button>`).join("")}</div>
         <form class="au-form" data-suform novalidate>
           ${m === "up" ? suIn("name", "Full name", 'autocomplete="name" placeholder="Your name"') : ""}
-          ${suIn("phone", "Mobile number", 'type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="' + (S.country === "sa" ? "5XXXXXXXX" : "XXXXXXXX") + '"')}
-          ${m === "up" ? suIn("email", "Email (optional)", 'type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr"') : ""}
+          ${suIn("email", "Email", 'type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" dir="ltr"')}
           ${suIn("pass", "Password", `type="${S.su.show ? "text" : "password"}" autocomplete="${m === "in" ? "current-password" : "new-password"}" placeholder="${m === "in" ? "Your password" : "At least 8 characters"}" dir="auto"`)}
-          ${m === "up" ? `<div class="field" style="gap:6px"><div class="agree"><button type="button" class="box" role="checkbox" aria-checked="${!!S.su.agree}" aria-labelledby="su-agree-l" data-act="suAgree"${S.su.err.agree ? ' aria-invalid="true" aria-describedby="su-e-agree"' : ""}>${S.su.agree ? ic("check", 16, 2.6) : ""}</button><span id="su-agree-l">I agree to the <a href="#terms">Terms of use</a> and the <a href="#privacy">Privacy policy</a></span></div>${S.su.err.agree ? `<div class="err" id="su-e-agree">${S.su.err.agree}</div>` : ""}</div>` : ""}
-          <button class="btn gold block au-go" type="submit">${m === "in" ? "Sign in" : "Create account"}</button>
+          ${m === "up" ? `<div class="field" style="gap:6px"><div class="agree"><button type="button" class="box" role="checkbox" aria-checked="${!!S.su.agree}" aria-labelledby="su-agree-l" data-act="suAgree"${S.su.err.agree ? ' aria-invalid="true" aria-describedby="su-e-agree"' : ""}>${S.su.agree ? ic("check", 16, 2.6) : ""}</button><span id="su-agree-l" data-keep>${S.lang === "ar" ? `أوافق على <a href="#terms">الشروط والأحكام</a> و<a href="#privacy">سياسة الخصوصية</a>` : `I agree to the <a href="#terms">Terms of use</a> and the <a href="#privacy">Privacy policy</a>`}</span></div>${S.su.err.agree ? `<div class="err" id="su-e-agree">${S.su.err.agree}</div>` : ""}</div>` : ""}
+          <button class="btn gold block au-go" type="submit"${S.su.busy ? " disabled" : ""}>${S.su.busy ? "Please wait…" : m === "in" ? "Sign in" : "Create account"}</button>
         </form>
       </div>
       <button class="sp-skip" data-act="suSkip">Skip for now</button>
-      <p class="note au-note">You can browse news, results and events without an account. For now your account is saved on this phone only.</p>
+      <p class="note au-note">You can browse news, results and events without an account. With an account, your predictions are saved and you can sign in on any phone.</p>
     </div>
   </div>`;
 };
@@ -2970,32 +3025,34 @@ document.addEventListener("input", (ev) => {
   S.su.f[k] = k === "phone" ? ev.target.value.replace(/\D/g, "").replace(/^(965|966)/, "").replace(/^0/, "") : ev.target.value;
   if (S.su.err[k]) { delete S.su.err[k]; ev.target.removeAttribute("aria-invalid"); const er = document.getElementById("su-e-" + k); if (er) er.remove(); }
 });
-document.addEventListener("submit", (ev) => {
-  if (!ev.target.matches("[data-suform]")) return; ev.preventDefault();
-  const f = S.su.f, m = S.su.mode, e = {};
+document.addEventListener("submit", async (ev) => {
+  if (!ev.target.matches("[data-suform]")) return; ev.preventDefault(); if (S.su.busy) return;
+  const f = S.su.f, m = S.su.mode, e = {}; const email = f.email.trim().toLowerCase();
   if (m === "up" && f.name.trim().length < 2) e.name = "Enter your name.";
-  if (!suPhoneOk(f.phone)) e.phone = S.country === "sa" ? "Enter a 9-digit Saudi mobile number that starts with 5." : "Enter an 8-digit Kuwaiti mobile number.";
-  if (m === "up" && f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Enter a valid email, or leave it empty.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "Enter a valid email.";
   if (f.pass.length < 8) e.pass = "Use at least 8 characters.";
   if (m === "up" && !S.su.agree) e.agree = "Agree to the terms and privacy policy to continue.";
-  if (m === "in" && !e.phone && (!S.acct || S.acct.phone !== f.phone)) e.phone = "No account with this number on this phone. Sign up first.";
   S.su.err = e;
   if (Object.keys(e).length) { render(true); const first = document.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
-  if (m === "up") S.acct = { name: f.name.trim(), phone: f.phone, cc: SU_CC(), email: f.email.trim() };
-  S.user = S.acct;
-  S.su = { mode: "up", f: { name: "", phone: "", email: "", pass: "" }, err: {} }; S.suDone = true; persist(); // the password is checked for length only and never stored
-  toast(m === "in" ? "Signed in" : "Account created"); afterSignup();
+  S.su.busy = true; render(true);
+  const r = m === "up" ? await sbSignUp(email, f.pass, f.name.trim()) : await sbSignIn(email, f.pass);
+  S.su.busy = false;
+  if (r.error) { S.su.err = r.field === "pass" ? { pass: r.error } : { email: r.error }; render(true); return; }
+  if (r.confirm) { S.su.mode = "in"; S.su.f.pass = ""; S.su.err = {}; render(true); toast("Check your email to confirm your account, then sign in."); return; }
+  S.su = { mode: "up", f: { name: "", phone: "", email: "", pass: "" }, err: {} }; S.suDone = true; persist(); // the password goes only to the account server, never stored here
+  toast(m === "in" ? "Signed in" : "Account created"); afterSignup(); sbAfterSignIn();
 });
 Object.assign(ACT, {
   suMode: (v) => { S.su.mode = v; S.su.err = {}; },
   suAgree: () => { S.su.agree = !S.su.agree; if (S.su.agree) delete S.su.err.agree; },
   back: () => { if (history.length > 1) history.back(); else location.hash = "#profile"; },
   delAsk: () => { S.delAsk = !S.delAsk; },
-  delAccount: () => { try { localStorage.removeItem(KEY); } catch (e) {} location.hash = ""; location.reload(); },
+  delAccount: async () => { if (S.user) { const ok = await sbDeleteMe(); if (!ok) { toast("Couldn't delete the account. Check your connection and try again."); return; } }
+    try { localStorage.removeItem(KEY); localStorage.removeItem(SB_KEY); } catch (e) {} location.hash = ""; location.reload(); },
   suEye: () => { S.su.show = !S.su.show; },
   suSkip: () => { S.suDone = true; persist(); afterSignup(); },
   suGo: (v) => { S.su.mode = v === "in" ? "in" : "up"; S.su.err = {}; location.hash = "#signup"; },
-  signOut: () => { S.user = null; S.suDone = false; // the account stays saved on this phone so Sign in works again
+  signOut: () => { sbSignOut(); S.user = null; S.suDone = false;
     persist(); toast("Signed out"); location.hash = ""; }
 });
 Object.assign(AR, {
@@ -3009,6 +3066,14 @@ Object.assign(AR, {
   "Enter your name.": "اكتب اسمك.", "Enter a 9-digit Saudi mobile number that starts with 5.": "اكتب رقم جوال سعودي من 9 أرقام يبدأ بـ 5.",
   "Enter an 8-digit Kuwaiti mobile number.": "اكتب رقم جوال كويتي من 8 أرقام.", "Enter a valid email, or leave it empty.": "اكتب إيميل صحيح، أو خله فاضي.",
   "Use at least 8 characters.": "استخدم 8 أحرف على الأقل.", "No account with this number on this phone. Sign up first.": "ما فيه حساب بهذا الرقم على هذا الجوال. سجّل حساب جديد أول.",
+  "Email": "الإيميل", "Enter a valid email.": "اكتب إيميل صحيح.", "Please wait…": "لحظة…",
+  "You can browse news, results and events without an account. With an account, your predictions are saved and you can sign in on any phone.": "تقدر تتصفح الأخبار والنتائج والبطولات بدون حساب. مع الحساب تنحفظ توقعاتك وتقدر تدخل من أي جوال.",
+  "Wrong email or password.": "الإيميل أو كلمة المرور غلط.", "This email already has an account. Sign in instead.": "هذا الإيميل عنده حساب. سجّل دخولك بدال.",
+  "Confirm your email first: open the message we sent you.": "أكّد إيميلك أول: افتح الرسالة اللي أرسلناها لك.", "Choose a stronger password.": "اختار كلمة مرور أقوى.",
+  "Too many tries. Wait a few minutes and try again.": "محاولات وايد. انتظر كم دقيقة وجرب مرة ثانية.", "Couldn't reach the server. Check your connection and try again.": "ما قدرنا نوصل للسيرفر. تأكد من الإنترنت وجرب مرة ثانية.",
+  "Check your email to confirm your account, then sign in.": "شيّك إيميلك وأكّد حسابك، وبعدها سجّل دخولك.",
+  "Your pick is saved on this phone, but not online yet.": "توقعك محفوظ على الجوال، بس ما انحفظ أونلاين للحين.",
+  "Couldn't delete the account. Check your connection and try again.": "ما قدرنا نحذف الحساب. تأكد من الإنترنت وجرب مرة ثانية.",
   "Account created": "تم إنشاء الحساب", "Signed in": "تم تسجيل الدخول", "Signed out": "تم تسجيل الخروج", "Show password": "إظهار كلمة المرور", "Hide password": "إخفاء كلمة المرور", "Back": "رجوع", "Sign out": "تسجيل الخروج", "Account": "الحساب"
 });
 

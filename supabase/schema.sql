@@ -90,3 +90,10 @@ insert into public.shows (id, name, locks_at) values
   ('Huanji China Pro 2026', 'Huanji China Pro 2026', '2026-12-13 00:00:00+03'),
   ('India Pro 2026', 'India Pro 2026', '2026-12-18 00:00:00+03')
 on conflict (id) do update set locks_at = excluded.locks_at;
+
+create or replace function public.delete_me() returns void
+language sql security definer set search_path = '' as $$
+  delete from auth.users where id = (select auth.uid());
+$$;
+revoke all on function public.delete_me() from public, anon;
+grant execute on function public.delete_me() to authenticated;
