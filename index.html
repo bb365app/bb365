@@ -880,10 +880,10 @@ SCREENS.event = (id) => {
   } else if (S.evTab === "categories") {
     body = e.real ? `<div style="display:flex;flex-direction:column;gap:10px">${(e.divs || []).map((d) => `<div class="rowcard"><span class="chip gold" style="padding:8px;flex:none">${ic("trophy", 18)}</span><b style="flex:1">${DIV_NAMES[d] || d}</b></div>`).join("") || `<div class="card" style="padding:22px 16px;text-align:center"><b>Divisions not published yet</b></div>`}</div>` : `<div style="display:flex;flex-direction:column;gap:10px">${CATS.map((c) => `<div class="rowcard"><div style="flex:1;min-width:0"><b>${c.name}</b><div class="muted" style="font-size:12px;margin-top:2px">${c.desc}</div></div>${e.fee ? `<span class="chip gold">${kd(e.fee)}</span>` : ""}</div>`).join("")}</div>`;
   } else if (S.evTab === "results") {
-    if (e.status === "finished") {
+    if (e.status === "finished" || (e.real && e.resTeam)) {
       body = `<div class="seg" style="padding:0" role="group" aria-label="Category">${(e.real && e.res ? (e.divs || Object.keys(e.res)).filter((d) => e.res[d]).map((id) => ({ id, name: DIV_NAMES[id] || id })) : CATS).map((c) => `<button aria-pressed="${S.evCat === c.id}" data-act="evCat" data-v="${c.id}">${c.name}</button>`).join("")}</div>
-        <div style="display:flex;flex-direction:column;gap:10px">${((e.real ? (e.res || {})[S.evCat] : RES[S.evCat]) || []).length ? (e.resKind === "procards" ? (e.res[S.evCat] || []).map(([n, c]) => resLink(e, n, `<span class="chip gold" style="padding:8px;flex:none">${ic("check", 16)}</span><div style="flex:1;min-width:0;font-weight:600">${esc(n)}</div><span class="muted" style="font-weight:600;font-size:12px">${c}</span>`)).join("") : ((e.real ? (e.res || {})[S.evCat] : RES[S.evCat]) || []).map(([n, c], i) => resLink(e, n, `<div class="medal" style="color:${medalColor(i)};border-color:${medalColor(i)}">${i + 1}</div><div style="flex:1;min-width:0;font-weight:600">${esc(n)}</div><span class="muted" style="font-weight:600;letter-spacing:.08em;font-size:12px">${c}</span>`)).join("")) : `<div class="card" style="padding:22px 16px;text-align:center"><b>No results in this division</b></div>`}${e.real && e.resNote && e.resNote[S.evCat] ? `<p class="note" style="padding:0">${e.resNote[S.evCat]}</p>` : ""}${e.real && (e.resSrc || e.url) ? xl(e.resSrc || e.url, "Full results") : ""}</div>`;
-    } else if (e.status === "live") {
+        <div style="display:flex;flex-direction:column;gap:10px">${((e.real ? (e.res || {})[S.evCat] : RES[S.evCat]) || []).length ? (e.resKind === "procards" ? (e.res[S.evCat] || []).map(([n, c]) => resLink(e, n, `<span class="chip gold" style="padding:8px;flex:none">${ic("check", 16)}</span><div style="flex:1;min-width:0;font-weight:600">${esc(n)}</div><span class="muted" style="font-weight:600;font-size:12px">${c}</span>`)).join("") : ((e.real ? (e.res || {})[S.evCat] : RES[S.evCat]) || []).map(([n, c], i) => resLink(e, n, `<div class="medal" style="color:${medalColor(i)};border-color:${medalColor(i)}">${i + 1}</div><div style="flex:1;min-width:0;font-weight:600">${esc(n)}</div><span class="muted" style="font-weight:600;letter-spacing:.08em;font-size:12px">${c}</span>`)).join("")) : `<div class="card" style="padding:22px 16px;text-align:center"><b>No results in this division</b></div>`}${e.real && e.resNote && e.resNote[S.evCat] ? `<p class="note" style="padding:0">${e.resNote[S.evCat]}</p>` : ""}${e.resTeam ? `<p class="note" style="padding:0">${ic("flame", 14)} <span>Entered live by the BB365 team at the venue. Check the official page for the final placings.</span></p>` : ""}${e.real && (e.resSrc || e.url) ? xl(e.resSrc || e.url, "Full results") : ""}</div>`;
+    } else if (e.status === "live" && !e.real) {
       body = `<div style="display:flex;flex-direction:column;gap:14px">${liveBoard()}</div><p class="note" style="padding:0">Sample live results for the demo.</p>`;
     } else {
       body = `<div class="card" style="padding:28px 20px;text-align:center"><b>No results yet</b><div class="muted" style="margin-top:6px;line-height:1.5">Placings appear here category by category as soon as the judges confirm them.</div></div>`;
@@ -1915,6 +1915,7 @@ function route() {
 }
 let lastRoute = "";
 function render(keepScroll) {
+  if (window.applyTeamRes) window.applyTeamRes();
   const [name, arg] = route();
   const key = name + "-" + (arg || "");
   const sc = view.querySelector(".scroll"); const top = keepScroll && sc ? sc.scrollTop : 0;
@@ -3079,7 +3080,8 @@ SCREENS.admin = () => {
       <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="svSave" data-v="${e.id}">Save</button>${cur ? `<button class="btn line sm" style="flex:1" data-act="svDel" data-v="${e.id}">Remove</button><a class="btn line sm" style="flex:1" href="#event-${e.id}">Open show</a>` : ""}</div>
       ${cur ? `<div class="muted" style="font-size:12px">${ic("check", 14)} <span>Stream is on</span></div>` : ""}</div>`; }).join("")}`);
   }
-  const soon = [["results", "Live results", "Enter placings at the venue; everyone sees them instantly."], ["events", "Events", "Add local and Gulf shows with their source."], ["news", "News", "Hide a news story or fix an Arabic headline."]].filter(([k]) => can(k));
+  if (can("results")) out += admResults();
+  const soon = [["events", "Events", "Add local and Gulf shows with their source."], ["news", "News", "Hide a news story or fix an Arabic headline."]].filter(([k]) => can(k));
   if (soon.length) out += admCard("Coming next", soon.map(([, t, d]) => `<div class="rowcard" style="opacity:.75"><span class="chip gold" style="padding:8px;flex:none">${ic("flame", 18)}</span><div style="flex:1;min-width:0"><b>${t}</b><div class="muted" style="font-size:12px;margin-top:2px">${d}</div></div></div>`).join(""));
   return `<div class="scroll view-in">${head}${out}</div>`;
 };
@@ -3112,6 +3114,80 @@ Object.assign(ACT, {
     if (!r.ok) { toast("Not removed. Check your connection and try again."); return; }
     toast("Removed from the team"); loadTeam(); }
 });
+/* ============ Live results by the team (Supabase table "results"). They fill a show's Results tab when it has no official results in the app,
+   marked "Entered live by the BB365 team". Everyone's app reloads them every 30 seconds on a show page. ============ */
+const TEAMRES = {}; let teamResAt = 0; // event id -> division -> [[name, country], ...] in place order
+window.applyTeamRes = () => { EVENTS.forEach((e) => {
+  if (e.resTeam) { delete e.res; delete e.resTeam; }
+  const t = TEAMRES[e.id] || (e.srcId && TEAMRES[e.srcId]);
+  if (t && !e.res) { e.res = t; e.resTeam = true; delete e.resKind; }
+}); };
+const loadTeamRes = async () => { if (!/^https?:$/.test(location.protocol)) return; teamResAt = Date.now();
+  try { const r = await sbReq("/rest/v1/results?select=event_id,division,place,athlete,country&order=event_id,division,place", {}, false); if (!r.ok || !Array.isArray(r.j)) return;
+    const next = {}; r.j.forEach((x) => { if (!x || !DIV_NAMES[x.division]) return; ((next[x.event_id] = next[x.event_id] || {})[x.division] = next[x.event_id][x.division] || []).push([String(x.athlete), String(x.country || "")]); });
+    if (JSON.stringify(next) === JSON.stringify(TEAMRES)) return;
+    Object.keys(TEAMRES).forEach((k) => delete TEAMRES[k]); Object.assign(TEAMRES, next);
+    const [n] = route(); if ((n === "event" && S.evTab === "results" && S.sheet !== "live") || ["home", "admin"].includes(n)) render(true);
+  } catch (e) {} };
+loadTeamRes();
+setInterval(() => { if (document.visibilityState === "visible" && route()[0] === "event" && Date.now() - teamResAt > 25000) loadTeamRes(); }, 10000);
+window.addEventListener("hashchange", () => { if (["event", "admin"].includes(route()[0]) && Date.now() - teamResAt > 10000) loadTeamRes(); });
+const ADM = { ev: "", div: "", n: {}, draft: {} }; // the show and division being edited, rows shown, unsaved rows
+const admEvents = () => { const now = Date.now();
+  return shownEvents().filter((e) => e.real && e.start && (e.status !== "finished" || now - (+e.start) < 21 * 864e5) && (+e.start) - now < 14 * 864e5)
+    .sort((a, b) => (a.status === "live" ? 0 : 1) - (b.status === "live" ? 0 : 1) || (+a.start) - (+b.start)); };
+const admRows = (e, d) => { const k = e.id + "|" + d; if (ADM.draft[k]) return ADM.draft[k];
+  const saved = (TEAMRES[e.id] || {})[d] || []; return saved.map((r) => r.slice()); };
+const admReadRows = () => [...document.querySelectorAll("[data-rn]")].map((el) => [el.value.trim(), ((document.querySelector(`[data-rc="${el.dataset.rn}"]`) || {}).value || "").trim()]);
+const admResults = () => {
+  const list = admEvents();
+  if (!list.length) return admCard("Live results", `<div class="card" style="padding:16px;color:#D8D8DE;line-height:1.6">No show is on now. Shows appear here two weeks before they start.</div>`);
+  const e = list.find((x) => x.id === ADM.ev) || list[0]; ADM.ev = e.id;
+  const divs = (e.divs || []).filter((d) => DIV_NAMES[d]); const d = divs.includes(ADM.div) ? ADM.div : divs[0]; ADM.div = d;
+  if (!d) return "";
+  const rows = admRows(e, d); const k = e.id + "|" + d; const n = Math.max(ADM.n[k] || 0, rows.length, 5);
+  const comp = (COMP && COMP.events && COMP.events[e.name] && COMP.events[e.name].divs && COMP.events[e.name].divs[d]) || [];
+  const saved = ((TEAMRES[e.id] || {})[d] || []).length;
+  return admCard("Live results", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Choose the show and division, type the names in place order, and press Publish. Everyone sees them on the show's Results tab within 30 seconds.</p>
+    <select class="input" id="adm-ev" aria-label="Show">${list.map((x) => `<option value="${x.id}"${x.id === e.id ? " selected" : ""}>${esc(x.name)} · ${esc(x.date)}</option>`).join("")}</select>
+    <div class="seg" style="padding:0;flex-wrap:wrap" role="group" aria-label="Division">${divs.map((x) => `<button aria-pressed="${x === d}" data-act="admDiv" data-v="${x}">${DIV_NAMES[x]}</button>`).join("")}</div>
+    ${comp.length ? `<datalist id="adm-names">${comp.map(([nm]) => `<option value="${esc(nm)}">`).join("")}</datalist>` : ""}
+    <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+      ${Array.from({ length: n }, (_, i) => { const r = rows[i] || ["", ""]; return `<div class="row" style="gap:8px"><div class="medal" style="color:${medalColor(i)};border-color:${medalColor(i)};flex:none">${i + 1}</div><input class="input" style="flex:1;min-width:0;height:44px" dir="auto" data-keep placeholder="${S.lang === "ar" ? "اسم اللاعب" : "Athlete name"}" aria-label="Place ${i + 1} · athlete" data-rn="${i}" value="${esc(r[0])}"${comp.length ? ' list="adm-names"' : ""}><input class="input" style="width:92px;flex:none;height:44px;padding:0 10px" dir="auto" data-keep placeholder="${S.lang === "ar" ? "الدولة" : "Country"}" aria-label="Place ${i + 1} · country" data-rc="${i}" value="${esc(r[1])}"></div>`; }).join("")}
+      <button class="btn line sm" data-act="admMore">${ic("plus", 16)} Add a place</button>
+    </div>
+    <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="resSave">${ic("check", 16)} Publish</button>${saved ? `<button class="btn line sm" style="flex:1" data-act="resClear">Remove this division</button>` : ""}</div>
+    <div class="muted" style="font-size:12px">${saved ? `${ic("check", 14)} <span>${saved} places published</span> · <a class="link" href="#event-${e.id}">Open show</a>` : "Not published yet"}</div>`);
+};
+document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "adm-ev") { ADM.ev = ev.target.value; ADM.div = ""; render(true); } });
+Object.assign(ACT, {
+  admDiv: (v) => { const e = EV(ADM.ev); if (e && ADM.div) ADM.draft[e.id + "|" + ADM.div] = admReadRows(); ADM.div = v; },
+  admMore: () => { const k = ADM.ev + "|" + ADM.div; ADM.draft[k] = admReadRows(); ADM.n[k] = Math.min(30, Math.max(ADM.n[k] || 5, ADM.draft[k].length) + 1); },
+  resSave: async () => { const ev = ADM.ev, d = ADM.div; if (!ev || !d) return; const k = ev + "|" + d;
+    const rows = admReadRows(); ADM.draft[k] = rows;
+    const clean = rows.filter(([nm]) => nm).slice(0, 30);
+    if (!clean.length) { toast("Type at least the winner's name."); return; }
+    const del = await sbReq(`/rest/v1/results?event_id=eq.${encodeURIComponent(ev)}&division=eq.${encodeURIComponent(d)}`, { method: "DELETE" }).catch(() => ({ ok: false }));
+    if (!del.ok) { toast("Not published. Check your connection, or that you have this permission."); return; }
+    const r = await sbReq("/rest/v1/results", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(clean.map(([nm, c], i) => ({ event_id: ev, division: d, place: i + 1, athlete: nm.slice(0, 80), country: c.slice(0, 40) }))) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not published. Check your connection and try again."); return; }
+    delete ADM.draft[k]; toast("Published. Everyone sees it now."); await loadTeamRes(); render(true); },
+  resClear: async () => { const ev = ADM.ev, d = ADM.div; if (!ev || !d) return;
+    const r = await sbReq(`/rest/v1/results?event_id=eq.${encodeURIComponent(ev)}&division=eq.${encodeURIComponent(d)}`, { method: "DELETE" }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not removed. Check your connection and try again."); return; }
+    delete ADM.draft[ev + "|" + d]; toast("Division removed"); await loadTeamRes(); render(true); }
+});
+Object.assign(AR, {
+  "Entered live by the BB365 team at the venue. Check the official page for the final placings.": "تنحط مباشرة من فريق BB365 بالقاعة. للنتائج النهائية شوف الصفحة الرسمية.",
+  "No show is on now. Shows appear here two weeks before they start.": "ما فيه بطولة الحين. البطولات تطلع هني قبل ما تبدأ بأسبوعين.",
+  "Choose the show and division, type the names in place order, and press Publish. Everyone sees them on the show's Results tab within 30 seconds.": "اختار البطولة والفئة، واكتب الأسماء بالترتيب، واضغط نشر. الكل بيشوفها بتبويب النتائج خلال 30 ثانية.",
+  "Show": "البطولة", "Division": "الفئة", "Athlete name": "اسم اللاعب", "Country": "الدولة", "Add a place": "أضف مركز", "Publish": "نشر",
+  "Remove this division": "احذف نتائج الفئة", "Not published yet": "ما انتشرت للحين", "Type at least the winner's name.": "اكتب اسم الفايز على الأقل.",
+  "Not published. Check your connection, or that you have this permission.": "ما انتشرت. تأكد من الإنترنت، أو إن عندك هالصلاحية.",
+  "Not published. Check your connection and try again.": "ما انتشرت. تأكد من الإنترنت وحاول مرة ثانية.",
+  "Published. Everyone sees it now.": "انتشرت. الكل يشوفها الحين.", "Division removed": "انحذفت نتائج الفئة"
+});
+AR_RX.push([/^(\d+) places published$/, (m, n) => `انتشر ${n} مراكز`]);
 Object.assign(AR, {
   "Admin panel": "لوحة الأدمن", "Live streams": "روابط البث المباشر", "Save": "حفظ", "Saved": "انحفظ", "Open show": "افتح البطولة", "Stream is on": "البث شغّال",
   "Owner": "المالك", "Owner · everything": "المالك · كل شي", "Live-stream links": "روابط البث", "Live results": "النتائج المباشرة", "Events": "البطولات", "News": "الأخبار", "Manage the team": "إدارة الفريق", "Permissions": "الصلاحيات",
