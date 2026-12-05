@@ -1104,7 +1104,7 @@ SCREENS.profile = () => {
     <div class="sec"><div class="card row" style="gap:16px;padding:16px"><div class="avatar-lg" style="width:72px;height:72px">${last && last.photo ? `<img src="${last.photo}" alt="">` : ic("user", 32)}</div><div style="min-width:0"><div style="font-size:18px;font-weight:700" dir="auto">${last ? esc(last.name) : S.user ? esc(S.user.name) : "Guest athlete"}</div><div class="muted" style="font-size:13px">${last ? esc(last.club) + " · " + (S.country === "sa" ? "Saudi Arabia" : "Kuwait") : S.user ? "BB365 member" : "Register for an event to build your athlete profile"}</div></div></div></div>
     <div class="sec" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${[[S.regs.length, "Entries"], [following.length, "Following"], [pdDone(), "Predictions"]].map(([n, l]) => `<div class="fact" style="align-items:center"><b class="disp" style="font-size:30px;line-height:1">${n}</b><span>${l}</span></div>`).join("")}</div>
 
-    ${window.BB_ADMIN ? `<div class="sec"><a href="#admin" class="slim" style="border-color:var(--gold)"><span class="chip gold" style="padding:8px;flex:none">${ic("shield", 18)}</span><b style="flex:1;font-size:15px">Admin panel</b>${ic("chev", 18)}</a></div>` : ""}
+    ${window.BB_ROLE ? `<div class="sec"><a href="#admin" class="slim" style="border-color:var(--gold)"><span class="chip gold" style="padding:8px;flex:none">${ic("shield", 18)}</span><b style="flex:1;font-size:15px">Admin panel</b>${ic("chev", 18)}</a></div>` : ""}
     <div class="sec" style="gap:10px"><div class="sec-h"><h2>About BB365</h2></div>${[["#about", "info", "About & contact"], ["#privacy", "shield", "Privacy policy"], ["#terms", "news", "Terms of use"]].map(([h, i, l]) => `<a href="${h}" class="slim"><span class="chip gold" style="padding:8px;flex:none">${ic(IC[i] ? i : "news", 18)}</span><b style="flex:1;font-size:15px">${l}</b>${ic("chev", 18)}</a>`).join("")}
       ${S.user || S.acct ? `<button class="btn line block" style="color:#FF8A8A;border-color:rgba(255,107,107,.45)" data-act="${S.delAsk ? "delAccount" : "delAsk"}">${S.delAsk ? "Tap again to delete everything" : "Delete my account"}</button>${S.delAsk ? `<p class="muted" style="font-size:12px;margin:0;line-height:1.5">This deletes your account, predictions, saved events and all data on this phone. It can't be undone. <button class="link" style="background:none;border:0;color:var(--gold-2);font:inherit;padding:0;text-decoration:underline" data-act="delAsk">Cancel</button></p>` : ""}` : ""}</div>
 
@@ -2985,11 +2985,16 @@ const sbAfterSignIn = async () => { if (!S.user || !SB_SES) return; if (typeof a
 if (S.user && !SB_SES) { S.user = null; } // signed out elsewhere
 if (S.user) setTimeout(sbAfterSignIn, 1500);
 
-/* ============ Admin panel, part 1: live-stream links (Supabase table "streams"; only accounts in "admins" can change them) ============ */
-window.BB_ADMIN = false;
-const adminCheck = async () => { if (!S.user || !SB_SES) { window.BB_ADMIN = false; return; }
-  try { const r = await sbReq("/rest/v1/rpc/is_admin", { method: "POST", body: "{}" }); const was = window.BB_ADMIN; window.BB_ADMIN = r.ok && r.j === true;
-    if (was !== window.BB_ADMIN && ["profile", "admin"].includes(route()[0])) render(true); } catch (e) {} };
+/* ============ Admin panel. Roles live in Supabase table "staff": owner (everything + the team), admin (everything but the team),
+   streams, results, editor. The database enforces them; the app only hides what a role cannot use. ============ */
+window.BB_ROLE = "";
+const ROLE_NAMES = { owner: "Owner", admin: "Admin", streams: "Streams", results: "Live results", editor: "Events & news" };
+const ROLE_HELP = { admin: "Everything except the team", streams: "Live-stream links only", results: "Live results at the venue only", editor: "Events and news only" };
+const can = (x) => ["owner", "admin"].includes(window.BB_ROLE) || window.BB_ROLE === x;
+const adminCheck = async () => { if (!S.user || !SB_SES) { window.BB_ROLE = ""; return; }
+  try { const r = await sbReq("/rest/v1/rpc/my_role", { method: "POST", body: "{}" }); const was = window.BB_ROLE; window.BB_ROLE = r.ok && typeof r.j === "string" && ROLE_NAMES[r.j] ? r.j : "";
+    if (window.BB_ROLE === "owner") loadTeam();
+    if (was !== window.BB_ROLE && ["profile", "admin"].includes(route()[0])) render(true); } catch (e) {} };
 const DBSTREAMS = {}; let dbStreamsAt = 0;
 const loadDbStreams = async () => { if (!/^https?:$/.test(location.protocol)) return; dbStreamsAt = Date.now();
   try { const r = await sbReq("/rest/v1/streams?select=event_id,url", {}, false); if (!r.ok || !Array.isArray(r.j)) return;
@@ -2999,39 +3004,74 @@ const loadDbStreams = async () => { if (!/^https?:$/.test(location.protocol)) re
   } catch (e) {} };
 loadDbStreams();
 setInterval(() => { if (document.visibilityState === "visible" && route()[0] === "event" && S.sheet !== "live" && Date.now() - dbStreamsAt > 45000) loadDbStreams(); }, 15000);
-window.addEventListener("hashchange", () => { if (["event", "admin"].includes(route()[0]) && Date.now() - dbStreamsAt > 15000) loadDbStreams(); });
+window.addEventListener("hashchange", () => { if (["event", "admin"].includes(route()[0]) && Date.now() - dbStreamsAt > 15000) loadDbStreams(); if (route()[0] === "admin" && window.BB_ROLE === "owner") loadTeam(); });
+let TEAM = null; // owner only: [{email, role, added_at}]
+const loadTeam = async () => { try { const r = await sbReq("/rest/v1/rpc/staff_list", { method: "POST", body: "{}" }); if (r.ok && Array.isArray(r.j)) { TEAM = r.j; if (route()[0] === "admin") render(true); } } catch (e) {} };
+const admCard = (title, inner) => `<div class="sec" style="gap:12px"><div class="sec-h"><h2>${title}</h2></div>${inner}</div>`;
 SCREENS.admin = () => {
-  const head = `<div class="top"><button class="ibtn" aria-label="Back" data-act="back">${ic("back")}</button></div><div class="sec" style="gap:6px"><h1 class="title" tabindex="-1" data-focus>Admin panel</h1></div>`;
-  if (!S.user || !window.BB_ADMIN) return `<div class="scroll view-in">${head}<div class="sec"><div class="card" style="padding:18px;line-height:1.6;color:#D8D8DE">${S.user ? "This account is not an admin." : "Sign in with the admin account to open this page."}</div></div></div>`;
-  const list = shownEvents().filter((e) => e.status !== "finished").sort((a, b) => (a.start || 0) - (b.start || 0));
-  return `<div class="scroll view-in">${head}
-    <div class="sec"><p class="muted" style="margin:0;line-height:1.6;font-size:13px">Paste the live-stream link of a show and press Save. Everyone sees it on the show's page within a minute. YouTube, Facebook, Twitch, Kick and Vimeo play inside the show page; other links open in the app's own viewer.</p></div>
-    <div class="sec" style="gap:12px"><div class="sec-h"><h2>Live streams</h2></div>
-    ${list.map((e) => { const cur = DBSTREAMS[e.id] || ""; return `<div class="card adm" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+  const head = `<div class="top"><button class="ibtn" aria-label="Back" data-act="back">${ic("back")}</button></div><div class="sec" style="gap:6px"><h1 class="title" tabindex="-1" data-focus>Admin panel</h1>${window.BB_ROLE ? `<div><span class="chip gold">${ic("shield", 14)} <span>${ROLE_NAMES[window.BB_ROLE]}</span></span></div>` : ""}</div>`;
+  if (!S.user || !window.BB_ROLE) return `<div class="scroll view-in">${head}<div class="sec"><div class="card" style="padding:18px;line-height:1.6;color:#D8D8DE">${S.user ? "This account is not on the BB365 team." : "Sign in with your team account to open this page."}</div></div></div>`;
+  let out = "";
+  if (window.BB_ROLE === "owner") {
+    const t = TEAM || [];
+    out += admCard("Team", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Add a member by the email of their BB365 account, then choose what they can do. They see the admin panel next time they open Profile.</p>
+      <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+        <input class="input" type="email" inputmode="email" dir="ltr" data-keep placeholder="name@example.com" aria-label="Member email" id="tm-email">
+        <select class="input" id="tm-role" aria-label="Role">${["admin", "streams", "results", "editor"].map((k) => `<option value="${k}">${ROLE_NAMES[k]} · ${ROLE_HELP[k]}</option>`).join("")}</select>
+        <button class="btn gold sm block" data-act="tmAdd">Add to team</button></div>
+      ${TEAM === null ? `<div class="muted" style="font-size:13px">Loading the team…</div>` : t.map((m) => `<div class="rowcard"><span class="chip gold" style="padding:8px;flex:none">${ic("user", 18)}</span><div style="flex:1;min-width:0"><b dir="ltr" data-keep style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(m.email)}</b><div class="muted" style="font-size:12px;margin-top:2px">${ROLE_NAMES[m.role] || esc(m.role)}</div></div>${m.role === "owner" ? "" : `<button class="btn line sm" data-act="tmDel" data-v="${esc(m.email)}">Remove</button>`}</div>`).join("")}`);
+  }
+  if (can("streams")) {
+    const list = shownEvents().filter((e) => e.status !== "finished").sort((a, b) => (a.start || 0) - (b.start || 0));
+    out += admCard("Live streams", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Paste the live-stream link of a show and press Save. Everyone sees it on the show's page within a minute. YouTube, Facebook, Twitch, Kick and Vimeo play inside the show page; other links open in the app's own viewer.</p>
+    ${list.map((e) => { const cur = DBSTREAMS[e.id] || ""; return `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
       <div class="row" style="justify-content:space-between;gap:10px"><div style="min-width:0"><b>${esc(e.name)}</b><div class="muted" style="font-size:12px;margin-top:2px">${esc(e.date)}</div></div>${evChip(e)}</div>
       <input class="input" type="url" inputmode="url" dir="ltr" data-keep placeholder="https://www.youtube.com/watch?v=…" aria-label="${esc(e.name)} · stream link" data-sv="${e.id}" value="${esc(cur)}">
       <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="svSave" data-v="${e.id}">Save</button>${cur ? `<button class="btn line sm" style="flex:1" data-act="svDel" data-v="${e.id}">Remove</button><a class="btn line sm" style="flex:1" href="#event-${e.id}">Open show</a>` : ""}</div>
-      ${cur ? `<div class="muted" style="font-size:12px">${ic("check", 14)} <span>Stream is on</span></div>` : ""}</div>`; }).join("")}</div></div>`;
+      ${cur ? `<div class="muted" style="font-size:12px">${ic("check", 14)} <span>Stream is on</span></div>` : ""}</div>`; }).join("")}`);
+  }
+  const soon = [["results", "Live results", "Enter placings at the venue; everyone sees them instantly."], ["editor", "Events & news", "Add local and Gulf shows, hide a news story, fix an Arabic headline."]].filter(([k]) => can(k));
+  if (soon.length) out += admCard("Coming next", soon.map(([, t, d]) => `<div class="rowcard" style="opacity:.75"><span class="chip gold" style="padding:8px;flex:none">${ic("flame", 18)}</span><div style="flex:1;min-width:0"><b>${t}</b><div class="muted" style="font-size:12px;margin-top:2px">${d}</div></div></div>`).join(""));
+  return `<div class="scroll view-in">${head}${out}</div>`;
 };
 Object.assign(ACT, {
   svSave: async (id) => { const el = document.querySelector(`[data-sv="${id}"]`); const u = el ? el.value.trim() : "";
     if (!u) { toast("Paste a link first."); return; }
     if (!/^https:\/\/[^\s"'<>]+$/.test(u) || u.length > 500) { toast("The link must start with https://"); return; }
     const r = await sbReq("/rest/v1/streams?on_conflict=event_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ event_id: id, url: u, updated_at: new Date().toISOString() }) }).catch(() => ({ ok: false }));
-    if (!r.ok) { toast("Not saved. Check your connection, or that this account is an admin."); return; }
+    if (!r.ok) { toast("Not saved. Check your connection, or that your role allows this."); return; }
     DBSTREAMS[id] = u; STREAMS[id] = u; toast("Saved. The stream is on the show page."); render(true); },
   svDel: async (id) => {
     const r = await sbReq("/rest/v1/streams?event_id=eq." + encodeURIComponent(id), { method: "DELETE" }).catch(() => ({ ok: false }));
     if (!r.ok) { toast("Not removed. Check your connection and try again."); return; }
-    if (STREAMS[id] === DBSTREAMS[id]) delete STREAMS[id]; delete DBSTREAMS[id]; toast("Stream removed"); render(true); }
+    if (STREAMS[id] === DBSTREAMS[id]) delete STREAMS[id]; delete DBSTREAMS[id]; toast("Stream removed"); render(true); },
+  tmAdd: async () => { const em = (document.getElementById("tm-email") || {}).value || ""; const role = (document.getElementById("tm-role") || {}).value || "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.trim())) { toast("Enter the member's email."); return; }
+    const r = await sbReq("/rest/v1/rpc/staff_set", { method: "POST", body: JSON.stringify({ member_email: em.trim(), new_role: role }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not saved. Check your connection and try again."); return; }
+    if (r.j === "no_account") { toast("No BB365 account uses this email. Ask them to create one first."); return; }
+    if (r.j === "is_owner") { toast("That is your own account."); return; }
+    toast("Added to the team"); loadTeam(); },
+  tmDel: async (em) => { const r = await sbReq("/rest/v1/rpc/staff_remove", { method: "POST", body: JSON.stringify({ member_email: em }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not removed. Check your connection and try again."); return; }
+    toast("Removed from the team"); loadTeam(); }
 });
 Object.assign(AR, {
-  "Admin panel": "لوحة الأدمن", "Live streams": "روابط البث المباشر", "Save": "حفظ", "Remove": "حذف", "Open show": "افتح البطولة", "Stream is on": "البث شغّال",
-  "This account is not an admin.": "هذا الحساب مو أدمن.", "Sign in with the admin account to open this page.": "سجّل دخول بحساب الأدمن عشان تفتح هالصفحة.",
+  "Admin panel": "لوحة الأدمن", "Live streams": "روابط البث المباشر", "Save": "حفظ", "Open show": "افتح البطولة", "Stream is on": "البث شغّال",
+  "Owner": "المالك", "Admin": "أدمن", "Streams": "مسؤول البث", "Live results": "النتائج المباشرة", "Events & news": "البطولات والأخبار",
+  "Everything except the team": "كل شي إلا إدارة الفريق", "Live-stream links only": "روابط البث بس", "Live results at the venue only": "النتائج المباشرة بالقاعة بس", "Events and news only": "البطولات والأخبار بس",
+  "Team": "الفريق", "Add to team": "أضف للفريق", "Member email": "إيميل العضو", "Role": "الدور", "Loading the team…": "جاري تحميل الفريق…", "Coming next": "قريبًا",
+  "Add a member by the email of their BB365 account, then choose what they can do. They see the admin panel next time they open Profile.": "أضف العضو بإيميل حسابه في BB365، واختار شنو يقدر يسوي. بتطلع له لوحة الأدمن أول ما يفتح صفحة حسابي.",
+  "Enter placings at the venue; everyone sees them instantly.": "تحط المراكز وإنت بالقاعة، والكل يشوفها على طول.",
+  "Add local and Gulf shows, hide a news story, fix an Arabic headline.": "تضيف بطولات محلية وخليجية، وتخفي خبر، وتعدّل عنوان عربي.",
+  "This account is not on the BB365 team.": "هذا الحساب مو من فريق BB365.", "Sign in with your team account to open this page.": "سجّل دخول بحساب الفريق عشان تفتح هالصفحة.",
   "Paste the live-stream link of a show and press Save. Everyone sees it on the show's page within a minute. YouTube, Facebook, Twitch, Kick and Vimeo play inside the show page; other links open in the app's own viewer.": "الصق رابط البث المباشر للبطولة واضغط حفظ. الكل بيشوفه بصفحة البطولة خلال دقيقة. يوتيوب وفيسبوك وTwitch وKick وVimeo تشتغل داخل صفحة البطولة، وباقي الروابط تنفتح بنافذة داخل الأبلكيشن.",
   "Paste a link first.": "الصق الرابط أول.", "The link must start with https://": "لازم الرابط يبدأ بـ https://",
-  "Not saved. Check your connection, or that this account is an admin.": "ما انحفظ. تأكد من الإنترنت، أو إن هالحساب أدمن.",
-  "Saved. The stream is on the show page.": "انحفظ. البث صار بصفحة البطولة.", "Not removed. Check your connection and try again.": "ما انحذف. تأكد من الإنترنت وحاول مرة ثانية.", "Stream removed": "انحذف البث"
+  "Not saved. Check your connection, or that your role allows this.": "ما انحفظ. تأكد من الإنترنت، أو إن دورك يسمح بهالشي.",
+  "Saved. The stream is on the show page.": "انحفظ. البث صار بصفحة البطولة.", "Not removed. Check your connection and try again.": "ما انحذف. تأكد من الإنترنت وحاول مرة ثانية.", "Stream removed": "انحذف البث",
+  "Enter the member's email.": "اكتب إيميل العضو.", "No BB365 account uses this email. Ask them to create one first.": "ما فيه حساب BB365 بهالإيميل. خلّه يسوي حساب أول.",
+  "That is your own account.": "هذا حسابك إنت.", "Not saved. Check your connection and try again.": "ما انحفظ. تأكد من الإنترنت وحاول مرة ثانية.",
+  "Added to the team": "انضاف للفريق", "Removed from the team": "انشال من الفريق"
 });
 
 /* ============ Sign up form ============ */
@@ -3105,7 +3145,7 @@ Object.assign(ACT, {
   suEye: () => { S.su.show = !S.su.show; },
   suSkip: () => { S.suDone = true; persist(); afterSignup(); },
   suGo: (v) => { S.su.mode = v === "in" ? "in" : "up"; S.su.err = {}; location.hash = "#signup"; },
-  signOut: () => { sbSignOut(); S.user = null; S.suDone = false; window.BB_ADMIN = false;
+  signOut: () => { sbSignOut(); S.user = null; S.suDone = false; window.BB_ROLE = ""; TEAM = null;
     persist(); toast("Signed out"); location.hash = ""; }
 });
 Object.assign(AR, {
