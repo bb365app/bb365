@@ -587,24 +587,8 @@ const ATH = {
   marcus: { id: "marcus", name: "Marcus Hale", handle: "Sample athlete", country: "USA", div: "Men's Open", height: "182 cm", weight: "108 kg", age: "29", photo: "ath_marcus" }
 };
 const ATH_IDS = ["ashwi", "badran"];
-const CLUBS = [
-  { country: "kw", id: "shpooov", name: "SHPOOOV", img: "club_shpooov", area: "Kuwait", perks: ["Free weights and benches", "Open training floor"], price: 25 },
-  { country: "kw", id: "oxygen", name: "OXYGEN", ar: "أوكسجين", img: "club_oxygen", area: "Kuwait", perks: ["Multi-floor club building", "Glass-front training halls"], price: 30 }
-];
-const PRODUCTS = [
-  { id: "snickers", cat: "supplements", name: "Impact Whey · Snickers Hi Protein", detail: "Myprotein · 31 servings", price: 14.5, img: "prod_snickers" },
-  { id: "critical", cat: "supplements", name: "Critical Whey · Cookies 'n' Cream", detail: "Applied Nutrition · 2 kg", price: 24.9, img: "prod_critical" },
-  { id: "creatine", cat: "supplements", name: "Creatine Monohydrate", detail: "300 g", price: 9.25 },
-  { id: "preworkout", cat: "supplements", name: "Pre-Workout", detail: "30 servings", price: 10.75 },
-  { id: "bcaa", cat: "supplements", name: "BCAA Powder", detail: "400 g", price: 8.6 },
-  { id: "tee", cat: "clothing", name: "Training Tee", detail: "Black / Gold", price: 7.7 },
-  { id: "shorts", cat: "clothing", name: "Compression Shorts", detail: "Black", price: 9.25 },
-  { id: "hoodie", cat: "clothing", name: "Pump Cover Hoodie", detail: "Charcoal", price: 16.9 },
-  { id: "shaker", cat: "gear", name: "Shaker Bottle", detail: "700 ml", price: 3.1 },
-  { id: "straps", cat: "gear", name: "Lifting Straps", detail: "Pair", price: 4.6 },
-  { id: "bag", cat: "gear", name: "Gym Duffel Bag", detail: "40 L", price: 12.3 },
-  { id: "belt", cat: "gear", name: "Lifting Belt", detail: "10 mm leather", price: 18.4 }
-];
+const CLUBS = []; // empty until the owner signs with clubs (owner, Dec 5, 2026)
+const PRODUCTS = []; // empty until the owner signs with shops (owner, Dec 5, 2026)
 const PICON = { supplements: "jar", clothing: "shirt", gear: "dumbbell" };
 const CLUB_OPTIONS = ["Independent", "SHPOOOV", "OXYGEN", "Other"];
 const NATIONS = ["Kuwait", "Saudi Arabia", "United Arab Emirates", "Qatar", "Bahrain", "Oman", "Egypt", "Jordan", "Other"];
@@ -3042,10 +3026,9 @@ SCREENS.admin = (sec) => {
   const badge = P ? (P.owner ? `<span class="chip gold">${ic("shield", 14)} <span>Owner</span></span>` : P.perms.map((k) => `<span class="chip">${PERM_NAME[k]}</span>`).join(" ") + (P.ends ? ` <span class="chip gold">${ic("clock", 13)} <span>${timeLeft(P.ends)}</span></span>` : "")) : "";
   const head = `<div class="top"><button class="ibtn" aria-label="Back" data-act="back">${ic("back")}</button></div><div class="sec" style="gap:8px"><h1 class="title" tabindex="-1" data-focus>Admin panel</h1>${badge ? `<div class="row" style="flex-wrap:wrap;gap:6px">${badge}</div>` : ""}</div>`;
   if (!S.user || !onTeam()) return `<div class="scroll view-in">${head}<div class="sec"><div class="card" style="padding:18px;line-height:1.6;color:#D8D8DE">${S.user ? "This account is not on the BB365 team." : "Sign in with your team account to open this page."}</div></div></div>`;
-  const SECS = [["results", "Live results", "trophy", "Placings at the venue, live"], ["streams", "Live streams", "camera", "Live-stream links for shows"],
+  const SECS = [["team", "Team", "users", "Who can do what, and for how long"], ["results", "Live results", "trophy", "Placings at the venue, live"], ["streams", "Live streams", "camera", "Live-stream links for shows"],
     ["events", "Events", "calendar", "Add a show with its source"], ["news", "News", "bookmark", "Edit or hide a news story"],
-    ["members", "Members", "user", "Find, rename, block or delete a member"], ["predictions", "Prediction times", "clock", "When picks close for each show"],
-    ["team", "Team", "users", "Who can do what, and for how long"]].filter(([k]) => can(k));
+    ["members", "Members", "user", "Find, rename, block or delete a member"], ["predictions", "Prediction times", "clock", "When picks close for each show"]].filter(([k]) => can(k));
   if (!sec || !SECS.some(([k]) => k === sec)) return `<div class="scroll view-in">${head}<div class="sec" style="gap:10px">${SECS.map(([k, t, i, d]) => `<a href="#admin-${k}" class="slim" style="gap:12px;padding:14px"><span class="chip gold" style="padding:9px;flex:none">${ic(i, 20)}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">${t}</b><span class="muted" style="font-size:12px">${d}</span></span>${ic("chev", 18)}</a>`).join("")}</div></div>`;
   const head2 = `<div class="top"><a class="ibtn" aria-label="Back" href="#admin">${ic("back")}</a></div>`;
   let out = "";
