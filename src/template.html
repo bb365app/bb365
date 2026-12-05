@@ -333,6 +333,12 @@ img{display:block}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .stream-none{display:flex;align-items:center;gap:12px;padding:14px 16px;color:var(--gold-2)}
 .stream-none b{color:var(--text)}
+.lv{position:absolute;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;animation:fade .2s}
+.lv-top{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid var(--line);background:var(--s1)}
+.lv-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.live-dot{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold-2);border:1px solid var(--gold);border-radius:999px;padding:3px 9px}
+.lv-f{flex:1;width:100%;border:0;background:#000}
+.lv-n{margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--muted,#999);text-align:center;background:var(--s1)}
 .cn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cn-btn{min-height:60px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .cn-btn b{font-size:16px}.cn-btn span{font-size:12px;color:var(--muted)}
@@ -863,7 +869,7 @@ SCREENS.event = (id) => {
     <div class="seg tight" role="tablist" aria-label="Event sections">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${S.evTab === k}" aria-pressed="${S.evTab === k}" data-act="evTab" data-v="${k}">${l}</button>`).join("")}</div>
     ${streamBlock(e)}
     <div class="sec" style="gap:16px">${body}</div>
-  </div>${cta ? `<div class="cta">${cta}${e.tickets ? `<a href="#tickets-${e.id}" class="btn line">${ic("ticket", 18)} Tickets</a>` : ""}</div>` : ""}`;
+  </div>${cta ? `<div class="cta">${cta}${e.tickets ? `<a href="#tickets-${e.id}" class="btn line">${ic("ticket", 18)} Tickets</a>` : ""}</div>` : ""}${S.sheet === "live" ? liveViewer(e) : ""}`;
 };
 
 /* ============ Athlete pages built only from the real results in this file (each row keeps its own source link) ============ */
@@ -2860,12 +2866,32 @@ const ytId = (u) => { const m = String(u || "").match(/^https:\/\/(?:www\.|m\.)?
 const streamOf = (e) => STREAMS[e.id] || e.stream || "";
 const canEmbed = () => !!window.BB_HOSTED;
 const streamSrc = (u) => /youtu/.test(u) ? "YouTube" : /instagram\.com/.test(u) ? "Instagram" : /tiktok\.com/.test(u) ? "TikTok" : "";
+/* Players that allow themselves inside other sites: YouTube, Facebook, Twitch, Kick, Vimeo. Any other link opens in the app's own full-screen viewer (never a new tab). */
+const embedOf = (u) => {
+  const y = ytId(u); if (y) return `https://www.youtube-nocookie.com/embed/${y}?playsinline=1&rel=0`;
+  let m;
+  if (/^https:\/\/(www\.|m\.)?(facebook\.com|fb\.watch)\//.test(u)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false`;
+  if ((m = u.match(/^https:\/\/(?:www\.|m\.)?twitch\.tv\/videos\/(\d+)/))) return `https://player.twitch.tv/?video=${m[1]}&parent=${location.hostname}`;
+  if ((m = u.match(/^https:\/\/(?:www\.|m\.)?twitch\.tv\/([\w]+)\/?$/))) return `https://player.twitch.tv/?channel=${m[1]}&parent=${location.hostname}`;
+  if ((m = u.match(/^https:\/\/(?:www\.)?kick\.com\/([\w-]+)\/?$/))) return `https://player.kick.com/${m[1]}`;
+  if ((m = u.match(/^https:\/\/(?:www\.)?vimeo\.com\/(?:event\/)?(\d+)/))) return `https://player.vimeo.com/video/${m[1]}`;
+  return "";
+};
 const streamBlock = (e) => {
   const u = streamOf(e);
   if (!u) return e.status === "live" ? `<div class="sec"><div class="card stream-none">${ic("flame", 20)}<div style="flex:1;min-width:0"><b>Watch live</b><div class="muted" style="font-size:12px;margin-top:2px">The stream appears here when the organizer starts broadcasting.</div></div></div></div>` : "";
-  const id = ytId(u), src = streamSrc(u);
-  if (id && canEmbed()) return `<div class="sec" style="gap:8px"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0" title="${esc(e.name)} live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><a href="${esc(u)}" target="_blank" rel="noopener" class="ext" style="align-self:flex-start">Open in YouTube ${ic("ext", 13, 2)}</a></div>`;
-  return `<div class="sec"><a href="${esc(u)}" target="_blank" rel="noopener" class="btn gold block">${ic("flame", 18)} ${src ? (src === "YouTube" ? "Watch live on YouTube" : src === "Instagram" ? "Watch live on Instagram" : "Watch live on TikTok") : "Watch live"}</a></div>`;
+  const em = canEmbed() ? embedOf(u) : "";
+  if (em) return `<div class="sec"><div class="yt"><iframe src="${esc(em)}" title="${esc(e.name)} live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>`;
+  return `<div class="sec"><button class="btn gold block" data-act="sheet" data-v="live">${ic("flame", 18)} Watch live</button></div>`;
+};
+/* Full-screen viewer inside the app: the organizer's page in a frame, with a close button. Some sites (Instagram, TikTok and most paid platforms) refuse to open inside other sites; then the frame stays empty and the note below explains it. */
+const liveViewer = (e) => {
+  const u = streamOf(e); if (!u) return "";
+  return `<div class="lv" role="dialog" aria-modal="true" aria-label="${esc(e.name)} live stream">
+    <div class="lv-top"><button class="ibtn" aria-label="Close" data-act="sheet" data-v="">${ic("close")}</button><b class="lv-t">${esc(e.name)}</b><span class="live-dot">LIVE</span></div>
+    <iframe class="lv-f" src="${esc(u)}" title="${esc(e.name)} live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p class="lv-n">If the stream stays blank, the organizer's site does not allow it to play inside other apps.</p>
+  </div>`;
 };
 (async () => {
   if (!/^https?:$/.test(location.protocol)) return;
@@ -2878,7 +2904,7 @@ const streamBlock = (e) => {
 })();
 Object.assign(AR, {
   "Watch live": "شاهد البث المباشر", "Watch live on YouTube": "شاهد البث على يوتيوب", "Watch live on Instagram": "شاهد البث على انستقرام", "Watch live on TikTok": "شاهد البث على تيك توك",
-  "Open in YouTube": "افتح في يوتيوب", "Predict": "توقّع", "The stream appears here when the organizer starts broadcasting.": "يظهر البث هنا أول ما يبدأ المنظم البث."
+  "LIVE": "مباشر", "Close": "إغلاق", "If the stream stays blank, the organizer's site does not allow it to play inside other apps.": "إذا ظلت الشاشة فاضية، فموقع المنظّم ما يسمح يشتغل البث داخل التطبيقات.", "Predict": "توقّع", "The stream appears here when the organizer starts broadcasting.": "يظهر البث هنا أول ما يبدأ المنظم البث."
 });
 
 
