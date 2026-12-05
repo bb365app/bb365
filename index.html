@@ -1913,7 +1913,7 @@ function route() {
   const away = S.suDone && S.langSet ? ["home"] : ["splash"]; // a broken or old link must never leave a set-up user on the frozen logo
   if (!m) return h ? away : ["splash"]; // an empty address still opens with the animated logo
   const [, n, a] = m;
-  if (n === "register" || n === "event" || n === "athlete" || n === "tickets" || n === "ticket" || n === "group") return [n, a];
+  if (n === "register" || n === "event" || n === "athlete" || n === "tickets" || n === "ticket" || n === "group" || n === "admin") return [n, a];
   const hidden = ["clubs", "shop", "clubsFull", "shopFull"]; // off until partners sign (owner's decision); old links go Home
   return SCREENS[n] && !hidden.includes(n) && !(n === "splash" && away[0] === "home") ? [n] : away;
 }
@@ -2998,6 +2998,7 @@ const sbRefresh = () => sbRefreshing || (sbRefreshing = (async () => {
 const sbErr = (r) => { const m = ((r.j && (r.j.msg || r.j.error_description || r.j.message || r.j.error_code)) || "") + "";
   if (/invalid login|invalid_credentials/i.test(m)) return { error: "Wrong email or password.", field: "pass" };
   if (/already registered|already exists|user_already_exists/i.test(m)) return { error: "This email already has an account. Sign in instead." };
+  if (/banned|user_banned/i.test(m)) return { error: "This account is blocked. Contact BB365 if you think this is a mistake." };
   if (/not confirmed|email_not_confirmed/i.test(m)) return { error: "Confirm your email first: open the message we sent you." };
   if (/weak|pwned|password/i.test(m)) return { error: "Choose a stronger password.", field: "pass" };
   if (r.status === 429 || /rate limit/i.test(m)) return { error: "Too many tries. Wait a few minutes and try again." };
@@ -3035,7 +3036,7 @@ if (S.user) setTimeout(sbAfterSignIn, 1500);
 /* ============ Admin panel. The team lives in Supabase table "staff": the owner can do everything; every other member gets any mix of
    permissions (streams, results, events, news, team). The database enforces them; the app only hides what an account cannot use. ============ */
 window.BB_PERMS = null; // {owner: bool, perms: [...]} for a team member, null otherwise
-const PERMS = [["streams", "Live-stream links"], ["results", "Live results"], ["events", "Events"], ["news", "News"], ["team", "Manage the team"]];
+const PERMS = [["streams", "Live-stream links"], ["results", "Live results"], ["events", "Events"], ["news", "News"], ["members", "Members"], ["predictions", "Prediction times"], ["team", "Manage the team"]];
 const PERM_NAME = Object.fromEntries(PERMS);
 const can = (x) => !!window.BB_PERMS && (window.BB_PERMS.owner || window.BB_PERMS.perms.includes(x));
 const onTeam = () => !!window.BB_PERMS && (window.BB_PERMS.owner || window.BB_PERMS.perms.length > 0);
@@ -3064,13 +3065,19 @@ const timeLeft = (iso) => { if (!iso) return "No end"; const ms = new Date(iso) 
 const hoursSel = (id, keep) => `<select class="input" id="${id}" aria-label="How long">${keep ? `<option value="0">Keep the current time</option>` : ""}${HOURS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>`;
 const admCard = (title, inner) => `<div class="sec" style="gap:12px"><div class="sec-h"><h2>${title}</h2></div>${inner}</div>`;
 const permBoxes = (key, have) => `<div class="pbox" role="group" aria-label="Permissions">${PERMS.map(([k, l]) => `<label class="pchk"><input type="checkbox" data-pm="${key}" value="${k}"${have.includes(k) ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>`;
-SCREENS.admin = () => {
+SCREENS.admin = (sec) => {
   const P = window.BB_PERMS;
   const badge = P ? (P.owner ? `<span class="chip gold">${ic("shield", 14)} <span>Owner</span></span>` : P.perms.map((k) => `<span class="chip">${PERM_NAME[k]}</span>`).join(" ") + (P.ends ? ` <span class="chip gold">${ic("clock", 13)} <span>${timeLeft(P.ends)}</span></span>` : "")) : "";
   const head = `<div class="top"><button class="ibtn" aria-label="Back" data-act="back">${ic("back")}</button></div><div class="sec" style="gap:8px"><h1 class="title" tabindex="-1" data-focus>Admin panel</h1>${badge ? `<div class="row" style="flex-wrap:wrap;gap:6px">${badge}</div>` : ""}</div>`;
   if (!S.user || !onTeam()) return `<div class="scroll view-in">${head}<div class="sec"><div class="card" style="padding:18px;line-height:1.6;color:#D8D8DE">${S.user ? "This account is not on the BB365 team." : "Sign in with your team account to open this page."}</div></div></div>`;
+  const SECS = [["results", "Live results", "trophy", "Placings at the venue, live"], ["streams", "Live streams", "camera", "Live-stream links for shows"],
+    ["events", "Events", "calendar", "Add a show with its source"], ["news", "News", "bookmark", "Edit or hide a news story"],
+    ["members", "Members", "user", "Find, rename, block or delete a member"], ["predictions", "Prediction times", "clock", "When picks close for each show"],
+    ["team", "Team", "users", "Who can do what, and for how long"]].filter(([k]) => can(k));
+  if (!sec || !SECS.some(([k]) => k === sec)) return `<div class="scroll view-in">${head}<div class="sec" style="gap:10px">${SECS.map(([k, t, i, d]) => `<a href="#admin-${k}" class="slim" style="gap:12px;padding:14px"><span class="chip gold" style="padding:9px;flex:none">${ic(i, 20)}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">${t}</b><span class="muted" style="font-size:12px">${d}</span></span>${ic("chev", 18)}</a>`).join("")}</div></div>`;
+  const head2 = `<div class="top"><a class="ibtn" aria-label="Back" href="#admin">${ic("back")}</a></div>`;
   let out = "";
-  if (can("team")) {
+  if (sec === "team") {
     const t = TEAM || [];
     out += admCard("Team", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Add a member by the email of their BB365 account and tick what they can do. Change the ticks any time and press Save. They see the admin panel next time they open Profile.</p>
       <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px">
@@ -3082,7 +3089,7 @@ SCREENS.admin = () => {
         <div class="row" style="gap:12px"><span class="chip gold" style="padding:8px;flex:none">${ic(m.is_owner ? "shield" : "user", 18)}</span><div style="flex:1;min-width:0"><b dir="ltr" data-keep style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(m.email)}</b><div class="muted" style="font-size:12px;margin-top:2px">${m.is_owner ? "Owner · everything" : (m.perms || []).map((k) => PERM_NAME[k]).filter(Boolean).join(" · ")}</div>${m.is_owner ? "" : `<div style="font-size:12px;margin-top:4px;color:${m.expires_at && new Date(m.expires_at) <= Date.now() ? "#FF8A8A" : "var(--gold-2)"}">${ic("clock", 13)} <span>${timeLeft(m.expires_at)}</span></div>`}</div></div>
         ${m.is_owner || (S.user && S.user.email && S.user.email.toLowerCase() === String(m.email).toLowerCase()) ? "" : `${permBoxes("m" + i, m.perms || [])}${hoursSel("tm-h" + i, true)}<div class="row g8"><button class="btn gold sm" style="flex:1" data-act="tmSave" data-v="${i}">Save</button><button class="btn line sm" style="flex:1" data-act="tmDel" data-v="${i}">Remove</button></div>`}</div>`).join("")}`);
   }
-  if (can("streams")) {
+  if (sec === "streams") {
     const list = shownEvents().filter((e) => e.status !== "finished").sort((a, b) => (a.start || 0) - (b.start || 0));
     out += admCard("Live streams", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Paste the live-stream link of a show and press Save. Everyone sees it on the show's page within a minute. YouTube, Facebook, Twitch, Kick and Vimeo play inside the show page; other links open in the app's own viewer.</p>
     ${list.map((e) => { const cur = DBSTREAMS[e.id] || ""; return `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
@@ -3091,10 +3098,12 @@ SCREENS.admin = () => {
       <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="svSave" data-v="${e.id}">Save</button>${cur ? `<button class="btn line sm" style="flex:1" data-act="svDel" data-v="${e.id}">Remove</button><a class="btn line sm" style="flex:1" href="#event-${e.id}">Open show</a>` : ""}</div>
       ${cur ? `<div class="muted" style="font-size:12px">${ic("check", 14)} <span>Stream is on</span></div>` : ""}</div>`; }).join("")}`);
   }
-  if (can("results")) out += admResults();
-  if (can("events")) out += admShows();
-  if (can("news")) out += admNews();
-  return `<div class="scroll view-in">${head}${out}</div>`;
+  if (sec === "results") out += admResults();
+  if (sec === "events") out += admShows();
+  if (sec === "news") out += admNews();
+  if (sec === "members") out += admMembers();
+  if (sec === "predictions") out += admLocks();
+  return `<div class="scroll view-in">${head2}${out}</div>`;
 };
 const pickedPerms = (key) => [...document.querySelectorAll(`[data-pm="${key}"]:checked`)].map((x) => x.value);
 const tmSet = async (email, perms, hours) => {
@@ -3125,6 +3134,59 @@ Object.assign(ACT, {
     if (!r.ok) { toast("Not removed. Check your connection and try again."); return; }
     toast("Removed from the team"); loadTeam(); }
 });
+/* ============ Members (permission "members") and prediction times (permission "predictions"). The database checks every action. ============ */
+const MEM = { q: "", list: null, busy: false, ask: "" };
+const memFind = async () => { MEM.busy = true; render(true);
+  const r = await sbReq("/rest/v1/rpc/member_find", { method: "POST", body: JSON.stringify({ q: MEM.q }) }).catch(() => ({ ok: false }));
+  MEM.busy = false; MEM.list = r.ok && Array.isArray(r.j) ? r.j : []; if (!r.ok) toast("Couldn't load members. Check your connection, or that you have this permission."); render(true); };
+const memSay = { is_self: "You can't do this to your own account.", is_team: "This member is on the team. Remove them from the team first.", no_account: "This account no longer exists.", bad_name: "The name needs at least 2 letters." };
+const admMembers = () => {
+  if (MEM.list === null && !MEM.busy) setTimeout(memFind, 0);
+  const L = MEM.list || [];
+  return admCard("Members", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Search by email or name. A blocked member can't sign in or make picks until you unblock them.</p>
+    <div class="row" style="gap:8px"><input class="input" style="flex:1;min-width:0" type="search" dir="auto" data-keep id="mem-q" value="${esc(MEM.q)}" placeholder="${S.lang === "ar" ? "إيميل أو اسم" : "Email or name"}" aria-label="Search members"><button class="btn gold sm" data-act="memGo">Search</button></div>
+    ${MEM.busy ? `<div class="muted" style="font-size:13px">Loading…</div>` : !L.length ? `<div class="card" style="padding:16px;color:#D8D8DE">No members found.</div>` : L.map((m, i) => `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px${m.blocked ? ";border-color:rgba(255,107,107,.5)" : ""}">
+      <div class="row" style="gap:10px"><span class="chip${m.team ? " gold" : ""}" style="padding:8px;flex:none">${ic(m.team ? "shield" : "user", 18)}</span><div style="flex:1;min-width:0"><b dir="auto" data-keep style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(m.name || "—")}</b><div class="muted" dir="ltr" data-keep style="font-size:12px;overflow:hidden;text-overflow:ellipsis">${esc(m.email || "")}</div></div>${m.blocked ? `<span class="chip" style="color:#FF8A8A">Blocked</span>` : ""}</div>
+      <div class="muted" style="font-size:12px"><span>Joined</span> <span data-keep dir="ltr">${esc(String(m.joined || "").slice(0, 10))}</span> · <span data-keep>${S.lang === "ar" ? m.picks + " توقع" : m.picks + " picks"}</span>${m.team ? ` · <span>Team</span>` : ""}</div>
+      ${m.team ? "" : `<div class="row" style="gap:8px"><input class="input" style="flex:1;min-width:0;height:40px" dir="auto" data-keep data-mn="${i}" value="${esc(m.name || "")}" aria-label="New name"><button class="btn line sm" data-act="memName" data-v="${i}">Rename</button></div>
+      <div class="row g8"><button class="btn line sm" style="flex:1" data-act="memBlock" data-v="${i}">${m.blocked ? "Unblock" : "Block"}</button><button class="btn line sm" style="flex:1;color:#FF8A8A;border-color:rgba(255,107,107,.45)" data-act="memDel" data-v="${i}">${MEM.ask === m.id ? "Tap again to delete" : "Delete account"}</button></div>`}
+    </div>`).join("")}`);
+};
+const LOCKS = { list: null };
+const loadLocks = async () => { const r = await sbReq("/rest/v1/shows?select=id,locks_at&order=locks_at.desc", {}, false).catch(() => ({ ok: false })); LOCKS.list = r.ok && Array.isArray(r.j) ? r.j : []; render(true); };
+const gulfLocal = (iso) => { const d = new Date(new Date(iso).getTime() + 3 * 36e5); return d.toISOString().slice(0, 16); }; // Gulf time (UTC+3) for the input
+const admLocks = () => {
+  if (LOCKS.list === null) { LOCKS.list = []; setTimeout(loadLocks, 0); }
+  const now = Date.now();
+  return admCard("Prediction times", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Picks close at this time (Gulf time). If a show's date moves, change it here and press Save. After it closes, nobody can change their picks.</p>
+    ${!LOCKS.list.length ? `<div class="muted" style="font-size:13px">Loading…</div>` : LOCKS.list.map((x, i) => { const open = new Date(x.locks_at) > now; return `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+      <div class="row" style="justify-content:space-between;gap:10px"><b dir="auto">${esc(x.id)}</b><span class="chip${open ? " gold" : ""}">${open ? "Open" : "Closed"}</span></div>
+      <input class="input" type="datetime-local" dir="ltr" data-keep data-lk="${i}" value="${gulfLocal(x.locks_at)}" aria-label="${esc(x.id)} · picks close">
+      <button class="btn gold sm block" data-act="lockSave" data-v="${i}">Save</button></div>`; }).join("")}`);
+};
+Object.assign(ACT, {
+  memGo: () => { const el = document.getElementById("mem-q"); MEM.q = el ? el.value.trim().slice(0, 80) : ""; MEM.ask = ""; memFind(); },
+  memName: async (i) => { const m = (MEM.list || [])[+i]; const el = document.querySelector(`[data-mn="${i}"]`); if (!m || !el) return;
+    const r = await sbReq("/rest/v1/rpc/member_rename", { method: "POST", body: JSON.stringify({ uid: m.id, new_name: el.value }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not saved. Check your connection, or that you have this permission."); return; }
+    if (r.j !== "ok") { toast(memSay[r.j] || "Not saved."); return; } toast("Name changed"); memFind(); },
+  memBlock: async (i) => { const m = (MEM.list || [])[+i]; if (!m) return;
+    const r = await sbReq("/rest/v1/rpc/member_block", { method: "POST", body: JSON.stringify({ uid: m.id, on_off: !m.blocked }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not saved. Check your connection, or that you have this permission."); return; }
+    if (r.j !== "ok") { toast(memSay[r.j] || "Not saved."); return; } toast(m.blocked ? "Member unblocked" : "Member blocked"); memFind(); },
+  memDel: async (i) => { const m = (MEM.list || [])[+i]; if (!m) return;
+    if (MEM.ask !== m.id) { MEM.ask = m.id; return; } MEM.ask = "";
+    const r = await sbReq("/rest/v1/rpc/member_delete", { method: "POST", body: JSON.stringify({ uid: m.id }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not deleted. Check your connection, or that you have this permission."); return; }
+    if (r.j !== "ok") { toast(memSay[r.j] || "Not deleted."); return; } toast("Account deleted"); memFind(); },
+  lockSave: async (i) => { const x = (LOCKS.list || [])[+i]; const el = document.querySelector(`[data-lk="${i}"]`); if (!x || !el || !el.value) return;
+    const iso = el.value + ":00+03:00";
+    const r = await sbReq("/rest/v1/rpc/show_lock_set", { method: "POST", body: JSON.stringify({ show: x.id, closes: iso }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not saved. Check your connection, or that you have this permission."); return; }
+    if (r.j !== "ok") { toast(r.j === "bad_time" ? "Choose a time within two years." : "Not saved."); return; } toast("Saved"); loadLocks(); }
+});
+document.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target && ev.target.id === "mem-q") ACT.memGo(); });
+
 /* ============ Live results by the team (Supabase table "results"). They fill a show's Results tab when it has no official results in the app,
    marked "Entered live by the BB365 team". Everyone's app reloads them every 30 seconds on a show page. ============ */
 const TEAMRES = {}; let teamResAt = 0; // event id -> division -> [[name, country], ...] in place order
@@ -3334,7 +3396,22 @@ Object.assign(AR, {
   "Arabic headline": "العنوان العربي", "Hide": "اخفِ", "Show again": "رجّعه", "Hidden from the app": "مخفي من الأبلكيشن", "Story hidden": "انخفى الخبر", "Story shown again": "رجع الخبر"
 });
 Object.assign(AR, {
-  "Admin panel": "لوحة الأدمن", "How long": "كم المدة", "4 hours": "4 ساعات", "8 hours": "8 ساعات", "1 day": "يوم", "1 week": "أسبوع", "No end": "دائم", "Keep the current time": "خل نفس المدة", "Access ended": "انتهت صلاحيته", "Live streams": "روابط البث المباشر", "Save": "حفظ", "Saved": "انحفظ", "Open show": "افتح البطولة", "Stream is on": "البث شغّال",
+  "Admin panel": "لوحة الأدمن", "Members": "الأعضاء", "Prediction times": "أوقات التوقعات", "Team": "الفريق", "Events": "البطولات", "News": "الأخبار",
+  "Placings at the venue, live": "الترتيب من القاعة مباشرة", "Live-stream links for shows": "روابط البث للبطولات", "Add a show with its source": "أضف بطولة مع مصدرها",
+  "Edit or hide a news story": "عدّل أو أخفِ خبر", "Find, rename, block or delete a member": "دوّر عضو، غيّر اسمه، أوقفه أو احذفه", "When picks close for each show": "متى تتسكر التوقعات لكل بطولة",
+  "Who can do what, and for how long": "منو يقدر يسوي شنو، ولكم مدة",
+  "Search by email or name. A blocked member can't sign in or make picks until you unblock them.": "دوّر بالإيميل أو الاسم. العضو الموقوف ما يقدر يدخل ولا يتوقع لين ترجّعه.",
+  "Search": "بحث", "Search members": "دوّر على عضو", "No members found.": "ما لقينا أعضاء.", "Loading…": "يحمّل…", "Blocked": "موقوف", "Joined": "انضم",
+  "Rename": "غيّر الاسم", "New name": "الاسم الجديد", "Block": "أوقفه", "Unblock": "رجّعه", "Delete account": "احذف الحساب", "Tap again to delete": "اضغط مرة ثانية للحذف",
+  "Name changed": "تغيّر الاسم", "Member blocked": "انوقف العضو", "Member unblocked": "رجع العضو", "Account deleted": "انحذف الحساب",
+  "You can't do this to your own account.": "ما تقدر تسوي هالشي بحسابك.", "This member is on the team. Remove them from the team first.": "هذا العضو من الفريق. شيله من الفريق أول.",
+  "This account no longer exists.": "هالحساب مو موجود.", "The name needs at least 2 letters.": "الاسم لازم يكون حرفين على الأقل.",
+  "Couldn't load members. Check your connection, or that you have this permission.": "ما قدرنا نجيب الأعضاء. تأكد من الإنترنت أو إن عندك الصلاحية.",
+  "Not deleted. Check your connection, or that you have this permission.": "ما انحذف. تأكد من الإنترنت أو إن عندك الصلاحية.", "Not deleted.": "ما انحذف.", "Not saved.": "ما انحفظ.",
+  "Picks close at this time (Gulf time). If a show's date moves, change it here and press Save. After it closes, nobody can change their picks.": "التوقعات تتسكر بهالوقت (بتوقيت الخليج). إذا تغير موعد البطولة، غيّره هني واضغط حفظ. بعد ما تتسكر، ما أحد يقدر يغير توقعه.",
+  "Open": "مفتوحة", "Closed": "مسكّرة", "Choose a time within two years.": "اختار وقت خلال سنتين.",
+  "This account is blocked. Contact BB365 if you think this is a mistake.": "هالحساب موقوف. تواصل مع BB365 إذا تحس إنه غلط.",
+  "Members": "الأعضاء", "Prediction times": "أوقات التوقعات", "How long": "كم المدة", "4 hours": "4 ساعات", "8 hours": "8 ساعات", "1 day": "يوم", "1 week": "أسبوع", "No end": "دائم", "Keep the current time": "خل نفس المدة", "Access ended": "انتهت صلاحيته", "Live streams": "روابط البث المباشر", "Save": "حفظ", "Saved": "انحفظ", "Open show": "افتح البطولة", "Stream is on": "البث شغّال",
   "Owner": "المالك", "Owner · everything": "المالك · كل شي", "Live-stream links": "روابط البث", "Live results": "النتائج المباشرة", "Events": "البطولات", "News": "الأخبار", "Manage the team": "إدارة الفريق", "Permissions": "الصلاحيات",
   "Team": "الفريق", "Add to team": "أضف للفريق", "Member email": "إيميل العضو", "Loading the team…": "جاري تحميل الفريق…", "Coming next": "قريبًا",
   "Add a member by the email of their BB365 account and tick what they can do. Change the ticks any time and press Save. They see the admin panel next time they open Profile.": "أضف العضو بإيميل حسابه في BB365، وحط صح على اللي يقدر يسويه. تقدر تغيّر الصح بأي وقت وتضغط حفظ. بتطلع له لوحة الأدمن أول ما يفتح صفحة حسابي.",
