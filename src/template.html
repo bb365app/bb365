@@ -1112,8 +1112,6 @@ SCREENS.profile = () => {
     <div class="sec" style="gap:10px"><div class="sec-h"><h2>About BB365</h2></div>${[["#about", "info", "About & contact"], ["#privacy", "shield", "Privacy policy"], ["#terms", "news", "Terms of use"]].map(([h, i, l]) => `<a href="${h}" class="slim"><span class="chip gold" style="padding:8px;flex:none">${ic(IC[i] ? i : "news", 18)}</span><b style="flex:1;font-size:15px">${l}</b>${ic("chev", 18)}</a>`).join("")}
     </div>
 
-    <div class="sec" style="gap:10px"><div class="sec-h"><h2>Country</h2></div><div class="seg" style="padding:0" role="radiogroup" aria-label="Country">${["kw", "sa"].map((k) => `<button role="radio" aria-checked="${S.country === k}" aria-pressed="${S.country === k}" data-act="country" data-v="${k}">${tx(CN[k].en, CN[k].ar)}</button>`).join("")}</div><p class="muted" style="font-size:12px;margin:0">Set automatically from your location. Prices, events and clubs follow it.</p></div>
-
     <div class="sec" style="gap:10px"><div class="sec-h"><h2>My predictions</h2></div><a href="#predict" class="rowcard"><span class="chip gold" style="padding:10px;flex:none">${ic("trophy", 20)}</span><div style="flex:1;min-width:0"><b>Practice round</b><div class="muted" style="font-size:12px;margin-top:2px">${pdMine()} pts · Olympia 2026</div></div>${ic("chev", 18)}</a></div>
 
     <div class="sec" style="gap:10px"><div class="sec-h"><h2>My groups</h2><a href="#groups" class="link">Create or join</a></div>${S.groups.length ? S.groups.map(groupRow).join("") : `<div class="card" style="padding:16px;color:#D8D8DE">No groups yet.</div>`}</div>
