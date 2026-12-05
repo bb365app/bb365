@@ -3070,10 +3070,9 @@ SCREENS.admin = (sec) => {
   const badge = P ? (P.owner ? `<span class="chip gold">${ic("shield", 14)} <span>Owner</span></span>` : P.perms.map((k) => `<span class="chip">${PERM_NAME[k]}</span>`).join(" ") + (P.ends ? ` <span class="chip gold">${ic("clock", 13)} <span>${timeLeft(P.ends)}</span></span>` : "")) : "";
   const head = `<div class="top"><button class="ibtn" aria-label="Back" data-act="back">${ic("back")}</button></div><div class="sec" style="gap:8px"><h1 class="title" tabindex="-1" data-focus>Admin panel</h1>${badge ? `<div class="row" style="flex-wrap:wrap;gap:6px">${badge}</div>` : ""}</div>`;
   if (!S.user || !onTeam()) return `<div class="scroll view-in">${head}<div class="sec"><div class="card" style="padding:18px;line-height:1.6;color:#D8D8DE">${S.user ? "This account is not on the BB365 team." : "Sign in with your team account to open this page."}</div></div></div>`;
-  const SECS = [["results", "Live results", "trophy", "Placings at the venue, live"], ["streams", "Live streams", "camera", "Live-stream links for shows"],
+  const SECS = [["team", "Team", "users", "Who can do what, and for how long"], ["results", "Live results", "trophy", "Placings at the venue, live"], ["streams", "Live streams", "camera", "Live-stream links for shows"],
     ["events", "Events", "calendar", "Add a show with its source"], ["news", "News", "bookmark", "Edit or hide a news story"],
-    ["members", "Members", "user", "Find, rename, block or delete a member"], ["predictions", "Prediction times", "clock", "When picks close for each show"],
-    ["team", "Team", "users", "Who can do what, and for how long"]].filter(([k]) => can(k));
+    ["members", "Members", "user", "Find, rename, block or delete a member"], ["predictions", "Prediction times", "clock", "When picks close for each show"]].filter(([k]) => can(k));
   if (!sec || !SECS.some(([k]) => k === sec)) return `<div class="scroll view-in">${head}<div class="sec" style="gap:10px">${SECS.map(([k, t, i, d]) => `<a href="#admin-${k}" class="slim" style="gap:12px;padding:14px"><span class="chip gold" style="padding:9px;flex:none">${ic(i, 20)}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">${t}</b><span class="muted" style="font-size:12px">${d}</span></span>${ic("chev", 18)}</a>`).join("")}</div></div>`;
   const head2 = `<div class="top"><a class="ibtn" aria-label="Back" href="#admin">${ic("back")}</a></div>`;
   let out = "";
