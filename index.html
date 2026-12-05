@@ -1927,7 +1927,7 @@ function render(keepScroll) {
   const changed = key !== lastRoute;
   if (changed && lastRoute === "alerts-") markSeen();
   if (changed) { S.sheet = null; if (name === "event") { const ev = EV(arg); S.evTab = ev && ev.status === "finished" ? "results" : "overview"; if (ev && ev.res && !ev.res[S.evCat]) S.evCat = (ev.divs || Object.keys(ev.res)).find((d) => ev.res[d]); } if (name === "register" && S.reg && S.reg.justDone) S.reg.justDone = false; }
-  if (["rankings", "athletes", "athlete", "search", "event", "predict"].includes(name)) loadFV();
+  if (["rankings", "athletes", "athlete", "search", "event", "predict", "admin"].includes(name)) loadFV();
   try { view.innerHTML = SCREENS[name](arg); } catch (err) { console.error(err); view.innerHTML = notFound(); }
   const ns = view.querySelector(".scroll"); if (ns) ns.scrollTop = top;
   if (!changed) view.querySelectorAll(".view-in").forEach((x) => x.classList.remove("view-in"));
@@ -3173,9 +3173,25 @@ const admResults = () => {
     ${comp.length ? `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><b>Competitors</b><div class="muted" style="font-size:12px">Official list from the IFBB Pro League · tap to add to place ${rows.length + 1}</div>
       <div class="pickg">${left.map(([[nm, c], i]) => `<button class="pick" data-act="admPick" data-v="${i}"><b dir="auto">${esc(nm)}</b>${c ? `<span>${esc(c)}</span>` : ""}</button>`).join("") || `<div class="muted" style="font-size:13px">Everyone on the list is placed.</div>`}</div></div>`
       : `<div class="card" style="padding:14px;color:#D8D8DE;font-size:13px;line-height:1.6">The official competitor list for this division is not out yet. Type the names below.</div>`}
+    ${admNames(e, d)}
     <div class="row" style="gap:8px"><input class="input" style="flex:1;min-width:0;height:44px" dir="auto" data-keep id="adm-other" placeholder="${S.lang === "ar" ? "اسم مو موجود بالقائمة" : "A name not on the list"}" aria-label="Athlete name"><button class="btn line sm" style="flex:none" data-act="admOther">${ic("plus", 16)} Add</button></div>
     <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="resSave"${rows.length && changed ? "" : " disabled"}>${ic("check", 16)} Publish</button>${saved.length ? `<button class="btn line sm" style="flex:1" data-act="resClear">Remove this division</button>` : ""}</div>
     <div class="muted" style="font-size:12px">${saved.length ? `${ic("check", 14)} <span>${saved.length} places published</span>${changed ? ` · <span>Changes not published yet</span>` : ""} · <a class="link" href="#event-${e.id}">Open show</a>` : "Not published yet"}</div>`);
+};
+const NAMEAR = {}; // English name -> Arabic, written by the team (table "name_ar"); wins over athletes_ar.json
+const loadNameAr = async () => { if (!/^https?:$/.test(location.protocol)) return;
+  try { const r = await sbReq("/rest/v1/name_ar?select=en,ar", {}, false); if (!r.ok || !Array.isArray(r.j)) return;
+    r.j.forEach((x) => { if (x && typeof x.en === "string" && typeof x.ar === "string" && x.ar.trim()) { NAMEAR[x.en] = x.ar.trim(); AR[x.en] = x.ar.trim(); } });
+    if (S.lang === "ar") render(true);
+  } catch (e) {} };
+loadNameAr();
+const admNames = (e, d) => { // the names in this division (list + placings) that have no Arabic yet, or that the team wrote
+  const set = new Map(); [...admComp(e, d).map((c) => String(c[0])), ...admRows(e, d).map((r) => r[0])].forEach((n) => { if (n && /[A-Za-z]/.test(n)) set.set(n, 1); });
+  const names = [...set.keys()].filter((n) => !AR[n] || NAMEAR[n]);
+  if (!names.length) return `<div class="muted" style="font-size:12px">${ic("check", 14)} <span>Every name in this division has its Arabic.</span></div>`;
+  return `<details class="card" style="padding:14px"${names.some((n) => !AR[n]) ? " open" : ""}><summary style="cursor:pointer;font-weight:700">Arabic names <span class="muted" style="font-weight:400;font-size:12px">(${names.filter((n) => !AR[n]).length})</span></summary>
+    <div class="muted" style="font-size:12px;margin:8px 0;line-height:1.5">These names show in English in the Arabic app. Write each one in Arabic and press Save. Everyone sees it.</div>
+    <div style="display:flex;flex-direction:column;gap:8px">${names.map((n, i) => `<div style="display:flex;flex-direction:column;gap:6px"><b dir="ltr" data-keep style="font-size:13px">${esc(n)}</b><div class="row" style="gap:8px"><input class="input" style="flex:1;min-width:0;height:44px" dir="rtl" data-keep data-nar="${i}" data-en="${esc(n)}" value="${esc(NAMEAR[n] || "")}" placeholder="${S.lang === "ar" ? "الاسم بالعربي" : "Name in Arabic"}" aria-label="${esc(n)} · Arabic"><button class="btn gold sm" style="flex:none" data-act="narSave" data-v="${i}">Save</button></div></div>`).join("")}</div></details>`;
 };
 document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "adm-ev") { ADM.ev = ev.target.value; ADM.div = ""; render(true); } });
 Object.assign(ACT, {
@@ -3183,6 +3199,11 @@ Object.assign(ACT, {
   admPick: (i) => { const e = EV(ADM.ev); const c = e && admComp(e, ADM.div)[+i]; if (!c) return; const r = admDraft(); if (r.length >= 30 || r.some(([nm]) => nm.toLowerCase() === String(c[0]).toLowerCase())) return; r.push([String(c[0]), String(c[1] || "")]); },
   admOther: () => { const el = document.getElementById("adm-other"); const nm = el ? el.value.trim().slice(0, 80) : ""; if (!nm) { toast("Type a name first."); return; } const r = admDraft(); if (r.length < 30 && !r.some(([x]) => x.toLowerCase() === nm.toLowerCase())) r.push([nm, ""]); },
   admRm: (i) => { admDraft().splice(+i, 1); },
+  narSave: async (i) => { const el = document.querySelector(`[data-nar="${i}"]`); if (!el) return; const en = el.dataset.en, ar = el.value.trim().slice(0, 80);
+    if (!ar) { toast("Write the name in Arabic first."); return; }
+    const r = await sbReq("/rest/v1/name_ar?on_conflict=en", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ en, ar, updated_at: new Date().toISOString() }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not saved. Check your connection, or that you have this permission."); return; }
+    NAMEAR[en] = ar; AR[en] = ar; toast("Saved"); render(true); },
   admUp: (i) => { const r = admDraft(); i = +i; if (i > 0 && i < r.length) [r[i - 1], r[i]] = [r[i], r[i - 1]]; },
   resSave: async () => { const ev = ADM.ev, d = ADM.div; if (!ev || !d) return; const k = ev + "|" + d;
     const clean = admDraft().filter(([nm]) => nm).slice(0, 30);
@@ -3202,7 +3223,7 @@ Object.assign(AR, {
   "No show is on now. Shows appear here two weeks before they start.": "ما فيه بطولة الحين. البطولات تطلع هني قبل ما تبدأ بأسبوعين.",
   "Choose the show and division, type the names in place order, and press Publish. Everyone sees them on the show's Results tab within 30 seconds.": "اختار البطولة والفئة، واكتب الأسماء بالترتيب، واضغط نشر. الكل بيشوفها بتبويب النتائج خلال 30 ثانية.",
   "Show": "البطولة", "Division": "الفئة", "Athlete name": "اسم اللاعب", "Country": "الدولة", "Add a place": "أضف مركز", "Publish": "نشر",
-  "Remove this division": "احذف نتائج الفئة", "Placings": "المراكز", "Competitors": "المتسابقين", "Add": "أضف", "Move up": "طلّعه فوق",
+  "Remove this division": "احذف نتائج الفئة", "Arabic names": "الأسماء بالعربي", "Every name in this division has its Arabic.": "كل الأسماء بهالفئة لها اسم عربي.", "These names show in English in the Arabic app. Write each one in Arabic and press Save. Everyone sees it.": "هالأسماء تطلع بالإنجليزي بالأبلكيشن العربي. اكتب كل اسم بالعربي واضغط حفظ، والكل بيشوفه.", "Write the name in Arabic first.": "اكتب الاسم بالعربي أول.", "Placings": "المراكز", "Competitors": "المتسابقين", "Add": "أضف", "Move up": "طلّعه فوق",
   "Choose the show and division, then tap the athletes in place order: the winner first. Press Publish and everyone sees the placings on the show's Results tab within 30 seconds.": "اختار البطولة والفئة، واضغط على اللاعبين بالترتيب: الفايز أول. اضغط نشر والكل بيشوف المراكز بتبويب النتائج خلال 30 ثانية.",
   "No placings yet. Tap the winner below first.": "ما فيه مراكز للحين. اضغط على الفايز من تحت أول.", "Everyone on the list is placed.": "كل اللي بالقائمة انحطوا.",
   "The official competitor list for this division is not out yet. Type the names below.": "قائمة المتسابقين الرسمية لهالفئة ما نزلت للحين. اكتب الأسماء تحت.",
@@ -3513,7 +3534,7 @@ function loadFV() { return fvLoading || (fvLoading = (async () => {
   } catch (e) {}
 })()); }
 const FV_WORDS = {}; // words inside contest names, from athletes_ar.json
-const FV_NEED = ["rankings", "athletes", "athlete", "search", "event", "predict"]; // screens that use athletes.json
+const FV_NEED = ["rankings", "athletes", "athlete", "search", "event", "predict", "admin"]; // screens that use athletes.json
 (async () => { // competitors.json: official competitor lists and results for the real predictions round
   if (!/^https?:$/.test(location.protocol)) return;
   try { const r = await fetch("competitors.json", { cache: "no-cache" }); if (!r.ok) return; const j = await r.json();
