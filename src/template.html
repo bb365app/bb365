@@ -333,6 +333,9 @@ img{display:block}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .stream-none{display:flex;align-items:center;gap:12px;padding:14px 16px;color:var(--gold-2)}
 .stream-none b{color:var(--text)}
+.nolive{padding:16px;display:flex;flex-direction:column;gap:12px}
+.nolive-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nolive-g .btn{flex-direction:column;gap:4px;padding:10px 4px;font-size:12px;white-space:nowrap}
 .lv{position:absolute;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;animation:fade .2s}
 .lv-top{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid var(--line);background:var(--s1)}
 .lv-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
@@ -2879,7 +2882,9 @@ const embedOf = (u) => {
 };
 const streamBlock = (e) => {
   const u = streamOf(e);
-  if (!u) return e.status === "live" ? `<div class="sec"><div class="card stream-none">${ic("flame", 20)}<div style="flex:1;min-width:0"><b>Watch live</b><div class="muted" style="font-size:12px;margin-top:2px">The stream appears here when the organizer starts broadcasting.</div></div></div></div>` : "";
+  if (!u) return e.status === "live" ? `<div class="sec"><div class="card nolive"><div class="stream-none" style="padding:0">${ic("flame", 20)}<div style="flex:1;min-width:0"><b>No live stream yet</b><div class="muted" style="font-size:12px;margin-top:2px">If the organizer streams the show, it plays right here. Meanwhile, follow it in the app:</div></div></div>
+    <div class="nolive-g"><a href="#predict" class="btn line sm">${ic("trophy", 16)} Your predictions</a><button class="btn line sm" data-act="evTab" data-v="categories">${ic("flame", 16)} Divisions</button><button class="btn line sm" data-act="evTab" data-v="results">${ic("check", 16)} Results</button></div>
+    <div class="muted" style="font-size:11px">Official results appear here within the hour they are published.</div></div></div>` : "";
   const em = canEmbed() ? embedOf(u) : "";
   if (em) return `<div class="sec"><div class="yt"><iframe src="${esc(em)}" title="${esc(e.name)} live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>`;
   return `<div class="sec"><button class="btn gold block" data-act="sheet" data-v="live">${ic("flame", 18)} Watch live</button></div>`;
@@ -2904,7 +2909,7 @@ const liveViewer = (e) => {
 })();
 Object.assign(AR, {
   "Watch live": "شاهد البث المباشر", "Watch live on YouTube": "شاهد البث على يوتيوب", "Watch live on Instagram": "شاهد البث على انستقرام", "Watch live on TikTok": "شاهد البث على تيك توك",
-  "LIVE": "مباشر", "Close": "إغلاق", "If the stream stays blank, the organizer's site does not allow it to play inside other apps.": "إذا ظلت الشاشة فاضية، فموقع المنظّم ما يسمح يشتغل البث داخل التطبيقات.", "Predict": "توقّع", "The stream appears here when the organizer starts broadcasting.": "يظهر البث هنا أول ما يبدأ المنظم البث."
+  "LIVE": "مباشر", "Close": "إغلاق", "No live stream yet": "ما فيه بث مباشر للحين", "If the organizer streams the show, it plays right here. Meanwhile, follow it in the app:": "إذا المنظّم بث البطولة، بيشتغل البث هني. لين ذاك الوقت تابعها من الأبلكيشن:", "Your predictions": "توقعاتك", "Divisions": "الفئات", "Results": "النتائج", "Official results appear here within the hour they are published.": "النتائج الرسمية تطلع هني خلال ساعة من نشرها.", "If the stream stays blank, the organizer's site does not allow it to play inside other apps.": "إذا ظلت الشاشة فاضية، فموقع المنظّم ما يسمح يشتغل البث داخل التطبيقات.", "Predict": "توقّع", "The stream appears here when the organizer starts broadcasting.": "يظهر البث هنا أول ما يبدأ المنظم البث."
 });
 
 
