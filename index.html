@@ -361,6 +361,10 @@ img{display:block}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .stream-none{display:flex;align-items:center;gap:12px;padding:14px 16px;color:var(--gold-2)}
 .stream-none b{color:var(--text)}
+.pickg{display:flex;flex-wrap:wrap;gap:8px}
+.pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px;text-align:start;cursor:pointer;max-width:100%}
+.pick span{font-size:11px;color:var(--muted)}
+.pick:active{border-color:var(--gold)}
 .pbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pchk{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:13px;cursor:pointer;min-height:44px}
 .pchk input{width:18px;height:18px;accent-color:var(--gold);flex:none}
@@ -487,7 +491,7 @@ const IC = {
   bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 21h4"/>',
-  back:'<path d="M15 5l-7 7 7 7"/>', chev:'<path d="M9 5l7 7-7 7"/>',
+  up:'<path d="M5 15l7-7 7 7"/>', back:'<path d="M15 5l-7 7 7 7"/>', chev:'<path d="M9 5l7 7-7 7"/>',
   heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/>',
   shirt:'<path d="M8 4L3 8l2.5 3L8 10v10h8V10l2.5 1L21 8l-5-4c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/>',
   jar:'<rect x="6" y="9" width="12" height="12" rx="2"/><path d="M7 5h10v4H7z"/><path d="M9 14h6"/>',
@@ -3138,34 +3142,43 @@ const admEvents = () => { const now = Date.now();
     .sort((a, b) => (a.status === "live" ? 0 : 1) - (b.status === "live" ? 0 : 1) || (+a.start) - (+b.start)); };
 const admRows = (e, d) => { const k = e.id + "|" + d; if (ADM.draft[k]) return ADM.draft[k];
   const saved = (TEAMRES[e.id] || {})[d] || []; return saved.map((r) => r.slice()); };
-const admReadRows = () => [...document.querySelectorAll("[data-rn]")].map((el) => [el.value.trim(), ((document.querySelector(`[data-rc="${el.dataset.rn}"]`) || {}).value || "").trim()]);
+const admComp = (e, d) => (COMP && COMP.events && COMP.events[e.name] && COMP.events[e.name].divs && COMP.events[e.name].divs[d]) || [];
+const admKey = () => ADM.ev + "|" + ADM.div;
+const admDraft = () => { const e = EV(ADM.ev); const k = admKey(); if (!ADM.draft[k]) ADM.draft[k] = e ? admRows(e, ADM.div) : []; return ADM.draft[k]; };
 const admResults = () => {
   const list = admEvents();
   if (!list.length) return admCard("Live results", `<div class="card" style="padding:16px;color:#D8D8DE;line-height:1.6">No show is on now. Shows appear here two weeks before they start.</div>`);
   const e = list.find((x) => x.id === ADM.ev) || list[0]; ADM.ev = e.id;
   const divs = (e.divs || []).filter((d) => DIV_NAMES[d]); const d = divs.includes(ADM.div) ? ADM.div : divs[0]; ADM.div = d;
   if (!d) return "";
-  const rows = admRows(e, d); const k = e.id + "|" + d; const n = Math.max(ADM.n[k] || 0, rows.length, 5);
-  const comp = (COMP && COMP.events && COMP.events[e.name] && COMP.events[e.name].divs && COMP.events[e.name].divs[d]) || [];
-  const saved = ((TEAMRES[e.id] || {})[d] || []).length;
-  return admCard("Live results", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Choose the show and division, type the names in place order, and press Publish. Everyone sees them on the show's Results tab within 30 seconds.</p>
+  const rows = admRows(e, d); const comp = admComp(e, d);
+  const placed = new Set(rows.map(([nm]) => nm.toLowerCase()));
+  const left = comp.map((c, i) => [c, i]).filter(([c]) => !placed.has(String(c[0]).toLowerCase()));
+  const saved = ((TEAMRES[e.id] || {})[d] || []); const changed = JSON.stringify(saved) !== JSON.stringify(rows);
+  return admCard("Live results", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Choose the show and division, then tap the athletes in place order: the winner first. Press Publish and everyone sees the placings on the show's Results tab within 30 seconds.</p>
     <select class="input" id="adm-ev" aria-label="Show">${list.map((x) => `<option value="${x.id}"${x.id === e.id ? " selected" : ""}>${esc(x.name)} · ${esc(x.date)}</option>`).join("")}</select>
     <div class="seg" style="padding:0;flex-wrap:wrap" role="group" aria-label="Division">${divs.map((x) => `<button aria-pressed="${x === d}" data-act="admDiv" data-v="${x}">${DIV_NAMES[x]}</button>`).join("")}</div>
-    ${comp.length ? `<datalist id="adm-names">${comp.map(([nm]) => `<option value="${esc(nm)}">`).join("")}</datalist>` : ""}
     <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
-      ${Array.from({ length: n }, (_, i) => { const r = rows[i] || ["", ""]; return `<div class="row" style="gap:8px"><div class="medal" style="color:${medalColor(i)};border-color:${medalColor(i)};flex:none">${i + 1}</div><input class="input" style="flex:1;min-width:0;height:44px" dir="auto" data-keep placeholder="${S.lang === "ar" ? "اسم اللاعب" : "Athlete name"}" aria-label="Place ${i + 1} · athlete" data-rn="${i}" value="${esc(r[0])}"${comp.length ? ' list="adm-names"' : ""}><input class="input" style="width:92px;flex:none;height:44px;padding:0 10px" dir="auto" data-keep placeholder="${S.lang === "ar" ? "الدولة" : "Country"}" aria-label="Place ${i + 1} · country" data-rc="${i}" value="${esc(r[1])}"></div>`; }).join("")}
-      <button class="btn line sm" data-act="admMore">${ic("plus", 16)} Add a place</button>
+      <b>Placings</b>
+      ${rows.length ? rows.map(([nm, c], i) => `<div class="row" style="gap:8px"><div class="medal" style="color:${medalColor(i)};border-color:${medalColor(i)};flex:none">${i + 1}</div><div style="flex:1;min-width:0"><b dir="auto" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm)}</b>${c ? `<div class="muted" style="font-size:12px">${esc(c)}</div>` : ""}</div>${i ? `<button class="ibtn" style="width:40px;height:40px;flex:none" aria-label="Move up" data-act="admUp" data-v="${i}">${ic("up", 16)}</button>` : ""}<button class="ibtn" style="width:40px;height:40px;flex:none" aria-label="Remove" data-act="admRm" data-v="${i}">${ic("close", 16)}</button></div>`).join("")
+        : `<div class="muted" style="font-size:13px;line-height:1.5">No placings yet. Tap the winner below first.</div>`}
     </div>
-    <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="resSave">${ic("check", 16)} Publish</button>${saved ? `<button class="btn line sm" style="flex:1" data-act="resClear">Remove this division</button>` : ""}</div>
-    <div class="muted" style="font-size:12px">${saved ? `${ic("check", 14)} <span>${saved} places published</span> · <a class="link" href="#event-${e.id}">Open show</a>` : "Not published yet"}</div>`);
+    ${comp.length ? `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><b>Competitors</b><div class="muted" style="font-size:12px">Official list from the IFBB Pro League · tap to add to place ${rows.length + 1}</div>
+      <div class="pickg">${left.map(([[nm, c], i]) => `<button class="pick" data-act="admPick" data-v="${i}"><b dir="auto">${esc(nm)}</b>${c ? `<span>${esc(c)}</span>` : ""}</button>`).join("") || `<div class="muted" style="font-size:13px">Everyone on the list is placed.</div>`}</div></div>`
+      : `<div class="card" style="padding:14px;color:#D8D8DE;font-size:13px;line-height:1.6">The official competitor list for this division is not out yet. Type the names below.</div>`}
+    <div class="row" style="gap:8px"><input class="input" style="flex:1;min-width:0;height:44px" dir="auto" data-keep id="adm-other" placeholder="${S.lang === "ar" ? "اسم مو موجود بالقائمة" : "A name not on the list"}" aria-label="Athlete name"><button class="btn line sm" style="flex:none" data-act="admOther">${ic("plus", 16)} Add</button></div>
+    <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="resSave"${rows.length && changed ? "" : " disabled"}>${ic("check", 16)} Publish</button>${saved.length ? `<button class="btn line sm" style="flex:1" data-act="resClear">Remove this division</button>` : ""}</div>
+    <div class="muted" style="font-size:12px">${saved.length ? `${ic("check", 14)} <span>${saved.length} places published</span>${changed ? ` · <span>Changes not published yet</span>` : ""} · <a class="link" href="#event-${e.id}">Open show</a>` : "Not published yet"}</div>`);
 };
 document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "adm-ev") { ADM.ev = ev.target.value; ADM.div = ""; render(true); } });
 Object.assign(ACT, {
-  admDiv: (v) => { const e = EV(ADM.ev); if (e && ADM.div) ADM.draft[e.id + "|" + ADM.div] = admReadRows(); ADM.div = v; },
-  admMore: () => { const k = ADM.ev + "|" + ADM.div; ADM.draft[k] = admReadRows(); ADM.n[k] = Math.min(30, Math.max(ADM.n[k] || 5, ADM.draft[k].length) + 1); },
+  admDiv: (v) => { ADM.div = v; },
+  admPick: (i) => { const e = EV(ADM.ev); const c = e && admComp(e, ADM.div)[+i]; if (!c) return; const r = admDraft(); if (r.length >= 30 || r.some(([nm]) => nm.toLowerCase() === String(c[0]).toLowerCase())) return; r.push([String(c[0]), String(c[1] || "")]); },
+  admOther: () => { const el = document.getElementById("adm-other"); const nm = el ? el.value.trim().slice(0, 80) : ""; if (!nm) { toast("Type a name first."); return; } const r = admDraft(); if (r.length < 30 && !r.some(([x]) => x.toLowerCase() === nm.toLowerCase())) r.push([nm, ""]); },
+  admRm: (i) => { admDraft().splice(+i, 1); },
+  admUp: (i) => { const r = admDraft(); i = +i; if (i > 0 && i < r.length) [r[i - 1], r[i]] = [r[i], r[i - 1]]; },
   resSave: async () => { const ev = ADM.ev, d = ADM.div; if (!ev || !d) return; const k = ev + "|" + d;
-    const rows = admReadRows(); ADM.draft[k] = rows;
-    const clean = rows.filter(([nm]) => nm).slice(0, 30);
+    const clean = admDraft().filter(([nm]) => nm).slice(0, 30);
     if (!clean.length) { toast("Type at least the winner's name."); return; }
     const del = await sbReq(`/rest/v1/results?event_id=eq.${encodeURIComponent(ev)}&division=eq.${encodeURIComponent(d)}`, { method: "DELETE" }).catch(() => ({ ok: false }));
     if (!del.ok) { toast("Not published. Check your connection, or that you have this permission."); return; }
@@ -3182,11 +3195,16 @@ Object.assign(AR, {
   "No show is on now. Shows appear here two weeks before they start.": "ما فيه بطولة الحين. البطولات تطلع هني قبل ما تبدأ بأسبوعين.",
   "Choose the show and division, type the names in place order, and press Publish. Everyone sees them on the show's Results tab within 30 seconds.": "اختار البطولة والفئة، واكتب الأسماء بالترتيب، واضغط نشر. الكل بيشوفها بتبويب النتائج خلال 30 ثانية.",
   "Show": "البطولة", "Division": "الفئة", "Athlete name": "اسم اللاعب", "Country": "الدولة", "Add a place": "أضف مركز", "Publish": "نشر",
-  "Remove this division": "احذف نتائج الفئة", "Not published yet": "ما انتشرت للحين", "Type at least the winner's name.": "اكتب اسم الفايز على الأقل.",
+  "Remove this division": "احذف نتائج الفئة", "Placings": "المراكز", "Competitors": "المتسابقين", "Add": "أضف", "Move up": "طلّعه فوق",
+  "Choose the show and division, then tap the athletes in place order: the winner first. Press Publish and everyone sees the placings on the show's Results tab within 30 seconds.": "اختار البطولة والفئة، واضغط على اللاعبين بالترتيب: الفايز أول. اضغط نشر والكل بيشوف المراكز بتبويب النتائج خلال 30 ثانية.",
+  "No placings yet. Tap the winner below first.": "ما فيه مراكز للحين. اضغط على الفايز من تحت أول.", "Everyone on the list is placed.": "كل اللي بالقائمة انحطوا.",
+  "The official competitor list for this division is not out yet. Type the names below.": "قائمة المتسابقين الرسمية لهالفئة ما نزلت للحين. اكتب الأسماء تحت.",
+  "Type a name first.": "اكتب الاسم أول.", "Changes not published yet": "فيه تعديلات ما انتشرت", "Not published yet": "ما انتشرت للحين", "Type at least the winner's name.": "اكتب اسم الفايز على الأقل.",
   "Not published. Check your connection, or that you have this permission.": "ما انتشرت. تأكد من الإنترنت، أو إن عندك هالصلاحية.",
   "Not published. Check your connection and try again.": "ما انتشرت. تأكد من الإنترنت وحاول مرة ثانية.",
   "Published. Everyone sees it now.": "انتشرت. الكل يشوفها الحين.", "Division removed": "انحذفت نتائج الفئة"
 });
+AR_RX.push([/^Official list from the IFBB Pro League · tap to add to place (\d+)$/, (m, n) => `القائمة الرسمية من IFBB Pro League · اضغط عشان تحطه بالمركز ${n}`]);
 AR_RX.push([/^(\d+) places published$/, (m, n) => `انتشر ${n} مراكز`]);
 Object.assign(AR, {
   "Admin panel": "لوحة الأدمن", "Live streams": "روابط البث المباشر", "Save": "حفظ", "Saved": "انحفظ", "Open show": "افتح البطولة", "Stream is on": "البث شغّال",
