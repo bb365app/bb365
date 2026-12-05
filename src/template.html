@@ -71,6 +71,7 @@ img{display:block}
 /* photo cards */
 .pc{position:relative;display:block;border-radius:22px;overflow:hidden;background:var(--s2);isolation:isolate}
 .pc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.pc>.ph{position:absolute;inset:0;z-index:-2}
 .pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,10,.12) 0%,rgba(9,9,10,.5) 52%,rgba(9,9,10,.95) 100%)}
 .pc-body{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:100%;padding:16px}
 .pc-title{font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
@@ -84,7 +85,7 @@ img{display:block}
 .tile .ico{width:44px;height:44px;border-radius:14px;background:rgba(214,176,76,.14);color:var(--gold);display:flex;align-items:center;justify-content:center}
 
 /* tab bar */
-.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(17,17,19,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:rgba(17,17,19,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:10px;font-weight:600;color:#8D8D96}
 .tabbar a.on{color:var(--gold)}
 .tabbar a.on::before{content:"";position:absolute;top:-7px;width:28px;height:3px;border-radius:2px;background:var(--gold)}
@@ -587,8 +588,10 @@ const ATH = {
   marcus: { id: "marcus", name: "Marcus Hale", handle: "Sample athlete", country: "USA", div: "Men's Open", height: "182 cm", weight: "108 kg", age: "29", photo: "ath_marcus" }
 };
 const ATH_IDS = ["ashwi", "badran"];
-const CLUBS = []; // empty until the owner signs with clubs (owner, Dec 5, 2026)
-const PRODUCTS = []; // empty until the owner signs with shops (owner, Dec 5, 2026)
+const CLUBS = []; // filled from Supabase table "clubs" (admin panel > Clubs and shop); empty until the owner signs with clubs (owner, Dec 5, 2026)
+const PRODUCTS = []; // filled from Supabase table "products"; empty until the owner signs with shops (owner, Dec 5, 2026)
+const PFLAGS = { clubs_tab: false, shop_tab: false }; // Supabase table "app_flags": show the Clubs / Shop tabs (off until partners sign)
+const seePartners = () => !!window.BB_PERMS && (window.BB_PERMS.owner || window.BB_PERMS.perms.includes("partners")); // the team can preview hidden tabs
 const PICON = { supplements: "jar", clothing: "shirt", gear: "dumbbell" };
 const CLUB_OPTIONS = ["Independent", "SHPOOOV", "OXYGEN", "Other"];
 const NATIONS = ["Kuwait", "Saudi Arabia", "United Arab Emirates", "Qatar", "Bahrain", "Oman", "Egypt", "Jordan", "Other"];
@@ -686,7 +689,7 @@ const athCard = (a, h, w) => `
     <div class="pc-body"><div class="pc-title" dir="auto" style="font-size:24px">${esc(a.name)}</div>
       <div class="pc-sub"><span dir="auto">${esc(a.handle)}</span></div></div>
   </a>`;
-const tabbar = (a) => `<nav class="tabbar" aria-label="Main">${[["home", "Home", "home"], ["events", "Events", "trophy"], ["tools", "Tools", "calc"], ["profile", "Profile", "user"]]
+const tabbar = (a) => `<nav class="tabbar" aria-label="Main">${[["home", "Home", "home"], ["events", "Events", "trophy"], PFLAGS.clubs_tab && ["clubs", "Clubs", "dumbbell"], PFLAGS.shop_tab && ["shop", "Shop", "bag"], ["tools", "Tools", "calc"], ["profile", "Profile", "user"]].filter(Boolean)
   .map(([r, l, i]) => `<a href="#${r}" class="${a === r ? "on" : ""}"${a === r ? ' aria-current="page"' : ""}>${ic(i)}<span>${l}</span></a>`).join("")}</nav>`;
 const cartCount = () => PRODUCTS.reduce((s, p) => s + (S.cart[p.id] || 0), 0);
 const cartTotal = () => PRODUCTS.reduce((s, p) => s + (S.cart[p.id] || 0) * p.price, 0);
@@ -1003,65 +1006,59 @@ SCREENS.athlete = (id) => {
   <div class="cta"><button class="btn ${on ? "line" : "gold"}" style="flex:1" aria-pressed="${on}" data-act="follow" data-v="${a.id}">${on ? "Following" : "Follow"}</button>${a.ig ? `<a href="${a.ig}" target="_blank" rel="noopener" class="btn line">${ic("ig", 18)} Instagram</a>` : ""}</div>`;
 };
 
+const money = (n, c) => n === null || n === undefined || n === "" || isNaN(+n) ? "" : c === "sa" ? (+n).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " SAR" : (+n).toFixed(3) + " KD";
+const pName = (x) => (S.lang === "ar" && x.name_ar ? x.name_ar : x.name);
+const pImg = (x, icon, size) => x.img_url ? `<img src="${esc(x.img_url)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<span class="ph" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;color:var(--gold);background:radial-gradient(circle at 50% 35%,#3B2F10,#14120B 75%)">${ic(icon, size, 1.3)}</span>`;
+const pHidden = () => (seePartners() ? `<div class="sec"><div class="card" style="padding:12px 14px;font-size:13px;color:var(--gold-2)">${ic("shield", 14)} <span>Only the team sees hidden items and hidden tabs.</span></div></div>` : "");
 SCREENS.clubsFull = () => {
-  const CL = CLUBS.filter((c) => c.country === S.country);
-  const active = CL.filter((c) => S.subs[c.id]);
-  const planPrice = (c, p) => p === "q" ? c.price * 3 * 0.9 : c.price;
-  const total = active.reduce((s, c) => s + planPrice(c, S.subs[c.id]), 0);
+  const CL = CLUBS.filter((c) => c.country === S.country && (c.visible || seePartners()));
+  const where = S.country === "sa" ? "Saudi Arabia" : "Kuwait";
   return `
   <div class="scroll view-in">
     <div class="top"><h1 class="title" tabindex="-1" data-focus>Clubs</h1></div>
-    <div class="sec"><div class="card row" style="justify-content:space-between;padding:16px;background:linear-gradient(135deg,#2C2310,#18181B 75%)"><div><div class="muted" style="font-size:12px;letter-spacing:.12em">YOUR PLANS</div><b aria-live="polite" style="font-size:16px">${active.length ? active.length + (active.length === 1 ? " active plan" : " active plans") : "No active plans"}</b></div><div class="disp num" style="font-weight:700;font-size:28px;color:var(--gold-2)">${kd(total)}</div></div></div>
-    <div class="sec" style="gap:16px">${CL.map((c) => { const sub = S.subs[c.id]; const plan = sub || S.plan[c.id] || "m"; return `
-      <div class="card" style="overflow:hidden">
-        <div class="pc" style="height:190px;border-radius:0"><img src="${IMG[c.img]}" alt="${esc(c.name)} gym" loading="lazy"><div class="pc-body"><div class="row g8" style="align-items:baseline"><div class="pc-title">${esc(c.name)}</div>${c.ar ? `<span dir="rtl" style="color:var(--gold-2);font-weight:700">${c.ar}</span>` : ""}</div><div class="pc-sub">${ic("pin", 14)} ${esc(c.area)}</div></div></div>
+    ${PFLAGS.clubs_tab ? "" : pHidden()}
+    <div class="sec" style="gap:16px">${CL.length ? CL.map((c) => `
+      <div class="card" style="overflow:hidden${c.visible ? "" : ";opacity:.6"}">
+        <div class="pc" style="height:190px;border-radius:0">${pImg(c, "dumbbell", 56)}<div class="pc-body"><div class="pc-title" dir="auto" data-keep>${esc(pName(c))}</div>${c.area ? `<div class="pc-sub">${ic("pin", 14)} <span dir="auto" data-keep>${esc(c.area)}</span></div>` : ""}</div></div>
         <div style="padding:16px;display:flex;flex-direction:column;gap:14px">
-          <ul style="display:flex;flex-direction:column;gap:6px">${c.perks.map((p) => `<li class="row g8" style="color:#D8D8DE">${ic("check", 16)}${p}</li>`).join("")}</ul>
-          <div class="two" role="radiogroup" aria-label="${esc(c.name)} plan">
-            <button class="opt" role="radio" aria-checked="${plan === "m"}" data-act="plan" data-v="${c.id}:m" style="flex-direction:column;align-items:flex-start;gap:2px;min-height:68px"><span class="muted" style="font-size:12px">Monthly</span><b class="num">${kd(c.price)}</b></button>
-            <button class="opt" role="radio" aria-checked="${plan === "q"}" data-act="plan" data-v="${c.id}:q" style="flex-direction:column;align-items:flex-start;gap:2px;min-height:68px"><span class="muted" style="font-size:12px">3 months · save 10%</span><b class="num">${kd(c.price * 3 * 0.9)}</b></button>
-          </div>
-          <button class="btn ${sub ? "line" : "gold"} block" aria-pressed="${!!sub}" data-act="sub" data-v="${c.id}">${sub ? "Subscribed · Tap to cancel" : "Subscribe"}</button>
-        </div></div>`; }).join("")}
-      <p class="note">Plan prices are sample values until each club confirms its own.</p></div>
+          ${c.perks.length ? `<ul style="display:flex;flex-direction:column;gap:6px">${c.perks.map((p) => `<li class="row g8" style="color:#D8D8DE">${ic("check", 16)}<span dir="auto" data-keep>${esc(p)}</span></li>`).join("")}</ul>` : ""}
+          ${c.price !== null || c.price_3m !== null ? `<div class="two">${c.price !== null ? `<div class="opt" style="flex-direction:column;align-items:flex-start;gap:2px;min-height:68px;cursor:default"><span class="muted" style="font-size:12px">Monthly</span><b class="num">${money(c.price, c.country)}</b></div>` : ""}${c.price_3m !== null ? `<div class="opt" style="flex-direction:column;align-items:flex-start;gap:2px;min-height:68px;cursor:default"><span class="muted" style="font-size:12px">3 months</span><b class="num">${money(c.price_3m, c.country)}</b></div>` : ""}</div>` : ""}
+          <a class="btn gold block" href="${esc(c.link)}" target="_blank" rel="noopener">${ic("user", 18)} Contact the club</a>
+        </div></div>`).join("") + `<p class="note">Prices are set by each club. Confirm with the club before you pay.</p>`
+      : `<div class="card soon"><span class="soon-ic">${ic("dumbbell", 34, 1.6)}</span><h2>${where === "Kuwait" ? "No clubs in Kuwait yet" : "No clubs in Saudi Arabia yet"}</h2><p>Partner gyms appear here as soon as they sign with BB365.</p></div>`}</div>
   </div>${tabbar("clubs")}`;
 };
 
 SCREENS.shopFull = () => {
-  const count = cartCount();
-  const items = PRODUCTS.filter((p) => p.cat === S.shopCat).map((p) => {
-    const q = S.cart[p.id] || 0;
-    const ctl = q === 0 ? `<button class="btn gold sm block" data-act="cartAdd" data-v="${p.id}">${ic("plus", 18)} Add</button>`
-      : `<div class="qty"><button aria-label="Remove one ${esc(p.name)}" data-act="cartDec" data-v="${p.id}">${ic("minus", 18)}</button><b class="num">${q}</b><button class="f" aria-label="Add one more ${esc(p.name)}" data-act="cartAdd" data-v="${p.id}">${ic("plus", 18)}</button></div>`;
-    return `<div class="prod"><div class="prod-img">${p.img ? `<img src="${IMG[p.img]}" alt="${esc(p.name)}" loading="lazy">` : ic(PICON[p.cat], 52, 1.3)}</div>
-      <div style="min-height:50px"><div style="font-size:13px;font-weight:600;line-height:1.3">${esc(p.name)}</div><div class="muted" style="font-size:12px;margin-top:2px">${esc(p.detail)}</div></div>
-      <div class="price num">${kd(p.price)}</div>${ctl}</div>`;
-  }).join("");
+  const L = PRODUCTS.filter((p) => p.country === S.country && (p.visible || seePartners()));
+  const items = L.filter((p) => p.cat === S.shopCat).map((p) => `<div class="prod"${p.visible ? "" : ' style="opacity:.6"'}><div class="prod-img">${pImg(p, PICON[p.cat], 52)}</div>
+      <div style="min-height:50px"><div style="font-size:13px;font-weight:600;line-height:1.3" dir="auto" data-keep>${esc(pName(p))}</div>${p.detail || p.store ? `<div class="muted" style="font-size:12px;margin-top:2px" dir="auto" data-keep>${esc([p.detail, p.store].filter(Boolean).join(" · "))}</div>` : ""}</div>
+      ${p.price !== null ? `<div class="price num">${money(p.price, p.country)}</div>` : ""}<a class="btn gold sm block" href="${esc(p.link)}" target="_blank" rel="noopener">${ic("bag", 16)} Buy</a></div>`).join("");
   return `
   <div class="scroll view-in">
-    <div class="top"><h1 class="title" tabindex="-1" data-focus>Shop</h1><button class="ibtn" aria-label="Open cart" data-act="sheet" data-v="cart">${ic("bag")}${count ? `<i class="badge-dot" style="background:var(--gold)"></i>` : ""}</button></div>
-    <div class="sec"><div class="pc" style="height:150px"><img src="${IMG.prod_critical}" alt="" style="object-position:center 40%"><div class="pc-body"><span class="chip gold" style="align-self:flex-start">Season sale</span><div class="pc-title" style="font-size:34px">Up to 50% off</div><div class="pc-sub">Supplements and training gear</div></div></div></div>
+    <div class="top"><h1 class="title" tabindex="-1" data-focus>Shop</h1></div>
+    ${PFLAGS.shop_tab ? "" : pHidden()}
     <div class="seg" role="group" aria-label="Category">${[["supplements", "Supplements"], ["clothing", "Clothing"], ["gear", "Gear"]].map(([k, l]) => `<button aria-pressed="${S.shopCat === k}" data-act="shopCat" data-v="${k}">${l}</button>`).join("")}</div>
-    <div class="sec"><div class="grid2">${items}</div><p class="note">${S.country === "sa" ? "Prices are sample values in Saudi riyals (SAR)." : "Prices are sample values in Kuwaiti dinar (KD)."}</p></div>
+    <div class="sec">${items ? `<div class="grid2">${items}</div><p class="note">Buy opens the store's own page. Prices are set by each store.</p>` : `<div class="card" style="padding:18px;color:#D8D8DE;line-height:1.6">No products in this section yet.</div>`}</div>
   </div>
-  ${count ? `<button class="cartbar" data-act="sheet" data-v="cart"><span>${count} ${count === 1 ? "item" : "items"}</span><span>View cart · ${kd(cartTotal())}</span></button>` : ""}
-  ${tabbar("shop")}
-  ${S.sheet === "cart" ? cartSheet() : ""}`;
+  ${tabbar("shop")}`;
 };
 
-const cartSheet = () => {
-  const lines = PRODUCTS.filter((p) => S.cart[p.id]);
-  return `<div class="sheet-bg" data-act="sheet" data-v=""></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Your cart">
-    <div class="row" style="justify-content:space-between"><h2 class="disp" style="font-size:28px;text-transform:uppercase">Your cart</h2><button class="ibtn" aria-label="Close cart" data-act="sheet" data-v="">${ic("close")}</button></div>
-    ${lines.length ? lines.map((p) => `<div class="rowcard"><div style="width:48px;height:48px;border-radius:10px;overflow:hidden;flex:none;background:var(--s3);display:flex;align-items:center;justify-content:center;color:var(--gold)">${p.img ? `<img src="${IMG[p.img]}" alt="" style="width:100%;height:100%;object-fit:cover">` : ic(PICON[p.cat], 24)}</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">${esc(p.name)}</div><div class="muted num" style="font-size:12px">${S.cart[p.id]} × ${kd(p.price)}</div></div><div class="row g8"><button class="ibtn" style="width:40px;height:40px" aria-label="Remove one ${esc(p.name)}" data-act="cartDec" data-v="${p.id}">${ic("minus", 16)}</button><button class="ibtn" style="width:40px;height:40px" aria-label="Add one more ${esc(p.name)}" data-act="cartAdd" data-v="${p.id}">${ic("plus", 16)}</button></div></div>`).join("")
-      : `<div class="muted" style="padding:20px 0;text-align:center">Your cart is empty.</div>`}
-    <div class="row" style="justify-content:space-between"><span class="muted">Total</span><b class="disp num" style="font-size:28px;color:var(--gold-2)">${kd(cartTotal())}</b></div>
-    <button class="btn gold block" ${lines.length ? "" : "disabled"} data-act="checkout" data-v="">Checkout</button>
-    <p class="note" style="padding:0">Sample checkout. No order or payment is sent.</p>
-  </div>`;
-};
-
+/* ============ Clubs and Shop from Supabase (admin panel > Clubs and shop) ============ */
+let partnersAt = 0;
+const loadPartners = async () => { if (!/^https?:$/.test(location.protocol)) return; partnersAt = Date.now();
+  try { const [c, p, f] = await Promise.all(["/rest/v1/clubs?select=*&order=created_at", "/rest/v1/products?select=*&order=created_at", "/rest/v1/app_flags?select=key,on"].map((u) => sbReq(u, {}, !!SB_SES).catch(() => ({ ok: false }))));
+    const before = JSON.stringify([CLUBS, PRODUCTS, PFLAGS]);
+    const n = (v) => (v === null || v === undefined || v === "" || isNaN(+v) ? null : +v);
+    const ok = (x) => x && typeof x.id === "string" && /^https:\/\//.test(x.link || "") && ["kw", "sa"].includes(x.country);
+    const img = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u || "") ? u : "");
+    if (c.ok && Array.isArray(c.j)) { CLUBS.length = 0; c.j.filter(ok).forEach((x) => CLUBS.push({ id: x.id, country: x.country, name: String(x.name || ""), name_ar: String(x.name_ar || ""), area: String(x.area || ""), perks: (x.perks || []).map(String), price: n(x.price), price_3m: n(x.price_3m), link: x.link, img_url: img(x.img_url), visible: x.visible !== false })); }
+    if (p.ok && Array.isArray(p.j)) { PRODUCTS.length = 0; p.j.filter((x) => ok(x) && PICON[x.cat]).forEach((x) => PRODUCTS.push({ id: x.id, country: x.country, cat: x.cat, name: String(x.name || ""), name_ar: String(x.name_ar || ""), detail: String(x.detail || ""), store: String(x.store || ""), price: n(x.price), link: x.link, img_url: img(x.img_url), visible: x.visible !== false })); }
+    if (f.ok && Array.isArray(f.j)) f.j.forEach((x) => { if (x && x.key in PFLAGS) PFLAGS[x.key] = x.on === true; });
+    if (before !== JSON.stringify([CLUBS, PRODUCTS, PFLAGS])) render(true);
+  } catch (e) {} };
+setTimeout(loadPartners, 0); // after the whole script has loaded (the session is read further down)
+window.addEventListener("hashchange", () => { if (Date.now() - partnersAt > 60000) loadPartners(); });
 
 /* ============ Coming soon: clubs and shop open once partners sign ============ */
 const soonScreen = (k) => {
@@ -1082,8 +1079,8 @@ const soonScreen = (k) => {
     </div></div>
   </div>${tabbar(k)}`;
 };
-SCREENS.clubs = () => soonScreen("clubs");
-SCREENS.shop = () => soonScreen("shop");
+SCREENS.clubs = () => SCREENS.clubsFull();
+SCREENS.shop = () => SCREENS.shopFull();
 
 SCREENS.profile = () => {
   const last = S.regs[S.regs.length - 1];
@@ -1870,7 +1867,7 @@ function route() {
   if (!m) return h ? away : ["splash"]; // an empty address still opens with the animated logo
   const [, n, a] = m;
   if (n === "register" || n === "event" || n === "athlete" || n === "tickets" || n === "ticket" || n === "group" || n === "admin") return [n, a];
-  const hidden = ["clubs", "shop", "clubsFull", "shopFull"]; // off until partners sign (owner's decision); old links go Home
+  const hidden = ["clubsFull", "shopFull"].concat(PFLAGS.clubs_tab || seePartners() ? [] : ["clubs"], PFLAGS.shop_tab || seePartners() ? [] : ["shop"]); // Clubs and Shop stay off until the owner switches them on in the admin panel; old links go Home
   return SCREENS[n] && !hidden.includes(n) && !(n === "splash" && away[0] === "home") ? [n] : away;
 }
 let lastRoute = "";
@@ -2992,7 +2989,7 @@ if (S.user) setTimeout(sbAfterSignIn, 1500);
 /* ============ Admin panel. The team lives in Supabase table "staff": the owner can do everything; every other member gets any mix of
    permissions (streams, results, events, news, team). The database enforces them; the app only hides what an account cannot use. ============ */
 window.BB_PERMS = null; // {owner: bool, perms: [...]} for a team member, null otherwise
-const PERMS = [["streams", "Live-stream links"], ["results", "Live results"], ["events", "Events"], ["news", "News"], ["members", "Members"], ["predictions", "Prediction times"], ["team", "Manage the team"]];
+const PERMS = [["streams", "Live-stream links"], ["results", "Live results"], ["events", "Events"], ["news", "News"], ["members", "Members"], ["predictions", "Prediction times"], ["partners", "Clubs and shop"], ["team", "Manage the team"]];
 const PERM_NAME = Object.fromEntries(PERMS);
 const can = (x) => !!window.BB_PERMS && (window.BB_PERMS.owner || window.BB_PERMS.perms.includes(x));
 const onTeam = () => !!window.BB_PERMS && (window.BB_PERMS.owner || window.BB_PERMS.perms.length > 0);
@@ -3028,7 +3025,7 @@ SCREENS.admin = (sec) => {
   if (!S.user || !onTeam()) return `<div class="scroll view-in">${head}<div class="sec"><div class="card" style="padding:18px;line-height:1.6;color:#D8D8DE">${S.user ? "This account is not on the BB365 team." : "Sign in with your team account to open this page."}</div></div></div>`;
   const SECS = [["team", "Team", "users", "Who can do what, and for how long"], ["results", "Live results", "trophy", "Placings at the venue, live"], ["streams", "Live streams", "camera", "Live-stream links for shows"],
     ["events", "Events", "calendar", "Add a show with its source"], ["news", "News", "bookmark", "Edit or hide a news story"],
-    ["members", "Members", "user", "Find, rename, block or delete a member"], ["predictions", "Prediction times", "clock", "When picks close for each show"]].filter(([k]) => can(k));
+    ["members", "Members", "user", "Find, rename, block or delete a member"], ["predictions", "Prediction times", "clock", "When picks close for each show"], ["partners", "Clubs and shop", "bag", "Add partner clubs and products, show the tabs"]].filter(([k]) => can(k));
   if (!sec || !SECS.some(([k]) => k === sec)) return `<div class="scroll view-in">${head}<div class="sec" style="gap:10px">${SECS.map(([k, t, i, d]) => `<a href="#admin-${k}" class="slim" style="gap:12px;padding:14px"><span class="chip gold" style="padding:9px;flex:none">${ic(i, 20)}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">${t}</b><span class="muted" style="font-size:12px">${d}</span></span>${ic("chev", 18)}</a>`).join("")}</div></div>`;
   const head2 = `<div class="top"><a class="ibtn" aria-label="Back" href="#admin">${ic("back")}</a></div>`;
   let out = "";
@@ -3058,6 +3055,7 @@ SCREENS.admin = (sec) => {
   if (sec === "news") out += admNews();
   if (sec === "members") out += admMembers();
   if (sec === "predictions") out += admLocks();
+  if (sec === "partners") out += admPartners();
   return `<div class="scroll view-in">${head2}${out}</div>`;
 };
 const pickedPerms = (key) => [...document.querySelectorAll(`[data-pm="${key}"]:checked`)].map((x) => x.value);
@@ -3254,6 +3252,105 @@ AR_RX.push([/^Ends in (\d+) days$/, (m, n) => `تنتهي بعد ${n} أيام`]
 AR_RX.push([/^Ends in (\d+) h (\d+) min$/, (m, h, n) => `تنتهي بعد ${+h === 1 ? "ساعة" : +h === 2 ? "ساعتين" : +h <= 10 ? h + " ساعات" : h + " ساعة"} و${n} دقيقة`]);
 AR_RX.push([/^Ends in (\d+) min$/, (m, n) => `تنتهي بعد ${n} دقيقة`]);
 AR_RX.push([/^(\d+) places published$/, (m, n) => `انتشر ${n} مراكز`]);
+/* ============ Admin > Clubs and shop: partner clubs and products (tables "clubs", "products", "app_flags"; photos in storage "partners") ============ */
+const PF0 = () => ({ edit: null, country: S.country || "kw", cat: "supplements", name: "", name_ar: "", area: "", perks: "", price: "", price_3m: "", detail: "", store: "", link: "", img_url: "", photo: null, blob: null, busy: false });
+const PF = PF0(); // the form, kept while the page redraws
+document.addEventListener("input", (ev) => { const t = ev.target; if (t && t.id && t.id.startsWith("pf-") && t.id !== "pf-photo") PF[t.id.slice(3)] = t.value; });
+document.addEventListener("change", (ev) => { const t = ev.target; if (!t || t.id !== "pf-photo" || !t.files || !t.files[0]) return;
+  const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 1000 / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); PF.photo = c.toDataURL("image/jpeg", 0.85); c.toBlob((b) => { PF.blob = b; render(true); }, "image/jpeg", 0.85); };
+    im.onerror = () => toast("That photo could not be read. Try another."); im.src = fr.result; }; fr.readAsDataURL(t.files[0]); });
+const pfIn = (k, label, extra = "") => `<div class="field"><label for="pf-${k}">${label}</label><input class="input" id="pf-${k}" value="${esc(PF[k])}" ${extra}></div>`;
+const admPartners = () => {
+  const club = (S.pfTab || "clubs") === "clubs";
+  const list = (club ? CLUBS : PRODUCTS).slice().sort((a, b) => (a.country === b.country ? 0 : a.country === S.country ? -1 : 1));
+  const cur = (c) => (c === "sa" ? "SAR" : "KD");
+  const sw = (k, label) => `<button class="slim" style="gap:12px;padding:14px;width:100%;text-align:start" role="switch" aria-checked="${PFLAGS[k]}" data-act="pfFlag" data-v="${k}"><span class="chip ${PFLAGS[k] ? "gold" : ""}" style="padding:9px;flex:none">${ic(k === "clubs_tab" ? "dumbbell" : "bag", 20)}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">${label}</b><span class="muted" style="font-size:12px">${PFLAGS[k] ? "On · everyone sees it in the bottom bar" : "Off · hidden from everyone"}</span></span><span class="chip ${PFLAGS[k] ? "gold" : ""}">${PFLAGS[k] ? "On" : "Off"}</span></button>`;
+  const form = `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+      <b style="font-size:15px">${PF.edit ? (club ? "Change club" : "Change product") : club ? "Add a club" : "Add a product"}</b>
+      <div class="field"><label for="pf-country">Country</label><select class="input" id="pf-country"><option value="kw"${PF.country === "kw" ? " selected" : ""}>Kuwait (KD)</option><option value="sa"${PF.country === "sa" ? " selected" : ""}>Saudi Arabia (SAR)</option></select></div>
+      ${club ? "" : `<div class="field"><label for="pf-cat">Section</label><select class="input" id="pf-cat">${[["supplements", "Supplements"], ["clothing", "Clothing"], ["gear", "Gear"]].map(([k, l]) => `<option value="${k}"${PF.cat === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>`}
+      ${pfIn("name", club ? "Club name (English)" : "Product name (English)", `dir="ltr" data-keep maxlength="80" placeholder="${club ? "e.g. OXYGEN Gym" : "e.g. Gold Standard Whey 2 lb"}"`)}
+      ${pfIn("name_ar", club ? "Club name (Arabic)" : "Product name (Arabic)", `dir="rtl" data-keep maxlength="80" placeholder="${club ? "مثال: نادي أوكسجين" : "مثال: واي بروتين 2 باوند"}"`)}
+      ${club ? pfIn("area", "Area", `dir="auto" data-keep maxlength="80" placeholder="${S.lang === "ar" ? "مثال: السالمية" : "e.g. Salmiya"}"`)
+        : pfIn("store", "Store", `dir="auto" data-keep maxlength="60" placeholder="${S.lang === "ar" ? "مثال: اسم المحل" : "e.g. the store's name"}"`) + pfIn("detail", "Size or detail (optional)", `dir="auto" data-keep maxlength="120" placeholder="${S.lang === "ar" ? "مثال: 908 غ · شوكولاتة" : "e.g. 908 g · chocolate"}"`)}
+      ${club ? `<div class="field"><label for="pf-perks">What the club offers (one per line)</label><textarea class="input" id="pf-perks" dir="auto" data-keep style="height:96px;padding:10px 12px" placeholder="${S.lang === "ar" ? "مثال: مفتوح 24 ساعة\nمدرب شخصي" : "e.g. Open 24 hours\nPersonal trainers"}">${esc(PF.perks)}</textarea></div>` : ""}
+      <div class="row" style="gap:8px"><div class="field" style="flex:1"><label for="pf-price">${club ? "Monthly price" : "Price"} (${cur(PF.country)})</label><input class="input" id="pf-price" value="${esc(PF.price)}" type="number" inputmode="decimal" min="0" step="any" dir="ltr" data-keep></div>
+        ${club ? `<div class="field" style="flex:1"><label for="pf-price_3m">3 months (${cur(PF.country)})</label><input class="input" id="pf-price_3m" value="${esc(PF.price_3m)}" type="number" inputmode="decimal" min="0" step="any" dir="ltr" data-keep></div>` : ""}</div>
+      ${pfIn("link", club ? "Club link (WhatsApp, Instagram or website)" : "Store link for this product", `type="url" inputmode="url" dir="ltr" data-keep placeholder="https://…"`)}
+      <div class="field"><span class="lbl">Photo</span><div class="row" style="gap:12px"><div style="width:72px;height:72px;border-radius:12px;overflow:hidden;flex:none;background:var(--s3)">${PF.photo || PF.img_url ? `<img src="${esc(PF.photo || PF.img_url)}" alt="" style="width:100%;height:100%;object-fit:cover">` : ""}</div><label for="pf-photo" class="btn line sm" style="cursor:pointer">${PF.photo || PF.img_url ? "Change photo" : "Upload photo"}</label><input class="vh" id="pf-photo" type="file" accept="image/*"></div></div>
+      <div class="row g8"><button class="btn gold sm" style="flex:1" data-act="pfSave"${PF.busy ? " disabled" : ""}>${PF.busy ? "Saving…" : PF.edit ? "Save changes" : club ? "Add club" : "Add product"}</button>${PF.edit ? `<button class="btn line sm" style="flex:1" data-act="pfCancel">Cancel</button>` : ""}</div></div>`;
+  const rows = list.length ? list.map((x) => `<div class="card" style="padding:12px;display:flex;flex-direction:column;gap:10px${x.visible ? "" : ";opacity:.65"}">
+      <div class="row" style="gap:12px"><div style="width:52px;height:52px;border-radius:10px;overflow:hidden;flex:none">${pImg(x, club ? "dumbbell" : PICON[x.cat], 24)}</div><div style="flex:1;min-width:0"><b dir="auto" data-keep style="display:block">${esc(pName(x))}</b><div class="muted" style="font-size:12px;margin-top:2px">${x.country === "sa" ? "Saudi Arabia" : "Kuwait"}${x.price !== null ? ` · <span class="num">${money(x.price, x.country)}</span>` : ""}${x.visible ? "" : " · Hidden"}</div></div></div>
+      <div class="row g8"><button class="btn line sm" style="flex:1" data-act="pfEdit" data-v="${x.id}">Change</button><button class="btn line sm" style="flex:1" data-act="pfVis" data-v="${x.id}">${x.visible ? "Hide" : "Show again"}</button><button class="btn line sm" style="flex:1" data-act="pfDel" data-v="${x.id}">${S.pfDel === x.id ? "Sure?" : "Delete"}</button></div></div>`).join("")
+    : `<div class="muted" style="font-size:13px">${club ? "No clubs yet." : "No products yet."}</div>`;
+  return admCard("Clubs and shop", `<p class="muted" style="margin:0;line-height:1.6;font-size:13px">Add only partners who signed with BB365. Turn a tab on when it is ready; until then only the team can see it.</p>
+    ${sw("clubs_tab", "Clubs tab")}${sw("shop_tab", "Shop tab")}
+    <div class="seg" style="padding:0" role="group" aria-label="Section">${[["clubs", "Clubs"], ["products", "Products"]].map(([k, l]) => `<button aria-pressed="${(S.pfTab || "clubs") === k}" data-act="pfTab" data-v="${k}">${l}</button>`).join("")}</div>
+    ${form}${rows}
+    <div class="row g8"><a class="btn line sm" style="flex:1" href="#clubs">Open Clubs</a><a class="btn line sm" style="flex:1" href="#shop">Open Shop</a></div>`);
+};
+const pfTable = () => ((S.pfTab || "clubs") === "clubs" ? "clubs" : "products");
+const pfFind = (id) => (pfTable() === "clubs" ? CLUBS : PRODUCTS).find((x) => x.id === id);
+const pfUuid = (id) => /^[0-9a-f-]{36}$/.test(id || "");
+Object.assign(ACT, {
+  pfTab: (v) => { if (v !== (S.pfTab || "clubs")) { S.pfTab = v; Object.assign(PF, PF0()); } },
+  pfCancel: () => { Object.assign(PF, PF0()); },
+  pfFlag: async (k) => { if (!(k in PFLAGS)) return; const on = !PFLAGS[k];
+    const r = await sbReq("/rest/v1/app_flags?key=eq." + k, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ on, updated_at: new Date().toISOString() }) }).catch(() => ({ ok: false }));
+    if (!r.ok || !Array.isArray(r.j) || !r.j.length) { toast("Not saved. Check your connection, or that you have this permission."); return; }
+    PFLAGS[k] = on; toast(on ? "Tab is on for everyone" : "Tab hidden"); render(true); },
+  pfEdit: (id) => { const x = pfFind(id); if (!x) return; Object.assign(PF, PF0(), { edit: id, country: x.country, cat: x.cat || "supplements", name: x.name, name_ar: x.name_ar, area: x.area || "", perks: (x.perks || []).join("\n"), price: x.price === null ? "" : String(x.price), price_3m: x.price_3m === null || x.price_3m === undefined ? "" : String(x.price_3m), detail: x.detail || "", store: x.store || "", link: x.link, img_url: x.img_url });
+    setTimeout(() => { const el = document.getElementById("pf-country"); if (el) el.scrollIntoView({ block: "center" }); }, 50); },
+  pfVis: async (id) => { const x = pfFind(id); if (!x || !pfUuid(id)) return;
+    const r = await sbReq(`/rest/v1/${pfTable()}?id=eq.${id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ visible: !x.visible }) }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not saved. Check your connection, or that you have this permission."); return; }
+    toast(x.visible ? "Hidden from the app" : "Shown in the app"); await loadPartners(); render(true); },
+  pfDel: async (id) => { if (S.pfDel !== id) { S.pfDel = id; return; } S.pfDel = null; if (!pfUuid(id)) return;
+    const r = await sbReq(`/rest/v1/${pfTable()}?id=eq.${id}`, { method: "DELETE" }).catch(() => ({ ok: false }));
+    if (!r.ok) { toast("Not removed. Check your connection and try again."); return; }
+    if (PF.edit === id) Object.assign(PF, PF0()); toast("Deleted"); await loadPartners(); render(true); },
+  pfSave: async () => { if (PF.busy) return; const club = pfTable() === "clubs"; const v = (k) => String(PF[k] || "").trim();
+    const num = (k) => { const t = v(k); if (!t) return null; const n = +t.replace(",", "."); return isFinite(n) && n >= 0 ? Math.round(n * 1000) / 1000 : NaN; };
+    const price = num("price"), price3 = club ? num("price_3m") : null;
+    if (v("name").length < 2) { toast("Type the English name."); return; }
+    if (Number.isNaN(price) || Number.isNaN(price3)) { toast("Write the price as a number."); return; }
+    if (!/^https:\/\/[^\s"'<>]+$/.test(v("link"))) { toast("Add the link (it must start with https://)."); return; }
+    PF.busy = true; render(true);
+    let img = PF.img_url || "";
+    if (PF.blob) { const path = `${club ? "clubs" : "products"}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const up = await sbReq("/storage/v1/object/partners/" + path, { method: "POST", headers: { "Content-Type": "image/jpeg", "x-upsert": "false" }, body: PF.blob }).catch(() => ({ ok: false }));
+      if (!up.ok) { PF.busy = false; toast("The photo was not uploaded. Try again."); render(true); return; }
+      img = SB_URL + "/storage/v1/object/public/partners/" + path; }
+    const row = club ? { country: PF.country === "sa" ? "sa" : "kw", name: v("name"), name_ar: v("name_ar"), area: v("area"), perks: v("perks").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 8).map((x) => x.slice(0, 80)), price, price_3m: price3, link: v("link"), img_url: img }
+      : { country: PF.country === "sa" ? "sa" : "kw", cat: PICON[PF.cat] ? PF.cat : "supplements", name: v("name"), name_ar: v("name_ar"), store: v("store"), detail: v("detail"), price, link: v("link"), img_url: img };
+    const r = PF.edit && pfUuid(PF.edit) ? await sbReq(`/rest/v1/${pfTable()}?id=eq.${PF.edit}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(row) }).catch(() => ({ ok: false }))
+      : await sbReq("/rest/v1/" + pfTable(), { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(row) }).catch(() => ({ ok: false }));
+    PF.busy = false;
+    if (!r.ok) { toast("Not saved. Check your connection, or that you have this permission."); render(true); return; }
+    const was = PF.edit; Object.assign(PF, PF0()); toast(was ? "Saved" : club ? "Club added" : "Product added"); await loadPartners(); render(true); }
+});
+Object.assign(AR, {
+  "Clubs and shop": "الأندية والمتجر", "Add partner clubs and products, show the tabs": "أضف الأندية والمنتجات المتعاقد معاها، وأظهر الخانات",
+  "Add only partners who signed with BB365. Turn a tab on when it is ready; until then only the team can see it.": "أضف بس اللي تعاقدوا مع BB365. شغّل الخانة لما تكون جاهزة؛ قبلها بس الفريق يشوفها.",
+  "Clubs tab": "خانة الأندية", "Shop tab": "خانة المتجر", "On · everyone sees it in the bottom bar": "شغّالة · الكل يشوفها في الشريط تحت", "Off · hidden from everyone": "طافية · مخفية عن الكل",
+  "On": "شغّال", "Off": "طافي", "Products": "المنتجات", "Section": "القسم",
+  "Add a club": "أضف نادي", "Add a product": "أضف منتج", "Change club": "تعديل النادي", "Change product": "تعديل المنتج", "Country": "الدولة", "Kuwait (KD)": "الكويت (د.ك)", "Saudi Arabia (SAR)": "السعودية (ريال)",
+  "Club name (English)": "اسم النادي (إنجليزي)", "Club name (Arabic)": "اسم النادي (عربي)", "Product name (English)": "اسم المنتج (إنجليزي)", "Product name (Arabic)": "اسم المنتج (عربي)",
+  "Area": "المنطقة", "Store": "المحل", "Size or detail (optional)": "الحجم أو التفاصيل (اختياري)", "What the club offers (one per line)": "شنو يقدم النادي (كل وحدة بسطر)",
+  "Monthly price (KD)": "سعر الشهر (د.ك)", "Monthly price (SAR)": "سعر الشهر (ريال)", "3 months (KD)": "3 شهور (د.ك)", "3 months (SAR)": "3 شهور (ريال)", "Price (KD)": "السعر (د.ك)", "Price (SAR)": "السعر (ريال)",
+  "Club link (WhatsApp, Instagram or website)": "رابط النادي (واتساب أو إنستقرام أو موقع)", "Store link for this product": "رابط المنتج في المحل", "Photo": "الصورة",
+  "Add club": "أضف النادي", "Add product": "أضف المنتج", "Save changes": "احفظ التعديل", "Saving…": "يحفظ…", "Cancel": "إلغاء", "Change": "تعديل", "Hidden": "مخفي",
+  "No clubs yet.": "ما في أندية للحين.", "No products yet.": "ما في منتجات للحين.", "Open Clubs": "افتح الأندية", "Open Shop": "افتح المتجر",
+  "Tab is on for everyone": "الخانة صارت تطلع للكل", "Tab hidden": "انخفت الخانة", "Hidden from the app": "انخفى من التطبيق", "Shown in the app": "صار يطلع بالتطبيق", "Deleted": "انحذف",
+  "Club added": "انضاف النادي", "Product added": "انضاف المنتج", "Type the English name.": "اكتب الاسم بالإنجليزي.", "Write the price as a number.": "اكتب السعر أرقام بس.",
+  "Add the link (it must start with https://).": "حط الرابط (لازم يبدأ بـ https://).", "The photo was not uploaded. Try again.": "الصورة ما انرفعت. جرّب مرة ثانية.",
+  "Monthly": "شهري", "3 months": "3 شهور", "Contact the club": "تواصل مع النادي", "Prices are set by each club. Confirm with the club before you pay.": "الأسعار يحددها كل نادي. تأكد من النادي قبل ما تدفع.",
+  "No clubs in Kuwait yet": "ما في أندية بالكويت للحين", "No clubs in Saudi Arabia yet": "ما في أندية بالسعودية للحين", "Partner gyms appear here as soon as they sign with BB365.": "الأندية تطلع هني أول ما تتعاقد مع BB365.",
+  "Buy": "اشترِ", "Buy opens the store's own page. Prices are set by each store.": "زر الشراء يفتح صفحة المحل نفسه. الأسعار يحددها كل محل.", "No products in this section yet.": "ما في منتجات بهالقسم للحين.",
+  "Only the team sees hidden items and hidden tabs.": "بس الفريق يشوف الأشياء والخانات المخفية.", "Supplements": "مكملات", "Clothing": "ملابس", "Gear": "أدوات", "Kuwait": "الكويت", "Saudi Arabia": "السعودية",
+  "Upload photo": "ارفع صورة", "Change photo": "غيّر الصورة", "That photo could not be read. Try another.": "ما قدرنا نقرا الصورة. جرّب وحدة ثانية."
+});
 /* ============ Shows added by the team (table "team_events") and news edits (table "news_edits") ============ */
 const TEAMEV = []; let teamEvAt = 0;
 const loadTeamEvents = async () => { if (!/^https?:$/.test(location.protocol)) return; teamEvAt = Date.now();
