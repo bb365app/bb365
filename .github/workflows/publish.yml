@@ -1,6 +1,7 @@
 # Publishes the BB365 app on GitHub Pages and keeps its news current.
 # - Every hour the news robot fetches the latest bodybuilding news (news.json) and the events robot
-#   reads the official IFBB Pro League schedule (events.json).
+#   reads the official IFBB Pro League schedule (events.json). The streams robot finds official live-stream
+#   links on NPC News Online for shows happening now (streams_auto.json).
 # - Every change you upload (and every news update) republishes the site.
 # Run it by hand any time: GitHub → Actions → "Publish BB365" → Run workflow.
 name: Publish BB365
@@ -44,14 +45,18 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_competitors.py
 
+      - name: Find official live-stream links for shows happening now
+        continue-on-error: true
+        run: python scripts/fetch_streams.py
+
       - name: Save news.json if it changed
         run: |
-          if git diff --quiet -- news.json events.json competitors.json; then
+          if git diff --quiet -- news.json events.json competitors.json && [ -z "$(git status --porcelain -- streams_auto.json)" ]; then
             echo "No news change."
           else
             git config user.name "bb365-news-robot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add news.json events.json competitors.json
+            git add news.json events.json competitors.json streams_auto.json
             git commit -m "Update news and events [skip ci]"
             git pull --rebase origin main || git rebase --abort
             git push || echo "Could not save the update this hour; the site is still published."
@@ -60,7 +65,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir _site
-          cp index.html news.json news_ar.json events.json events_manual.json streams.json athletes.json athletes_ar.json competitors.json foods.json og.jpg manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png _site/
+          cp index.html news.json news_ar.json events.json events_manual.json streams.json streams_auto.json athletes.json athletes_ar.json competitors.json foods.json og.jpg manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

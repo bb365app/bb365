@@ -2899,7 +2899,8 @@ Object.assign(AR, {
 /* ============ Live streams: a YouTube link plays inside the event page once the app is hosted; any other link opens in a new tab ============ */
 const STREAMS = {}; // event id -> stream link; filled from streams.json when hosted
 const ytId = (u) => { const m = String(u || "").match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ""; };
-const streamOf = (e) => STREAMS[e.id] || e.stream || "";
+const AUTOSTREAMS = {}; // event id -> link found by the streams robot (streams_auto.json); hand-added links win
+const streamOf = (e) => STREAMS[e.id] || (e.srcId && STREAMS[e.srcId]) || AUTOSTREAMS[e.id] || (e.srcId && AUTOSTREAMS[e.srcId]) || e.stream || "";
 const canEmbed = () => !!window.BB_HOSTED;
 const streamSrc = (u) => /youtu/.test(u) ? "YouTube" : /instagram\.com/.test(u) ? "Instagram" : /tiktok\.com/.test(u) ? "TikTok" : "";
 /* Players that allow themselves inside other sites: YouTube, Facebook, Twitch, Kick, Vimeo. Any other link opens in the app's own full-screen viewer (never a new tab). */
@@ -2936,7 +2937,16 @@ const liveViewer = (e) => {
   try {
     const r = await fetch("streams.json", { cache: "no-cache" }); if (!r.ok) return;
     const j = await r.json(); let n = 0;
-    Object.keys(j || {}).forEach((k) => { const u = j[k]; if (EV(k) && typeof u === "string" && /^https:\/\//.test(u)) { STREAMS[k] = u; n++; } });
+    Object.keys(j || {}).forEach((k) => { const u = j[k]; if (/^[a-z0-9-]+$/.test(k) && typeof u === "string" && /^https:\/\//.test(u)) { STREAMS[k] = u; n++; } });
+    if (n && ["event", "home"].includes(route()[0])) render(true);
+  } catch (e) {}
+})();
+(async () => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch("streams_auto.json", { cache: "no-cache" }); if (!r.ok) return;
+    const j = await r.json(); let n = 0;
+    Object.entries((j && j.streams) || {}).forEach(([k, v]) => { const u = v && v.url; if (/^[a-z0-9-]+$/.test(k) && typeof u === "string" && /^https:\/\//.test(u)) { AUTOSTREAMS[k] = u; n++; } });
     if (n && ["event", "home"].includes(route()[0])) render(true);
   } catch (e) {}
 })();
@@ -3261,7 +3271,7 @@ const coverFor = (place) => (COVERS.find(([re]) => re.test(place)) || [0, "cv_ge
       const start = new Date(x.start + "T12:00:00"); const endD = new Date((/^\d{4}-\d\d-\d\d$/.test(x.end || "") ? x.end : x.start) + "T23:59:59");
       const same = old.find((e) => e.start && e.start.toDateString() === start.toDateString() && e.place.split(",")[0].toLowerCase() === String(x.place).split(",")[0].toLowerCase());
       EVENTS.push({ auto: true, real: true, reg: false, fee: 0, spots: 0, taken: 0, status: endD < new Date() ? "finished" : start <= new Date() ? "live" : "upcoming", fed: "IFBB Pro League", url: /^https:\/\//.test(j.source || "") ? j.source : "https://www.ifbbpro.com/schedule/", src: "IFBB Pro League schedule",
-        id: same ? same.id : String(x.id), name: x.name, date: String(x.date), place: String(x.place), start, divs: x.divs.filter((d) => DIV_NAMES[d]),
+        id: same ? same.id : String(x.id), srcId: String(x.id), name: x.name, date: String(x.date), place: String(x.place), start, divs: x.divs.filter((d) => DIV_NAMES[d]),
         endIso: /^\d{4}-\d\d-\d\d$/.test(x.end || "") ? x.end : "", img: same ? same.img : coverFor(x.place), country: /saudi/i.test(x.place) ? "sa" : /kuwait/i.test(x.place) ? "kw" : "", about: String(x.about || "") });
     });
     if (["events", "home", "event", "predict", "search"].includes(route()[0])) render(true);
