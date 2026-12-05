@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:18:38Z",
+ "updated": "2026-12-05T21:53:57Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -36,12 +36,12 @@
       "South Korea"
      ],
      [
-      "Seongil Lyu",
-      "South Korea"
-     ],
-     [
       "Andrei Melnikov",
       "Russia"
+     ],
+     [
+      "Sung Il Ryu",
+      "South Korea"
      ],
      [
       "Asmawi Zolkifli",
@@ -263,6 +263,10 @@
       "Saudi Arabia"
      ],
      [
+      "Ali Albaghli",
+      "Kuwait"
+     ],
+     [
       "Ahmed Alkhalifah",
       "Egypt"
      ],
@@ -289,6 +293,10 @@
      [
       "Hashem Mahmoud",
       "Egypt"
+     ],
+     [
+      "Ahmed Mohamed",
+      "Sudan"
      ],
      [
       "Mohammed Murshed",
@@ -319,10 +327,6 @@
      [
       "Qaisar Alasi",
       "Bahrain"
-     ],
-     [
-      "Ali Albaghli",
-      "Kuwait"
      ],
      [
       "Hashem Alfotewi",
@@ -371,10 +375,6 @@
      [
       "Sultan Bash",
       "Saudi Arabia"
-     ],
-     [
-      "Abdurrazag Benyazid",
-      "Libya"
      ],
      [
       "Saad Binhashim",
@@ -443,6 +443,12 @@
   "Huanji China Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-huanji-china-pro-7/",
    "start": "2026-12-13",
+   "divs": {},
+   "results": {}
+  },
+  "India Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-india-pro/",
+   "start": "2026-12-18",
    "divs": {},
    "results": {}
   }

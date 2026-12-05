@@ -1,6 +1,6 @@
 {
  "source": "https://www.ifbbpro.com/schedule/",
- "pageUpdated": "November 23, 2026",
+ "pageUpdated": "December 5, 2026",
  "events": [
   {
    "id": "ifbbtaiwanpro202620261204",
@@ -83,7 +83,7 @@
   },
   {
    "id": "ifbbhuanjichinapro202620261213",
-   "name": "Huanji China Pro 2026 (Beijing)",
+   "name": "Huanji China Pro 2026",
    "date": "Dec 13, 2026",
    "place": "Beijing, China",
    "start": "2026-12-13",
@@ -116,5 +116,5 @@
    "about": "2 IFBB Pro League shows in Mumbai, India on the same dates: India Pro 2026 and Bharat India Pro 2026."
   }
  ],
- "updated": "2026-11-30T01:23:41Z"
+ "updated": "2026-12-05T17:53:48Z"
 }

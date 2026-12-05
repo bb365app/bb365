@@ -1,23 +1,95 @@
 {
- "updated": "2026-12-01T20:04:55Z",
+ "updated": "2026-12-05T05:11:20Z",
  "items": [
   {
-   "t": "Arnold Schwarzenegger Reveals If Hard Cardio Workouts Burn Fat For Hours Afterward",
-   "url": "https://fitnessvolt.com/arnold-schwarzenegger-talks-hard-cardio-and-fat-burn/",
+   "t": "Brazilian Wheelchair IFBB Pro Bodybuilder Gorila Albino in Induced Coma After Stroke",
+   "url": "https://fitnessvolt.com/gorila-albino-stroke-induced-coma/",
    "src": "Fitness Volt",
-   "date": "Dec 1, 2026",
-   "ts": 1796149946,
+   "date": "Dec 5, 2026",
+   "ts": 1796444469,
+   "ic": "trophy",
+   "kind": "news"
+  },
+  {
+   "t": "Tonio Burton Says Andrew Jacked Will Be ‘In My Sights’ at 2027 Mr. Olympia",
+   "url": "https://fitnessvolt.com/tonio-burton-talks-andrew-jacked-battle-2027-mr-olympia/",
+   "src": "Fitness Volt",
+   "date": "Dec 4, 2026",
+   "ts": 1796408840,
+   "ic": "trophy",
+   "kind": "news"
+  },
+  {
+   "t": "Nick Walker Predicts 2-Man Showdown With Samson Dauda at the 2027 Arnold Classic",
+   "url": "https://fitnessvolt.com/nick-walker-predicts-2027-arnold-classic/",
+   "src": "Fitness Volt",
+   "date": "Dec 4, 2026",
+   "ts": 1796401088,
+   "ic": "news",
+   "kind": "news"
+  },
+  {
+   "t": "Hany Rambod Reveals How to Structure a Training Split to Fix Weak Body Parts",
+   "url": "https://fitnessvolt.com/hany-rambod-on-how-to-structure-training-split/",
+   "src": "Fitness Volt",
+   "date": "Dec 3, 2026",
+   "ts": 1796328587,
    "ic": "dumbbell",
    "kind": "news"
   },
   {
-   "t": "Natalia Coelho Fires Back at PMMA Accusations, Releases MRI of Legs; Sarah Villegas Issues Response",
-   "url": "https://fitnessvolt.com/natalia-coelho-reacts-to-pmma-accusations-and-sarah-villegas-responds/",
+   "t": "Bodybuilding Legend Frank Zane Shares His 5 Fundamental Training Principles",
+   "url": "https://fitnessvolt.com/frank-zane-shares-fundamental-training-principles/",
    "src": "Fitness Volt",
-   "date": "Dec 1, 2026",
-   "ts": 1796141649,
-   "ic": "bolt",
-   "kind": "drama"
+   "date": "Dec 3, 2026",
+   "ts": 1796321776,
+   "ic": "dumbbell",
+   "kind": "news"
+  },
+  {
+   "t": "Lee Priest Predicts How Nick Walker Will Look at the 2027 Arnold Classic",
+   "url": "https://fitnessvolt.com/lee-priest-talks-nick-walker-at-2027-arnold-classic/",
+   "src": "Fitness Volt",
+   "date": "Dec 3, 2026",
+   "ts": 1796314517,
+   "ic": "news",
+   "kind": "news"
+  },
+  {
+   "t": "Lee Labrada Shares 10 Tips for Preserving Muscle While Taking GLP-1s",
+   "url": "https://fitnessvolt.com/lee-labrada-shares-glp-1-tips/",
+   "src": "Fitness Volt",
+   "date": "Dec 3, 2026",
+   "ts": 1796310477,
+   "ic": "news",
+   "kind": "news"
+  },
+  {
+   "t": "Train Like Kevin Levrone for 4 Weeks: The Powerlifter-Style Training That Built the Maryland Muscle Machine",
+   "url": "https://fitnessvolt.com/train-like-kevin-levrone-4-weeks/",
+   "src": "Fitness Volt",
+   "date": "Dec 3, 2026",
+   "ts": 1796275126,
+   "ic": "dumbbell",
+   "kind": "news"
+  },
+  {
+   "t": "Andrew Jacked Crushes Push Day Workout 13 Weeks Out from the 2027 Arnold Classic",
+   "url": "https://fitnessvolt.com/andrew-jacked-crushes-push-workout-for-2027-arnold-classic/",
+   "src": "Fitness Volt",
+   "date": "Dec 2, 2026",
+   "ts": 1796236084,
+   "ic": "dumbbell",
+   "kind": "news"
+  },
+  {
+   "t": "Ryan Terry Shares His 2 Go-to Moves for Olympia-Quality Hamstrings",
+   "url": "https://www.muscleandfitness.com/flexonline/training/ryan-terry-shares-his-2-go-to-moves-for-olympia-quality-hamstrings/",
+   "src": "Muscle & Fitness",
+   "date": "Dec 2, 2026",
+   "ts": 1796209762,
+   "ic": "trophy",
+   "kind": "news"
   },
   {
    "t": "Blessing Awodibu Wins the 2026 Big Man Weekend Pro in Spain—Earns His Spot at 2027 Olympia",
@@ -29,75 +101,12 @@
    "kind": "result"
   },
   {
-   "t": "Samson Dauda and Tristyn Lee Team Up for Brutal Superset Back Workout Ahead of 2027 Arnold Classic",
-   "url": "https://fitnessvolt.com/samson-dauda-and-tristyn-lee-back-workout/",
-   "src": "Fitness Volt",
-   "date": "Nov 30, 2026",
-   "ts": 1796079185,
-   "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
-   "t": "Nick Walker Bulldozes Insane Leg Day Workout 14 Weeks Out from the 2027 Arnold Classic",
-   "url": "https://fitnessvolt.com/nick-walker-leg-day-2027-arnold-classic-2/",
-   "src": "Fitness Volt",
-   "date": "Nov 30, 2026",
-   "ts": 1796061771,
-   "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
-   "t": "Jay Cutler Explains Why He Never Does Forced Reps",
-   "url": "https://fitnessvolt.com/jay-cutler-talks-forced-reps/",
-   "src": "Fitness Volt",
-   "date": "Nov 30, 2026",
-   "ts": 1796055458,
-   "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
    "t": "Why ‘Cindy’ Helped Walker Scobell’s Training Work Like Magic",
    "url": "https://www.muscleandfitness.com/athletes-celebrities/pro-tips/why-cindy-helped-walker-scobells-training-work-like-magic/",
    "src": "Muscle & Fitness",
    "date": "Nov 30, 2026",
    "ts": 1796035946,
    "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
-   "t": "When Was Ronnie Coleman’s Best Year? ‘TMP’ Picks The Bodybuilding Icon’s Greatest Stage Look",
-   "url": "https://www.muscleandfitness.com/flexonline/flex-news/when-was-ronnie-colemans-best-year-tmp-picks-the-bodybuilding-icons-greatest-stage-look/",
-   "src": "Muscle & Fitness",
-   "date": "Nov 23, 2026",
-   "ts": 1795433415,
-   "ic": "news",
-   "kind": "news"
-  },
-  {
-   "t": "2026 Amateur Olympia Las Vegas Results",
-   "url": "https://www.muscleandfitness.com/flexonline/flex-news/2026-amateur-olympia-las-vegas-results/",
-   "src": "Muscle & Fitness",
-   "date": "Nov 23, 2026",
-   "ts": 1795433004,
-   "ic": "trophy",
-   "kind": "result"
-  },
-  {
-   "t": "Andrew Jacked Shares His Back-Building Training Ahead of the Arnold Classic",
-   "url": "https://www.muscleandfitness.com/flexonline/training/andrew-jacked-shares-his-back-building-training-ahead-of-the-arnold-classic/",
-   "src": "Muscle & Fitness",
-   "date": "Nov 20, 2026",
-   "ts": 1795175627,
-   "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
-   "t": "Hany Rambod Shares His Top Rule For Building Wider Shoulders",
-   "url": "https://www.muscleandfitness.com/athletes-celebrities/pro-tips/hany-rambod-shares-his-top-rule-for-building-wider-shoulders/",
-   "src": "Muscle & Fitness",
-   "date": "Nov 20, 2026",
-   "ts": 1795175219,
-   "ic": "news",
    "kind": "news"
   }
  ]
