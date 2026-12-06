@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T23:50:28Z",
+ "updated": "2026-12-06T01:18:50Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -426,7 +426,284 @@
      ]
     ]
    },
-   "results": {}
+   "results": {
+    "212": [
+     [
+      1,
+      "Mohamed Gomaa",
+      "Egypt"
+     ],
+     [
+      2,
+      "Abdel Hameed Shabaan",
+      "Egypt"
+     ],
+     [
+      3,
+      "Rajakumaran Mathavan",
+      "UAE"
+     ],
+     [
+      4,
+      "Moukhlise Hassoune",
+      "Morocco"
+     ],
+     [
+      5,
+      "Haji Khalid",
+      "Iraq"
+     ],
+     [
+      6,
+      "Omar Ghafari",
+      "Palestine"
+     ],
+     [
+      7,
+      "Mahmoud Abdelhalim",
+      "Egypt"
+     ],
+     [
+      8,
+      "Mohamed Al Zahmi",
+      "UAE"
+     ],
+     [
+      9,
+      "Ibrahim Salama",
+      "Egypt"
+     ],
+     [
+      10,
+      "Khalid Afousse",
+      "UAE"
+     ],
+     [
+      11,
+      "Galal Ahmed",
+      "Egypt"
+     ],
+     [
+      12,
+      "Ahmad Adel",
+      "Norway"
+     ],
+     [
+      13,
+      "Abdelfatah Smail",
+      "Egypt"
+     ],
+     [
+      14,
+      "Adel Senani",
+      "Algeria"
+     ]
+    ],
+    "classic": [
+     [
+      1,
+      "Mohammed Murshed",
+      "Iraq"
+     ],
+     [
+      2,
+      "Ahmed Alkhalifah",
+      "Egypt"
+     ],
+     [
+      3,
+      "Mohamed Gouda",
+      "UAE"
+     ],
+     [
+      4,
+      "Hadif Alsuwaidi",
+      "UAE"
+     ],
+     [
+      5,
+      "Jimmy Tonkinson",
+      "UK"
+     ],
+     [
+      6,
+      "Ahmed Chafni",
+      "UAE"
+     ],
+     [
+      7,
+      "Mahmoud Ahmed",
+      "Saudi Arabia"
+     ],
+     [
+      8,
+      "Ahmed Mohamed",
+      "Sudan"
+     ],
+     [
+      9,
+      "Muhammed Akin",
+      "Turkey"
+     ],
+     [
+      10,
+      "Hashem Mahmoud",
+      "Egypt"
+     ],
+     [
+      11,
+      "Ahmed Youssef",
+      "Egypt"
+     ],
+     [
+      12,
+      "Ali Albaghli",
+      "Kuwait"
+     ],
+     [
+      13,
+      "Edgard John-Augustin",
+      "France"
+     ]
+    ],
+    "physique": [
+     [
+      1,
+      "Michael Van Niekerk",
+      "Kuwait"
+     ],
+     [
+      2,
+      "Hashem Alfotewi",
+      "Saudi Arabia"
+     ],
+     [
+      3,
+      "Maged Mansour",
+      "Egypt"
+     ],
+     [
+      4,
+      "Qaisar Alasi",
+      "Bahrain"
+     ],
+     [
+      5,
+      "Sultan Bash",
+      "Saudi Arabia"
+     ],
+     [
+      6,
+      "Ozcan Kirant",
+      "Turkey"
+     ],
+     [
+      7,
+      "Youssef Hassan",
+      "Egypt"
+     ],
+     [
+      8,
+      "Mahmood Al-Maghrabi",
+      "Bahrain"
+     ],
+     [
+      9,
+      "Faisal Altararwah",
+      "Kuwait"
+     ],
+     [
+      10,
+      "Joseph Pappoe",
+      "UK"
+     ],
+     [
+      11,
+      "Hassan Farag",
+      "Egypt"
+     ],
+     [
+      12,
+      "Bader Alsabri",
+      "Kuwait"
+     ],
+     [
+      13,
+      "Waleed Alodhaibi",
+      "Saudi Arabia"
+     ],
+     [
+      14,
+      "Mahmut Alan",
+      "Turkey"
+     ],
+     [
+      15,
+      "Ibrahim Cheikh Ousmane",
+      "Saudi Arabia"
+     ],
+     [
+      16,
+      "Abdullah Al Sabea",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Ahmad Alshammari",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Karim Esmat",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Mishal Alhassan",
+      "Saudi Arabia"
+     ],
+     [
+      16,
+      "Mohammad Almansouri",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Mohammad Almutawah",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Mowafaq Ismael",
+      "Hungary"
+     ],
+     [
+      16,
+      "Omar Almershad",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Saad Binhashim",
+      "Saudi Arabia"
+     ],
+     [
+      16,
+      "Saleh Al Hashemi",
+      "Oman"
+     ],
+     [
+      16,
+      "Sanad Alsanad",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Tuwalah Aedh Alhumaid Aedh",
+      "Saudi Arabia"
+     ]
+    ]
+   }
   },
   "Austria Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-musclecontest-austria-pro/",
