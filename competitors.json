@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:55:06Z",
+ "updated": "2026-12-06T13:04:29Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -181,7 +181,229 @@
      ]
     ]
    },
-   "results": {}
+   "results": {
+    "212": [
+     [
+      1,
+      "Andrei Melnikov",
+      "Russia"
+     ],
+     [
+      2,
+      "Seonghwan Kim",
+      "South Korea"
+     ],
+     [
+      3,
+      "Young Gyu Kim",
+      "South Korea"
+     ],
+     [
+      4,
+      "Jae Sang Choi",
+      "South Korea"
+     ],
+     [
+      5,
+      "Sung Il Ryu",
+      "South Korea"
+     ],
+     [
+      6,
+      "Young Beom Kim",
+      "South Korea"
+     ],
+     [
+      7,
+      "Phong Nguyen",
+      "Vietnam"
+     ],
+     [
+      8,
+      "Asmawi Zolkifli",
+      "Malaysia"
+     ],
+     [
+      9,
+      "Seojin Ham",
+      "South Korea"
+     ],
+     [
+      10,
+      "Yeong Hong Chua",
+      "Malaysia"
+     ]
+    ],
+    "classic": [
+     [
+      1,
+      "Wen Hsin Huang",
+      "Taiwan, China"
+     ],
+     [
+      2,
+      "Jun Lang Han",
+      "Taiwan, China"
+     ],
+     [
+      3,
+      "Jimin Jung",
+      "South Korea"
+     ],
+     [
+      4,
+      "Jongmin Lee",
+      "South Korea"
+     ],
+     [
+      5,
+      "Choi Heewon",
+      "South Korea"
+     ],
+     [
+      6,
+      "Munkhod Munkhnar",
+      "Mongolia"
+     ],
+     [
+      7,
+      "Piotr Borecki",
+      "Poland"
+     ],
+     [
+      8,
+      "Jenev Varghese",
+      "UAE"
+     ],
+     [
+      9,
+      "Szu Chi Wang",
+      "Taiwan, China"
+     ],
+     [
+      10,
+      "Jordan Madaschi",
+      "Australia"
+     ],
+     [
+      11,
+      "Chi Hung Wu",
+      "Taiwan, China"
+     ],
+     [
+      12,
+      "Jonas Jamena",
+      "Philippines"
+     ],
+     [
+      13,
+      "Kei Furukoshi",
+      "Japan"
+     ],
+     [
+      14,
+      "Mohamed Mowafi",
+      "UAE"
+     ],
+     [
+      15,
+      "Shao-Tsu Chih",
+      "Taiwan, China"
+     ],
+     [
+      16,
+      "Kent Cabugsa",
+      "Philippines"
+     ]
+    ],
+    "physique": [
+     [
+      1,
+      "Farouq Ishimoto",
+      "Japan"
+     ],
+     [
+      2,
+      "Muhammad Rifqi",
+      "Indonesia"
+     ],
+     [
+      3,
+      "Chien Hsin Chen",
+      "Taiwan, China"
+     ],
+     [
+      4,
+      "Fendik Novianto",
+      "Indonesia"
+     ],
+     [
+      5,
+      "Gantulga Altankhuyag",
+      "Mongolia"
+     ],
+     [
+      6,
+      "Khrisna Purnama Putra",
+      "Indonesia"
+     ],
+     [
+      7,
+      "Shoya Morita",
+      "Japan"
+     ],
+     [
+      8,
+      "Kung Yi Ming",
+      "Malaysia"
+     ],
+     [
+      9,
+      "Lu-Hsun Wang",
+      "Taiwan, China"
+     ],
+     [
+      10,
+      "Chung Jen Liu",
+      "Taiwan, China"
+     ],
+     [
+      11,
+      "Natsuki Takaramura",
+      "Japan"
+     ],
+     [
+      12,
+      "Dylan Lin",
+      "USA"
+     ],
+     [
+      13,
+      "Chuan-Yu Liu",
+      "Taiwan, China"
+     ],
+     [
+      14,
+      "Kazuya Tsuzuki",
+      "Japan"
+     ],
+     [
+      15,
+      "Hung Yi Wu",
+      "Taiwan, China"
+     ],
+     [
+      16,
+      "Juma Mubarak",
+      "UAE"
+     ],
+     [
+      16,
+      "Son Hong",
+      "Vietnam"
+     ]
+    ]
+   }
   },
   "Saudi Arabia Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-saudi-arabia-pro/",
