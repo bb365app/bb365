@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T21:03:57Z",
+ "updated": "2026-12-07T22:09:10Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -936,13 +936,189 @@
   "Argentina Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-argentina-sur-pro-cup/",
    "start": "2026-12-13",
-   "divs": {},
+   "divs": {
+    "physique": [
+     [
+      "William Aguiar Amorim",
+      "Brazil"
+     ],
+     [
+      "Manuel Ignacio Bautista",
+      "Argentina"
+     ],
+     [
+      "Lucas Marcelo Capece",
+      "Argentina"
+     ],
+     [
+      "Vitor Chaves",
+      "Brazil"
+     ],
+     [
+      "Sergio Alejando Fernandez",
+      "Argentina"
+     ],
+     [
+      "Edward Alonso Guillen Alva",
+      "Peru"
+     ],
+     [
+      "Francisco Martinez",
+      "Paraguay"
+     ],
+     [
+      "Rafael Oliveira",
+      "Brazil"
+     ],
+     [
+      "Leandro Pereira",
+      "Chile"
+     ],
+     [
+      "Islan Pires",
+      "Brazil"
+     ],
+     [
+      "Thiago Tavares",
+      "Brazil"
+     ],
+     [
+      "Brian Zarate",
+      "Argentina"
+     ]
+    ]
+   },
    "results": {}
   },
   "Huanji China Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-huanji-china-pro-7/",
    "start": "2026-12-13",
-   "divs": {},
+   "divs": {
+    "classic": [
+     [
+      "Piotr Borecki",
+      "Poland"
+     ],
+     [
+      "Jarek Crew",
+      "USA"
+     ],
+     [
+      "Jun Lang Han",
+      "Taiwan, China"
+     ],
+     [
+      "Wen Hsin Huang",
+      "Taiwan, China"
+     ],
+     [
+      "Xu Ji",
+      "China"
+     ],
+     [
+      "Gao Jian",
+      "China"
+     ],
+     [
+      "Jongmin Lee",
+      "South Korea"
+     ],
+     [
+      "Feifei Lei",
+      "China"
+     ],
+     [
+      "Junbao Luo",
+      "China"
+     ],
+     [
+      "Munkhod Munkhnar",
+      "Mongolia"
+     ],
+     [
+      "Ding Tao",
+      "China"
+     ],
+     [
+      "Szu Chi Wang",
+      "Taiwan, China"
+     ],
+     [
+      "Soo Min Yoon",
+      "South Korea"
+     ],
+     [
+      "Ivan Zeviakin",
+      "Russia"
+     ],
+     [
+      "Xiaofeng Zhang",
+      "China"
+     ]
+    ],
+    "physique": [
+     [
+      "Mahmood Al-Maghrabi",
+      "Bahrain"
+     ],
+     [
+      "Sanad Alsanad",
+      "Kuwait"
+     ],
+     [
+      "Gantulga Altankhuyag",
+      "Mongolia"
+     ],
+     [
+      "Carlos Asiedu Ocran",
+      "Ghana"
+     ],
+     [
+      "Peiye Gequ",
+      "China"
+     ],
+     [
+      "Aliaksei Glushak",
+      "Belarus"
+     ],
+     [
+      "Xiaojie Gu",
+      "China"
+     ],
+     [
+      "Deandre Johnson",
+      "USA"
+     ],
+     [
+      "Mengyi Liu",
+      "China"
+     ],
+     [
+      "Yibo Liu",
+      "China"
+     ],
+     [
+      "Zhihua Liu",
+      "China"
+     ],
+     [
+      "Genheng Lu",
+      "China"
+     ],
+     [
+      "Khrisna Purnama Putra",
+      "Indonesia"
+     ],
+     [
+      "Kazuya Tsuzuki",
+      "Japan"
+     ],
+     [
+      "Kung Yi Ming",
+      "Malaysia"
+     ]
+    ]
+   },
    "results": {}
   },
   "India Pro 2026": {
