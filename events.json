@@ -3,55 +3,6 @@
  "pageUpdated": "December 5, 2026",
  "events": [
   {
-   "id": "ifbbtaiwanpro202620261204",
-   "name": "Taiwan Pro 2026",
-   "date": "Dec 4–6, 2026",
-   "place": "Taiwan, China",
-   "start": "2026-12-04",
-   "end": "2026-12-06",
-   "divs": [
-    "212",
-    "classic",
-    "physique"
-   ],
-   "shows": [
-    "Taiwan Pro 2026"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
-   "id": "ifbbsaudiarabiapro202620261205",
-   "name": "Saudi Arabia Pro 2026",
-   "date": "Dec 5–6, 2026",
-   "place": "Riyadh, Saudi Arabia",
-   "start": "2026-12-05",
-   "end": "2026-12-06",
-   "divs": [
-    "212",
-    "classic",
-    "physique"
-   ],
-   "shows": [
-    "Saudi Arabia Pro 2026"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
-   "id": "ifbbsouthafricapro202620261205",
-   "name": "South Africa Pro 2026",
-   "date": "Dec 5–6, 2026",
-   "place": "South Africa",
-   "start": "2026-12-05",
-   "end": "2026-12-06",
-   "divs": [
-    "wheelchair"
-   ],
-   "shows": [
-    "South Africa Pro 2026"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
    "id": "ifbbaustriapro202620261212",
    "name": "Austria Pro 2026",
    "date": "Dec 12, 2026",
@@ -116,5 +67,5 @@
    "about": "2 IFBB Pro League shows in Mumbai, India on the same dates: India Pro 2026 and Bharat India Pro 2026."
   }
  ],
- "updated": "2026-12-05T17:53:48Z"
+ "updated": "2026-12-07T00:52:11Z"
 }
