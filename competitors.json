@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T22:09:10Z",
+ "updated": "2026-12-07T23:13:46Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -930,7 +930,82 @@
   "Austria Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-musclecontest-austria-pro/",
    "start": "2026-12-12",
-   "divs": {},
+   "divs": {
+    "classic": [
+     [
+      "Anwar Abbas",
+      "Israel"
+     ],
+     [
+      "Simone Bestagno",
+      "Italy"
+     ],
+     [
+      "Christian De Ravallet",
+      "Switzerland"
+     ],
+     [
+      "Jair Espino",
+      "Panama"
+     ],
+     [
+      "Andres Garrido",
+      "Spain"
+     ],
+     [
+      "Jovan Glamocanin",
+      "Serbia"
+     ],
+     [
+      "Benji Gomez Bautista",
+      "Spain"
+     ],
+     [
+      "Thabo Khasipe",
+      "South Africa"
+     ],
+     [
+      "Carlo Michellini",
+      "Italy"
+     ],
+     [
+      "Ahmed Mohammed",
+      "Germany"
+     ],
+     [
+      "Zhivko Petkov",
+      "Bulgaria"
+     ],
+     [
+      "Niclas Pitkanen",
+      "Finland"
+     ],
+     [
+      "Florian Sator",
+      "Austria"
+     ],
+     [
+      "Luc Andre Steinker",
+      "Germany"
+     ],
+     [
+      "Tomislav Strmecki",
+      "Croatia"
+     ],
+     [
+      "Terrence Teo Kok Hua",
+      "Malaysia"
+     ],
+     [
+      "Florian Torres",
+      "France"
+     ],
+     [
+      "Adam Wilson",
+      "USA"
+     ]
+    ]
+   },
    "results": {}
   },
   "Argentina Pro 2026": {
