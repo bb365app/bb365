@@ -89,7 +89,8 @@
    "start": "2027-04-17",
    "end": "2027-04-17",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "Dallas Pro 2027"
@@ -120,7 +121,8 @@
    "start": "2027-04-30",
    "end": "2027-05-01",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "New York Pro 2027"
@@ -165,7 +167,8 @@
    "start": "2027-06-05",
    "end": "2027-06-05",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "Legion Sports Fest Pro 2027"
@@ -188,6 +191,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbsouthfloridapro202720270619",
+   "name": "South Florida Pro 2027",
+   "date": "Jun 19, 2027",
+   "place": "Boca Raton, FL, USA",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "South Florida Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbdetroitpro202720270710",
    "name": "Detroit Pro 2027",
    "date": "Jul 10, 2027",
@@ -203,6 +221,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbchicagopro202720270716",
+   "name": "Chicago Pro 2027",
+   "date": "Jul 16–17, 2027",
+   "place": "Chicago, IL, USA",
+   "start": "2027-07-16",
+   "end": "2027-07-17",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Chicago Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbmastersolympia202720270722",
    "name": "Masters Olympia 2027",
    "date": "Jul 22–24, 2027",
@@ -210,7 +243,8 @@
    "start": "2027-07-22",
    "end": "2027-07-24",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "Masters Olympia 2027"
@@ -225,7 +259,8 @@
    "start": "2027-07-29",
    "end": "2027-07-31",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "Tampa Pro 2027"
@@ -255,7 +290,8 @@
    "start": "2027-08-07",
    "end": "2027-08-07",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "Lenda Murray Atlanta Pro 2027"
@@ -285,7 +321,8 @@
    "start": "2027-08-13",
    "end": "2027-08-14",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "Texas Pro 2027"
@@ -293,5 +330,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-11T19:30:17Z"
+ "updated": "2026-12-11T22:22:29Z"
 }
