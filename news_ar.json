@@ -1,7 +1,6 @@
 {
   "note": "Arabic headlines for news.json, keyed by the story link. Filled by the translation check; the app shows them when the language is Arabic.",
   "titles": {
-    "https://www.muscleandfitness.com/athletes-celebrities/pro-tips/why-cindy-helped-walker-scobells-training-work-like-magic/": "لماذا جعل تمرين «سيندي» تدريبات ووكر سكوبل تنجح بشكل مذهل",
     "https://www.muscleandfitness.com/flexonline/flex-news/blessing-awodibu-wins-the-2026-big-man-weekend-pro-in-spain-earns-his-spot-at-2027-olympia/": "بليسينغ أووديبو يفوز ببطولة بيغ مان ويكند برو 2026 في إسبانيا ويحجز مقعده في أولمبيا 2027",
     "https://www.muscleandfitness.com/flexonline/training/ryan-terry-shares-his-2-go-to-moves-for-olympia-quality-hamstrings/": "رايان تيري يكشف عن تمرينيه المفضلين لأوتار خلفية بمستوى أولمبيا",
     "https://www.muscleandfitness.com/athletes-celebrities/news/arnold-schwarzenegger-says-man-with-a-bag-co-star-alan-ritchson-could-have-beaten-him-at-mr-olympia/": "أرنولد شوارزنيغر: زميلي في فيلم «مان ويذ إيه باغ» آلان ريتشسون كان بإمكانه هزيمتي في مستر أولمبيا",
