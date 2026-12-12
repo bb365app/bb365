@@ -3647,9 +3647,13 @@ const coverFor = (place) => (COVERS.find(([re]) => re.test(place)) || [0, "cv_ge
     ok.forEach((x) => {
       const start = new Date(x.start + "T12:00:00"); const endD = new Date((/^\d{4}-\d\d-\d\d$/.test(x.end || "") ? x.end : x.start) + "T23:59:59");
       const same = old.find((e) => e.start && e.start.toDateString() === start.toDateString() && e.place.split(",")[0].toLowerCase() === String(x.place).split(",")[0].toLowerCase());
+      /* a built-in or hand-checked event with the same name (for example the Arnold Classic) becomes this official one, so it is not shown twice */
+      const ti = EVENTS.findIndex((e) => !e.auto && String(e.name).toLowerCase() === String(x.name).toLowerCase());
+      const twin = ti >= 0 ? EVENTS.splice(ti, 1)[0] : null;
       EVENTS.push({ auto: true, real: true, reg: false, fee: 0, spots: 0, taken: 0, status: endD < new Date() ? "finished" : start <= new Date() ? "live" : "upcoming", fed: "IFBB Pro League", url: /^https:\/\//.test(j.source || "") ? j.source : "https://www.ifbbpro.com/schedule/", src: "IFBB Pro League schedule",
         id: same ? same.id : String(x.id), srcId: String(x.id), name: x.name, date: String(x.date), place: String(x.place), start, divs: x.divs.filter((d) => DIV_NAMES[d]),
         endIso: /^\d{4}-\d\d-\d\d$/.test(x.end || "") ? x.end : "", img: same ? same.img : coverFor(x.place), country: /saudi/i.test(x.place) ? "sa" : /kuwait/i.test(x.place) ? "kw" : "", about: String(x.about || "") });
+      if (twin) { const ev = EVENTS[EVENTS.length - 1]; ev.id = twin.id; ev.img = twin.img || ev.img; if (twin.about) ev.about = twin.about; if (twin.place) ev.place = twin.place; if (/^https:\/\//.test(twin.url || "")) { ev.url = twin.url; ev.src = twin.src || ev.src; } }
     });
     if (["events", "home", "event", "predict", "search"].includes(route()[0])) render(true);
   } catch (e) {}
