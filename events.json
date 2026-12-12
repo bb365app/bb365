@@ -1,6 +1,6 @@
 {
  "source": "https://www.ifbbpro.com/schedule/",
- "pageUpdated": "December 10, 2026",
+ "pageUpdated": "December 11, 2026",
  "events": [
   {
    "id": "ifbbaustriapro202620261212",
@@ -74,10 +74,59 @@
    "start": "2027-03-04",
    "end": "2027-03-07",
    "divs": [
-    "open"
+    "open",
+    "classic",
+    "physique",
+    "wheelchair"
    ],
    "shows": [
     "Arnold Classic 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbfitworldpro202720270306",
+   "name": "Fitworld Pro 2027",
+   "date": "Mar 6, 2027",
+   "place": "San Diego, CA, USA",
+   "start": "2027-03-06",
+   "end": "2027-03-06",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Fitworld Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbutahcuppro202720270320",
+   "name": "Utah Cup Pro 2027",
+   "date": "Mar 20, 2027",
+   "place": "Holliday, UT, USA",
+   "start": "2027-03-20",
+   "end": "2027-03-20",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Utah Cup Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbtricitypro202720270403",
+   "name": "Tri-city Pro 2027",
+   "date": "Apr 3, 2027",
+   "place": "Columbus, GA, USA",
+   "start": "2027-04-03",
+   "end": "2027-04-03",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Tri-city Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -89,10 +138,41 @@
    "start": "2027-04-17",
    "end": "2027-04-17",
    "divs": [
-    "open"
+    "open",
+    "212"
    ],
    "shows": [
     "Dallas Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbblosangelesgrandprixpro202720270417",
+   "name": "Los Angeles Grand Prix Pro 2027",
+   "date": "Apr 17, 2027",
+   "place": "Anaheim, CA, USA",
+   "start": "2027-04-17",
+   "end": "2027-04-17",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Los Angeles Grand Prix Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbwasatchwarriorpro202720270417",
+   "name": "Wasatch Warrior Pro 2027",
+   "date": "Apr 17, 2027",
+   "place": "Sandy, UT, USA",
+   "start": "2027-04-17",
+   "end": "2027-04-17",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Wasatch Warrior Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -104,7 +184,9 @@
    "start": "2027-04-23",
    "end": "2027-04-23",
    "divs": [
-    "open"
+    "open",
+    "classic",
+    "physique"
    ],
    "shows": [
     "Emerald Cup Natural Pro 2027",
@@ -120,10 +202,58 @@
    "start": "2027-04-30",
    "end": "2027-05-01",
    "divs": [
-    "open"
+    "open",
+    "212",
+    "classic",
+    "physique"
    ],
    "shows": [
     "New York Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbcanadacuppro202720270508",
+   "name": "Canada Cup Pro 2027",
+   "date": "May 8, 2027",
+   "place": "Montreal, QC, Canada",
+   "start": "2027-05-08",
+   "end": "2027-05-08",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Canada Cup Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbblasvegasnaturalpro202720270508",
+   "name": "Las Vegas Natural Pro 2027",
+   "date": "May 8, 2027",
+   "place": "Las Vegas, NV, USA",
+   "start": "2027-05-08",
+   "end": "2027-05-08",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Las Vegas Natural Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbmemphispro202720270508",
+   "name": "Memphis Pro 2027",
+   "date": "May 8, 2027",
+   "place": "Memphis, TN, USA",
+   "start": "2027-05-08",
+   "end": "2027-05-08",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Memphis Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -135,10 +265,57 @@
    "start": "2027-05-15",
    "end": "2027-05-16",
    "divs": [
-    "open"
+    "open",
+    "classic",
+    "physique"
    ],
    "shows": [
     "Pittsburgh Power & Fitness 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbmiamipro202720270522",
+   "name": "Miami Pro 2027",
+   "date": "May 22, 2027",
+   "place": "Miami, FL, USA",
+   "start": "2027-05-22",
+   "end": "2027-05-22",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Miami Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbboptimumclassicpro202720270522",
+   "name": "Optimum Classic Pro 2027",
+   "date": "May 22, 2027",
+   "place": "Shreveport, LA, USA",
+   "start": "2027-05-22",
+   "end": "2027-05-22",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Optimum Classic Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbstlouispro202720270522",
+   "name": "St. Louis Pro 2027",
+   "date": "May 22, 2027",
+   "place": "St. Louis, MO, USA",
+   "start": "2027-05-22",
+   "end": "2027-05-22",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "St. Louis Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -158,6 +335,37 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbsouthernusapro202720270529",
+   "name": "Southern USA Pro 2027",
+   "date": "May 29, 2027",
+   "place": "Orlando, FL, USA",
+   "start": "2027-05-29",
+   "end": "2027-05-29",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Southern USA Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbdcpro202720270605",
+   "name": "Dc Pro 2027",
+   "date": "Jun 5, 2027",
+   "place": "Manasses, VA, USA",
+   "start": "2027-06-05",
+   "end": "2027-06-05",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Dc Pro 2027",
+    "Dc Natural Pro 2027"
+   ],
+   "about": "2 IFBB Pro League shows in Manasses, VA, USA on the same dates: Dc Pro 2027 and Dc Natural Pro 2027."
+  },
+  {
    "id": "ifbblegionsportsfestpro202720270605",
    "name": "Legion Sports Fest Pro 2027",
    "date": "Jun 5, 2027",
@@ -165,10 +373,43 @@
    "start": "2027-06-05",
    "end": "2027-06-05",
    "divs": [
-    "open"
+    "open",
+    "212",
+    "classic",
+    "physique"
    ],
    "shows": [
     "Legion Sports Fest Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbmilehighpro202720270612",
+   "name": "Mile High Pro 2027",
+   "date": "Jun 12, 2027",
+   "place": "Denver, CO, USA",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Mile High Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbboklahomapro202720270612",
+   "name": "Oklahoma Pro 2027",
+   "date": "Jun 12, 2027",
+   "place": "Owassa, OK, USA",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Oklahoma Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -180,10 +421,103 @@
    "start": "2027-06-12",
    "end": "2027-06-12",
    "divs": [
-    "open"
+    "open",
+    "classic",
+    "physique",
+    "wheelchair"
    ],
    "shows": [
     "Toronto Pro Supershow 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbworldclassicpro202720270618",
+   "name": "World Classic Pro 2027",
+   "date": "Jun 18–19, 2027",
+   "place": "Chattanooga, TN, USA",
+   "start": "2027-06-18",
+   "end": "2027-06-19",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "World Classic Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbbodybe1pro202720270619",
+   "name": "Body Be 1 Pro 2027",
+   "date": "Jun 19, 2027",
+   "place": "Montgomery, AL, USA",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Body Be 1 Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbsouthfloridapro202720270619",
+   "name": "South Florida Pro 2027",
+   "date": "Jun 19, 2027",
+   "place": "Boca Raton, FL, USA",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "South Florida Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbindypro202720270626",
+   "name": "Indy Pro 2027",
+   "date": "Jun 26, 2027",
+   "place": "Indianapolis, IN, USA",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Indy Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbboregonnaturalpro202720270626",
+   "name": "Oregon Natural Pro 2027",
+   "date": "Jun 26, 2027",
+   "place": "Salem, OR, USA",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Oregon Natural Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbstpetepro202720270626",
+   "name": "St. Pete Pro 2027",
+   "date": "Jun 26, 2027",
+   "place": "St, Petersburg, FL, USA",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "St. Pete Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -195,10 +529,43 @@
    "start": "2027-07-10",
    "end": "2027-07-10",
    "divs": [
-    "open"
+    "open",
+    "classic"
    ],
    "shows": [
     "Detroit Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbrepublicoftexaspro202720270710",
+   "name": "Republic Of Texas Pro 2027",
+   "date": "Jul 10, 2027",
+   "place": "Austin, TX, USA",
+   "start": "2027-07-10",
+   "end": "2027-07-10",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Republic Of Texas Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbchicagopro202720270716",
+   "name": "Chicago Pro 2027",
+   "date": "Jul 16–17, 2027",
+   "place": "Chicago, IL, USA",
+   "start": "2027-07-16",
+   "end": "2027-07-17",
+   "divs": [
+    "212",
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Chicago Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -210,12 +577,31 @@
    "start": "2027-07-22",
    "end": "2027-07-24",
    "divs": [
-    "open"
+    "open",
+    "212",
+    "classic",
+    "physique"
    ],
    "shows": [
     "Masters Olympia 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel. Masters classes only."
+  },
+  {
+   "id": "ifbbvancouverpro202720270724",
+   "name": "Vancouver Pro 2027",
+   "date": "Jul 24–25, 2027",
+   "place": "Vancouver, BC, Canada",
+   "start": "2027-07-24",
+   "end": "2027-07-25",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Vancouver Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
    "id": "ifbbtampapro202720270729",
@@ -225,25 +611,13 @@
    "start": "2027-07-29",
    "end": "2027-07-31",
    "divs": [
-    "open"
+    "open",
+    "212",
+    "classic",
+    "physique"
    ],
    "shows": [
     "Tampa Pro 2027"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
-   "id": "ifbbgoldsgymclassicpro202720270802",
-   "name": "Gold's Gym Classic Pro 2027",
-   "date": "Aug 2, 2027",
-   "place": "Raleigh, NC, USA",
-   "start": "2027-08-02",
-   "end": "2027-08-02",
-   "divs": [
-    "open"
-   ],
-   "shows": [
-    "Gold's Gym Classic Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -255,7 +629,24 @@
    "start": "2027-08-07",
    "end": "2027-08-07",
    "divs": [
-    "open"
+    "open",
+    "212"
+   ],
+   "shows": [
+    "Lenda Murray Atlanta Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbblendamurrayatlantapro202720270809",
+   "name": "Lenda Murray Atlanta Pro 2027 (Atlanta)",
+   "date": "Aug 9, 2027",
+   "place": "Atlanta, GA, USA",
+   "start": "2027-08-09",
+   "end": "2027-08-09",
+   "divs": [
+    "classic",
+    "physique"
    ],
    "shows": [
     "Lenda Murray Atlanta Pro 2027"
@@ -270,7 +661,9 @@
    "start": "2027-08-13",
    "end": "2027-08-13",
    "divs": [
-    "open"
+    "open",
+    "classic",
+    "physique"
    ],
    "shows": [
     "Maxfit Masters Classic Pro 2027"
@@ -285,13 +678,265 @@
    "start": "2027-08-13",
    "end": "2027-08-14",
    "divs": [
-    "open"
+    "open",
+    "212",
+    "classic",
+    "physique",
+    "wheelchair"
    ],
    "shows": [
     "Texas Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbgoldsgymclassicpro202720270821",
+   "name": "Gold's Gym Classic Pro 2027",
+   "date": "Aug 21, 2027",
+   "place": "Raleigh, NC, USA",
+   "start": "2027-08-21",
+   "end": "2027-08-21",
+   "divs": [
+    "open",
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Gold's Gym Classic Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbsantacruzpro202720270821",
+   "name": "Santa Cruz Pro 2027",
+   "date": "Aug 21, 2027",
+   "place": "Santa Cruz, CA, USA",
+   "start": "2027-08-21",
+   "end": "2027-08-21",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Santa Cruz Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbhoustonpro202720270828",
+   "name": "Houston Pro 2027",
+   "date": "Aug 28, 2027",
+   "place": "Houston, TX, USA",
+   "start": "2027-08-28",
+   "end": "2027-08-28",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Houston Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbprojectxpro202720270828",
+   "name": "Project X Pro 2027",
+   "date": "Aug 28, 2027",
+   "place": "Albuquerque, NM, USA",
+   "start": "2027-08-28",
+   "end": "2027-08-28",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Project X Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbpuertoricomasterspro202720270828",
+   "name": "Puerto Rico Masters Pro 2027",
+   "date": "Aug 28, 2027",
+   "place": "San Juan, Puerto Rico",
+   "start": "2027-08-28",
+   "end": "2027-08-28",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Puerto Rico Masters Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel. Masters classes only."
+  },
+  {
+   "id": "ifbbsanantoniopro202720270911",
+   "name": "San Antonio Pro 2027",
+   "date": "Sep 11, 2027",
+   "place": "San Antonio, TX, USA",
+   "start": "2027-09-11",
+   "end": "2027-09-11",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "San Antonio Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbsasquatchpro202720270918",
+   "name": "Sasquatch Pro 2027",
+   "date": "Sep 18, 2027",
+   "place": "Federal Way, WA, USA",
+   "start": "2027-09-18",
+   "end": "2027-09-18",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Sasquatch Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbtournamentofchampionspro202720270918",
+   "name": "Tournament Of Champions Pro 2027",
+   "date": "Sep 18, 2027",
+   "place": "San Diego, CA, USA",
+   "start": "2027-09-18",
+   "end": "2027-09-18",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Tournament Of Champions Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbsouthernmuscleshowdownpro202720271002",
+   "name": "Southern Muscle Showdown Pro 2027",
+   "date": "Oct 2, 2027",
+   "place": "Lilburn, GA, USA",
+   "start": "2027-10-02",
+   "end": "2027-10-02",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Southern Muscle Showdown Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbhurricanepro202720271015",
+   "name": "Hurricane Pro 2027",
+   "date": "Oct 15–16, 2027",
+   "place": "St. Petersburg, FL, USA",
+   "start": "2027-10-15",
+   "end": "2027-10-16",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Hurricane Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbultimatewarriorspro202720271023",
+   "name": "Ultimate Warriors Pro 2027",
+   "date": "Oct 23, 2027",
+   "place": "Anaheim, CA, USA",
+   "start": "2027-10-23",
+   "end": "2027-10-23",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Ultimate Warriors Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbxtremenaturalpro202720271030",
+   "name": "Xtreme Natural Pro 2027",
+   "date": "Oct 30, 2027",
+   "place": "New Westminster, BC, Canada",
+   "start": "2027-10-30",
+   "end": "2027-10-30",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Xtreme Natural Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbeastcoastpro202720271106",
+   "name": "East Coast Pro 2027",
+   "date": "Nov 6, 2027",
+   "place": "Wayne, NJ, USA",
+   "start": "2027-11-06",
+   "end": "2027-11-06",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "East Coast Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbcentralusapro202720271113",
+   "name": "Central USA Pro 2027",
+   "date": "Nov 13, 2027",
+   "place": "Kansas City, MO, USA",
+   "start": "2027-11-13",
+   "end": "2027-11-13",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Central USA Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbatlanticcoastpro202720271120",
+   "name": "Atlantic Coast Pro 2027",
+   "date": "Nov 20–21, 2027",
+   "place": "Fort Lauderdale, FL, USA",
+   "start": "2027-11-20",
+   "end": "2027-11-21",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Atlantic Coast Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbsouthernshowdownnaturalpro202720271121",
+   "name": "Southern Showdown Natural Pro 2027",
+   "date": "Nov 21, 2027",
+   "place": "Tucker, GA, USA",
+   "start": "2027-11-21",
+   "end": "2027-11-21",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Southern Showdown Natural Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-12T00:09:33Z"
+ "updated": "2026-12-12T03:34:11Z"
 }
