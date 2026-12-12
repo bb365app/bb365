@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T16:16:26Z",
+ "updated": "2026-12-12T17:19:57Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -1006,7 +1006,95 @@
      ]
     ]
    },
-   "results": {}
+   "results": {
+    "classic": [
+     [
+      1,
+      "Tomislav Strmecki",
+      "Croatia"
+     ],
+     [
+      2,
+      "Zhivko Petkov",
+      "Bulgaria"
+     ],
+     [
+      3,
+      "Carlo Michellini",
+      "Italy"
+     ],
+     [
+      4,
+      "Florian Sator",
+      "Austria"
+     ],
+     [
+      5,
+      "Anwar Abbas",
+      "Israel"
+     ],
+     [
+      6,
+      "Benji Gomez Bautista",
+      "Spain"
+     ],
+     [
+      7,
+      "Florian Torres",
+      "France"
+     ],
+     [
+      8,
+      "Terrence Teo Kok Hua",
+      "Malaysia"
+     ],
+     [
+      9,
+      "Niclas Pitkanen",
+      "Finland"
+     ],
+     [
+      10,
+      "Luc Andre Steinker",
+      "Germany"
+     ],
+     [
+      11,
+      "Adam Wilson",
+      "USA"
+     ],
+     [
+      12,
+      "Simone Bestagno",
+      "Italy"
+     ],
+     [
+      13,
+      "Thabo Khasipe",
+      "South Africa"
+     ],
+     [
+      14,
+      "Christian De Ravallet",
+      "Switzerland"
+     ],
+     [
+      15,
+      "Andres Garrido",
+      "Spain"
+     ],
+     [
+      16,
+      "Jair Espino",
+      "Panama"
+     ],
+     [
+      16,
+      "Jovan Glamocanin",
+      "Serbia"
+     ]
+    ]
+   }
   },
   "Argentina Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-argentina-sur-pro-cup/",
