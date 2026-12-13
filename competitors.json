@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T18:09:57Z",
+ "updated": "2026-12-13T19:17:45Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -1282,7 +1282,147 @@
      ]
     ]
    },
-   "results": {}
+   "results": {
+    "classic": [
+     [
+      1,
+      "Wen Hsin Huang",
+      "Taiwan, China"
+     ],
+     [
+      2,
+      "Jarek Crew",
+      "USA"
+     ],
+     [
+      3,
+      "Jun Lang Han",
+      "Taiwan, China"
+     ],
+     [
+      4,
+      "Gao Jian",
+      "China"
+     ],
+     [
+      5,
+      "Junbao Luo",
+      "China"
+     ],
+     [
+      6,
+      "Xu Ji",
+      "China"
+     ],
+     [
+      7,
+      "Soo Min Yoon",
+      "South Korea"
+     ],
+     [
+      8,
+      "Munkhod Munkhnar",
+      "Mongolia"
+     ],
+     [
+      9,
+      "Feifei Lei",
+      "China"
+     ],
+     [
+      10,
+      "Xiaofeng Zhang",
+      "China"
+     ],
+     [
+      11,
+      "Szu Chi Wang",
+      "Taiwan, China"
+     ],
+     [
+      12,
+      "Ivan Zeviakin",
+      "Russia"
+     ],
+     [
+      13,
+      "Jongmin Lee",
+      "South Korea"
+     ]
+    ],
+    "physique": [
+     [
+      1,
+      "Carlos Asiedu Ocran",
+      "Ghana"
+     ],
+     [
+      2,
+      "Mengyi Liu",
+      "China"
+     ],
+     [
+      3,
+      "Khrisna Purnama Putra",
+      "Indonesia"
+     ],
+     [
+      4,
+      "Gantulga Altankhuyag",
+      "Mongolia"
+     ],
+     [
+      5,
+      "Xiaojie Gu",
+      "China"
+     ],
+     [
+      6,
+      "Aliaksei Glushak",
+      "Belarus"
+     ],
+     [
+      7,
+      "Kung Yi Ming",
+      "Malaysia"
+     ],
+     [
+      8,
+      "Deandre Johnson",
+      "USA"
+     ],
+     [
+      9,
+      "Yibo Liu",
+      "China"
+     ],
+     [
+      10,
+      "Weikang Hu",
+      "China"
+     ],
+     [
+      11,
+      "Kazuya Tsuzuki",
+      "Japan"
+     ],
+     [
+      12,
+      "Genheng Lu",
+      "China"
+     ],
+     [
+      13,
+      "Zhihua Liu",
+      "China"
+     ],
+     [
+      14,
+      "Peiye Gequ",
+      "China"
+     ]
+    ]
+   }
   },
   "India Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-india-pro/",
