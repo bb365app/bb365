@@ -52,6 +52,21 @@
    "about": "2 IFBB Pro League shows in Mumbai, India on the same dates: India Pro 2026 and Bharat India Pro 2026."
   },
   {
+   "id": "ifbbmusclecontestjapanpro202720270227",
+   "name": "Musclecontest Japan Pro 2027",
+   "date": "Feb 27, 2027",
+   "place": "Tokyo, Japan",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Musclecontest Japan Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbarnoldclassic202720270304",
    "name": "Arnold Classic 2027",
    "date": "Mar 4–7, 2027",
@@ -88,7 +103,7 @@
    "id": "ifbbutahcuppro202720270320",
    "name": "Utah Cup Pro 2027",
    "date": "Mar 20, 2027",
-   "place": "Holliday, UT, USA",
+   "place": "Salt Lake City, UT, USA",
    "start": "2027-03-20",
    "end": "2027-03-20",
    "divs": [
@@ -923,5 +938,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-13T15:15:22Z"
+ "updated": "2026-12-13T22:16:34Z"
 }
