@@ -1,6 +1,6 @@
 {
  "source": "https://www.ifbbpro.com/schedule/",
- "pageUpdated": "December 11, 2026",
+ "pageUpdated": "December 13, 2026",
  "events": [
   {
    "id": "ifbbargentinapro202620261213",
@@ -162,8 +162,8 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbemeraldcupnaturalpro202720270423",
-   "name": "Emerald Cup Natural Pro 2027",
+   "id": "ifbbemeraldcupmasterspro202720270423",
+   "name": "Emerald Cup Masters Pro 2027",
    "date": "Apr 23, 2027",
    "place": "Bellevue, WA, USA",
    "start": "2027-04-23",
@@ -174,10 +174,10 @@
     "physique"
    ],
    "shows": [
-    "Emerald Cup Natural Pro 2027",
-    "Emerald Cup Masters Natural Pro 2027"
+    "Emerald Cup Masters Pro 2027",
+    "Emerald Cup Natural Pro 2027"
    ],
-   "about": "2 IFBB Pro League shows in Bellevue, WA, USA on the same dates: Emerald Cup Natural Pro 2027 and Emerald Cup Masters Natural Pro 2027."
+   "about": "2 IFBB Pro League shows in Bellevue, WA, USA on the same dates: Emerald Cup Masters Pro 2027 and Emerald Cup Natural Pro 2027."
   },
   {
    "id": "ifbbnewyorkpro202720270430",
@@ -923,5 +923,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-13T00:11:32Z"
+ "updated": "2026-12-13T15:15:22Z"
 }
