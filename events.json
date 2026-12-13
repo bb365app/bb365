@@ -3,21 +3,6 @@
  "pageUpdated": "December 11, 2026",
  "events": [
   {
-   "id": "ifbbaustriapro202620261212",
-   "name": "Austria Pro 2026",
-   "date": "Dec 12, 2026",
-   "place": "Schwechat, Austria",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "divs": [
-    "classic"
-   ],
-   "shows": [
-    "Austria Pro 2026"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
    "id": "ifbbargentinapro202620261213",
    "name": "Argentina Pro 2026",
    "date": "Dec 13, 2026",
@@ -938,5 +923,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-12T03:34:11Z"
+ "updated": "2026-12-13T00:11:32Z"
 }
