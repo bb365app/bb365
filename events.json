@@ -3,37 +3,6 @@
  "pageUpdated": "December 13, 2026",
  "events": [
   {
-   "id": "ifbbargentinapro202620261213",
-   "name": "Argentina Pro 2026",
-   "date": "Dec 13, 2026",
-   "place": "Argentina",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "divs": [
-    "physique"
-   ],
-   "shows": [
-    "Argentina Pro 2026"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
-   "id": "ifbbhuanjichinapro202620261213",
-   "name": "Huanji China Pro 2026",
-   "date": "Dec 13, 2026",
-   "place": "Beijing, China",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "divs": [
-    "classic",
-    "physique"
-   ],
-   "shows": [
-    "Huanji China Pro 2026"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
    "id": "ifbbindiapro202620261218",
    "name": "India Pro 2026",
    "date": "Dec 18–20, 2026",
@@ -103,7 +72,7 @@
    "id": "ifbbutahcuppro202720270320",
    "name": "Utah Cup Pro 2027",
    "date": "Mar 20, 2027",
-   "place": "Holliday, UT, USA",
+   "place": "Salt Lake City, UT, USA",
    "start": "2027-03-20",
    "end": "2027-03-20",
    "divs": [
@@ -938,5 +907,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-13T23:16:00Z"
+ "updated": "2026-12-14T00:13:19Z"
 }
