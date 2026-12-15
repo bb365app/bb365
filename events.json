@@ -1,6 +1,6 @@
 {
  "source": "https://www.ifbbpro.com/schedule/",
- "pageUpdated": "December 13, 2026",
+ "pageUpdated": "December 15, 2026",
  "events": [
   {
    "id": "ifbbindiapro202620261218",
@@ -96,6 +96,21 @@
    ],
    "shows": [
     "Tri-city Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbfibopro202720270410",
+   "name": "Fibo Pro 2027",
+   "date": "Apr 10, 2027",
+   "place": "Cologne, Germany",
+   "start": "2027-04-10",
+   "end": "2027-04-10",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Fibo Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -259,6 +274,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbboksanagrishinipro202720270522",
+   "name": "Oksana Grishini Pro 2027",
+   "date": "May 22, 2027",
+   "place": "Moscow, Russia",
+   "start": "2027-05-22",
+   "end": "2027-05-22",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Oksana Grishini Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbboptimumclassicpro202720270522",
    "name": "Optimum Classic Pro 2027",
    "date": "May 22, 2027",
@@ -368,6 +398,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbmonsterzympro202720270612",
+   "name": "Monsterzym Pro 2027",
+   "date": "Jun 12, 2027",
+   "place": "South Korea",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Monsterzym Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbboklahomapro202720270612",
    "name": "Oklahoma Pro 2027",
    "date": "Jun 12, 2027",
@@ -446,6 +491,52 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbemprospainpro202720270620",
+   "name": "EMPRO Spain Pro 2027",
+   "date": "Jun 20, 2027",
+   "place": "Alicante, Spain",
+   "start": "2027-06-20",
+   "end": "2027-06-20",
+   "divs": [
+    "open",
+    "212"
+   ],
+   "shows": [
+    "EMPRO Spain Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbhuanjichinachengdupro202720270620",
+   "name": "Huanji China Chengdu Pro 2027",
+   "date": "Jun 20, 2027",
+   "place": "Chengdu, China",
+   "start": "2027-06-20",
+   "end": "2027-06-20",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Huanji China Chengdu Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbflexweekenditalypro202720270626",
+   "name": "Flex Weekend Italy Pro 2027",
+   "date": "Jun 26–27, 2027",
+   "place": "Milan, Italy",
+   "start": "2027-06-26",
+   "end": "2027-06-27",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Flex Weekend Italy Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbindypro202720270626",
    "name": "Indy Pro 2027",
    "date": "Jun 26, 2027",
@@ -487,6 +578,36 @@
    ],
    "shows": [
     "St. Pete Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbzenixtokyopro202720270626",
+   "name": "Zenix Tokyo Pro 2027",
+   "date": "Jun 26, 2027",
+   "place": "Tokyo, Japan",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Zenix Tokyo Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbmrbigevoluationportugalpro202720270704",
+   "name": "Mr. Big Evoluation Portugal Pro 2027",
+   "date": "Jul 4, 2027",
+   "place": "Estoril, Portugal",
+   "start": "2027-07-04",
+   "end": "2027-07-04",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Mr. Big Evoluation Portugal Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -569,6 +690,21 @@
    ],
    "shows": [
     "Vancouver Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbhuanjichinahangzhoupro202720270725",
+   "name": "Huanji China Hangzhou Pro 2027",
+   "date": "Jul 25, 2027",
+   "place": "Hangzhou, China",
+   "start": "2027-07-25",
+   "end": "2027-07-25",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Huanji China Hangzhou Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -659,6 +795,22 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbhuanjichinabeijingpro202720270815",
+   "name": "Huanji China Beijing Pro 2027",
+   "date": "Aug 15, 2027",
+   "place": "Beijing, China",
+   "start": "2027-08-15",
+   "end": "2027-08-15",
+   "divs": [
+    "open",
+    "212"
+   ],
+   "shows": [
+    "Huanji China Beijing Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbgoldsgymclassicpro202720270821",
    "name": "Gold's Gym Classic Pro 2027",
    "date": "Aug 21, 2027",
@@ -687,6 +839,21 @@
    ],
    "shows": [
     "Santa Cruz Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbaustrianoakpro202720270822",
+   "name": "Austrian Oak Pro 2027",
+   "date": "Aug 22, 2027",
+   "place": "Vienna, Austria",
+   "start": "2027-08-22",
+   "end": "2027-08-22",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Austrian Oak Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -738,6 +905,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel. Masters classes only."
   },
   {
+   "id": "ifbbpromuscleitalypro202720270904",
+   "name": "Promuscle Italy Pro 2027",
+   "date": "Sep 4–5, 2027",
+   "place": "Milan, Italy",
+   "start": "2027-09-04",
+   "end": "2027-09-05",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Promuscle Italy Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbsanantoniopro202720270911",
    "name": "San Antonio Pro 2027",
    "date": "Sep 11, 2027",
@@ -750,6 +932,22 @@
    ],
    "shows": [
     "San Antonio Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbeuropapro202720270912",
+   "name": "Europa Pro 2027",
+   "date": "Sep 12, 2027",
+   "place": "Stuttgard,Germany",
+   "start": "2027-09-12",
+   "end": "2027-09-12",
+   "divs": [
+    "open",
+    "212"
+   ],
+   "shows": [
+    "Europa Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -780,6 +978,36 @@
    ],
    "shows": [
     "Tournament Of Champions Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbturkeypro202720270919",
+   "name": "Turkey Pro 2027",
+   "date": "Sep 19, 2027",
+   "place": "Izmir, Turkey",
+   "start": "2027-09-19",
+   "end": "2027-09-19",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Turkey Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbagpkoreapro202720270925",
+   "name": "AGP Korea Pro 2027",
+   "date": "Sep 25, 2027",
+   "place": "Seoul, South Korea",
+   "start": "2027-09-25",
+   "end": "2027-09-25",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "AGP Korea Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -815,6 +1043,37 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbukpro202720271016",
+   "name": "UK Pro 2027",
+   "date": "Oct 16, 2027",
+   "place": "Bradford, UK",
+   "start": "2027-10-16",
+   "end": "2027-10-16",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "UK Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbevlspraguepro202720271023",
+   "name": "EVLS Prague Pro 2027",
+   "date": "Oct 23, 2027",
+   "place": "Prague, Czech Republic",
+   "start": "2027-10-23",
+   "end": "2027-10-23",
+   "divs": [
+    "open",
+    "212"
+   ],
+   "shows": [
+    "EVLS Prague Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbultimatewarriorspro202720271023",
    "name": "Ultimate Warriors Pro 2027",
    "date": "Oct 23, 2027",
@@ -826,6 +1085,38 @@
    ],
    "shows": [
     "Ultimate Warriors Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbb364grandprixpro202720271029",
+   "name": "364 Grand Prix Pro 2027",
+   "date": "Oct 29–31, 2027",
+   "place": "Bratislava, Slovakia",
+   "start": "2027-10-29",
+   "end": "2027-10-31",
+   "divs": [
+    "open",
+    "212"
+   ],
+   "shows": [
+    "364 Grand Prix Pro 2027",
+    "365 Grand Prix Pro 2027"
+   ],
+   "about": "2 IFBB Pro League shows in Bratislava, Slovakia on the same dates: 364 Grand Prix Pro 2027 and 365 Grand Prix Pro 2027."
+  },
+  {
+   "id": "ifbbbrazilpro202720271029",
+   "name": "Brazil Pro 2027",
+   "date": "Oct 29–31, 2027",
+   "place": "Sao Paulo, Brazil",
+   "start": "2027-10-29",
+   "end": "2027-10-31",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Brazil Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -845,6 +1136,37 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbdubaipro202720271031",
+   "name": "Dubai Pro 2027",
+   "date": "Oct 31, 2027",
+   "place": "Dubai, UAE",
+   "start": "2027-10-31",
+   "end": "2027-10-31",
+   "divs": [
+    "open",
+    "212"
+   ],
+   "shows": [
+    "Dubai Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbeuronaturalsproshow202720271031",
+   "name": "Euronaturals Pro Show 2027",
+   "date": "Oct 31, 2027",
+   "place": "Madrid, Spain",
+   "start": "2027-10-31",
+   "end": "2027-10-31",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Euronaturals Pro Show 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbeastcoastpro202720271106",
    "name": "East Coast Pro 2027",
    "date": "Nov 6, 2027",
@@ -860,6 +1182,22 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbromaniamusclefestpro202720271107",
+   "name": "Romania Muscle Fest Pro 2027",
+   "date": "Nov 7, 2027",
+   "place": "Bucharest, Romania",
+   "start": "2027-11-07",
+   "end": "2027-11-07",
+   "divs": [
+    "open",
+    "212"
+   ],
+   "shows": [
+    "Romania Muscle Fest Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbcentralusapro202720271113",
    "name": "Central USA Pro 2027",
    "date": "Nov 13, 2027",
@@ -871,6 +1209,21 @@
    ],
    "shows": [
     "Central USA Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbspainpro202720271114",
+   "name": "Spain Pro 2027",
+   "date": "Nov 14, 2027",
+   "place": "Alicante, Spain",
+   "start": "2027-11-14",
+   "end": "2027-11-14",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Spain Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -891,6 +1244,53 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbmrbigevolutionportugalmasterpro202720271120",
+   "name": "Mr. Big Evolution Portugal Master Pro 2027",
+   "date": "Nov 20, 2027",
+   "place": "Carcavelos, Portugal",
+   "start": "2027-11-20",
+   "end": "2027-11-20",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Mr. Big Evolution Portugal Master Pro 2027",
+    "Mr. Big Evolution Portugal Natural Pro 2027"
+   ],
+   "about": "2 IFBB Pro League shows in Carcavelos, Portugal on the same dates: Mr. Big Evolution Portugal Master Pro 2027 and Mr. Big Evolution Portugal Natural Pro 2027."
+  },
+  {
+   "id": "ifbbhuanjichinahangzhoupro202720271121",
+   "name": "Huanji China Hangzhou Pro 2027 (Hangzhou)",
+   "date": "Nov 21, 2027",
+   "place": "Hangzhou, China",
+   "start": "2027-11-21",
+   "end": "2027-11-21",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Huanji China Hangzhou Pro 2027",
+    "Huanji China Hangzhou Natural Pro 2027"
+   ],
+   "about": "2 IFBB Pro League shows in Hangzhou, China on the same dates: Huanji China Hangzhou Pro 2027 and Huanji China Hangzhou Natural Pro 2027."
+  },
+  {
+   "id": "ifbbmrbigevolutionportugalmasterspro202720271121",
+   "name": "Mr. Big Evolution Portugal Masters Pro 2027",
+   "date": "Nov 21, 2027",
+   "place": "Carcavelos, Portugal",
+   "start": "2027-11-21",
+   "end": "2027-11-21",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Mr. Big Evolution Portugal Masters Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel. Masters classes only."
+  },
+  {
    "id": "ifbbsouthernshowdownnaturalpro202720271121",
    "name": "Southern Showdown Natural Pro 2027",
    "date": "Nov 21, 2027",
@@ -905,7 +1305,37 @@
     "Southern Showdown Natural Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbbigmanweekendspainpro202720271128",
+   "name": "Bigman Weekend Spain Pro 2027",
+   "date": "Nov 28, 2027",
+   "place": "Alicante, Spain",
+   "start": "2027-11-28",
+   "end": "2027-11-28",
+   "divs": [
+    "open"
+   ],
+   "shows": [
+    "Bigman Weekend Spain Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbargentinasurprocup202720271210",
+   "name": "Argentina Sur Pro Cup 2027",
+   "date": "Dec 10–12, 2027",
+   "place": "Buenos Aires, Argentina",
+   "start": "2027-12-10",
+   "end": "2027-12-12",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Argentina Sur Pro Cup 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-14T00:13:19Z"
+ "updated": "2026-12-15T19:30:44Z"
 }
