@@ -1,7 +1,6 @@
 {
   "note": "Arabic headlines for news.json, keyed by the story link. Filled by the translation check; the app shows them when the language is Arabic.",
   "titles": {
-    "https://www.muscleandfitness.com/flexonline/training/ryan-terry-shares-his-2-go-to-moves-for-olympia-quality-hamstrings/": "رايان تيري يكشف عن تمرينيه المفضلين لأوتار خلفية بمستوى أولمبيا",
     "https://www.muscleandfitness.com/athletes-celebrities/news/arnold-schwarzenegger-says-man-with-a-bag-co-star-alan-ritchson-could-have-beaten-him-at-mr-olympia/": "أرنولد شوارزنيغر: زميلي في فيلم «مان ويذ إيه باغ» آلان ريتشسون كان بإمكانه هزيمتي في مستر أولمبيا",
     "https://www.muscleandfitness.com/flexonline/flex-news/even-after-his-bigman-weekend-win-blessing-awodibu-advised-to-skip-the-arnold/": "رغم فوزه في بيغمان ويكند.. نصائح لبليسينغ أوديبو بتجنّب أرنولد كلاسيك",
     "https://www.muscleandfitness.com/athletes-celebrities/pro-tips/ghosts-star-asher-grodman-built-a-shredded-functional-physique-at-39-and-still-made-room-for-cookies/": "نجم مسلسل «Ghosts» آشر غرودمان يبني جسمًا وظيفيًا منحوتًا في سن 39… مع مكان للبسكويت",
@@ -12,6 +11,7 @@
     "https://fitnessvolt.com/jake-wood-issues-statement-on-plastic-muscle-controversy/": "مالك أولمبيا جيك وود يصدر بيانًا حول جدل «العضلات البلاستيكية» بين ناتاليا كويلو وسارة فيليغاس",
     "https://fitnessvolt.com/ron-hache-dies/": "وفاة رون هاشيه الشريك المؤسس لتورنتو برو سوبرشو، والـIFBB برو ليغ تنعى «ركيزة» من ركائز الرياضة",
     "https://fitnessvolt.com/2026-musclecontest-austria-pro-results/": "نتائج ماسل كونتست النمسا برو 2026: توميسلاف سترمتسكي يفوز بالكلاسيك فيزيك",
-    "https://www.muscleandfitness.com/flexonline/flex-news/hadi-and-samson-will-add-to-nick-walkers-challenge-for-a-second-arnold-win/": "هادي وسامسون يزيدان صعوبة مهمة نيك ووكر في سعيه للقب أرنولد كلاسيك الثاني"
+    "https://www.muscleandfitness.com/flexonline/flex-news/hadi-and-samson-will-add-to-nick-walkers-challenge-for-a-second-arnold-win/": "هادي وسامسون يزيدان صعوبة مهمة نيك ووكر في سعيه للقب أرنولد كلاسيك الثاني",
+    "https://www.muscleandfitness.com/athletes-celebrities/news/arnold-schwarzenegger-blasts-trenbolone-trend-in-wake-up-call-to-young-lifters/": "أرنولد شوارزنيجر يهاجم موجة الترينبولون في رسالة تحذير للرياضيين الشباب"
   }
 }
