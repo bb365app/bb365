@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T23:33:25Z",
+ "updated": "2026-12-15T01:46:06Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -1427,7 +1427,138 @@
   "India Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-india-pro/",
    "start": "2026-12-18",
-   "divs": {},
+   "divs": {
+    "classic": [
+     [
+      "Farhang Abbasian Manigh",
+      "Iran"
+     ],
+     [
+      "Vahid Badpei",
+      "Iran"
+     ],
+     [
+      "Dylan Dawson",
+      "South Africa"
+     ],
+     [
+      "Rajat Goel",
+      "India"
+     ],
+     [
+      "Mohammed Ibrahim",
+      "India"
+     ],
+     [
+      "Mohammed Mobin",
+      "India"
+     ],
+     [
+      "Majid Mosharrafi",
+      "Iran"
+     ],
+     [
+      "Niclas Pitkanen",
+      "Finland"
+     ],
+     [
+      "Piyush Raj",
+      "India"
+     ],
+     [
+      "Mohammad Salar Ravanshad",
+      "Iran"
+     ],
+     [
+      "Aleksandr Shmidt",
+      "Russia"
+     ],
+     [
+      "Ashath Sulaiman",
+      "India"
+     ],
+     [
+      "Petr Tolstikov",
+      "Russia"
+     ]
+    ],
+    "physique": [
+     [
+      "Tuwalah Aedh",
+      "Saudi Arabia"
+     ],
+     [
+      "Amit Agre",
+      "India"
+     ],
+     [
+      "Qaisar Alasi",
+      "Bahrain"
+     ],
+     [
+      "Omar Almershad",
+      "Kuwait"
+     ],
+     [
+      "Bader Alsabri",
+      "Kuwait"
+     ],
+     [
+      "Nishant Bansal",
+      "India"
+     ],
+     [
+      "Krishnapratap Chauhan",
+      "India"
+     ],
+     [
+      "Surojit Dey",
+      "India"
+     ],
+     [
+      "Anik Ghosh",
+      "India"
+     ],
+     [
+      "Gowtham Gowthu",
+      "India"
+     ],
+     [
+      "Vardhan Malhotra",
+      "India"
+     ],
+     [
+      "Maged Mansour",
+      "Egypt"
+     ],
+     [
+      "Deepak Nanda",
+      "India"
+     ],
+     [
+      "Manoj Patil",
+      "India"
+     ],
+     [
+      "Elhaam Shaikh",
+      "India"
+     ],
+     [
+      "Ashwini Sirohi",
+      "India"
+     ],
+     [
+      "Afsal Ukkayil Asharaf",
+      "India"
+     ]
+    ],
+    "wheelchair": [
+     [
+      "Ravinder Singh",
+      "India"
+     ]
+    ]
+   },
    "results": {}
   }
  }
