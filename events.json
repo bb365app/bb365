@@ -208,6 +208,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbarnoldclassicbrazil202720270423",
+   "name": "Arnold Classic Brazil 2027",
+   "date": "Apr 23–25, 2027",
+   "place": "Sao Paulo, Brazil",
+   "start": "2027-04-23",
+   "end": "2027-04-25",
+   "divs": [
+    "wheelchair"
+   ],
+   "shows": [
+    "Arnold Classic Brazil 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbemeraldcupmasterspro202720270423",
    "name": "Emerald Cup Masters Pro 2027",
    "date": "Apr 23, 2027",
@@ -597,7 +612,8 @@
     "open",
     "212",
     "classic",
-    "physique"
+    "physique",
+    "wheelchair"
    ],
    "shows": [
     "EMPRO Spain Pro 2027",
@@ -1802,8 +1818,8 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbmusclecontestliucianacruzjuizdeforapro202720271113",
-   "name": "Musclecontest Liuciana Cruz Juiz De Fora Pro 2027",
+   "id": "ifbbmusclecontestlucianocruzjuizdeforapro202720271113",
+   "name": "Musclecontest Luciano Cruz Juiz De Fora Pro 2027",
    "date": "Nov 13, 2027",
    "place": "Juiz de Fora, Brazil",
    "start": "2027-11-13",
@@ -1812,7 +1828,7 @@
     "physique"
    ],
    "shows": [
-    "Musclecontest Liuciana Cruz Juiz De Fora Pro 2027"
+    "Musclecontest Luciano Cruz Juiz De Fora Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -1943,7 +1959,8 @@
    "start": "2027-12-04",
    "end": "2027-12-05",
    "divs": [
-    "physique"
+    "physique",
+    "wheelchair"
    ],
    "shows": [
     "African Pro 2027"
@@ -2028,5 +2045,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-15T21:18:47Z"
+ "updated": "2026-12-15T23:24:58Z"
 }
