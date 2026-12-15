@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:49:59Z",
+ "updated": "2026-12-15T15:45:36Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -1155,7 +1155,85 @@
      ]
     ]
    },
-   "results": {}
+   "results": {
+    "physique": [
+     [
+      1,
+      "Vitor Chaves",
+      "Brazil"
+     ],
+     [
+      2,
+      "Francisco Martinez",
+      "Paraguay"
+     ],
+     [
+      3,
+      "Rafael Oliveira",
+      "Brazil"
+     ],
+     [
+      4,
+      "Thiago Tavares",
+      "Brazil"
+     ],
+     [
+      5,
+      "Sergio Alejando Fernandez",
+      "Argentina"
+     ],
+     [
+      6,
+      "William Aguiar Amorim",
+      "Brazil"
+     ],
+     [
+      7,
+      "Edward Alonso Guillen Alva",
+      "Peru"
+     ],
+     [
+      8,
+      "Manuel Ignacio Bautista",
+      "Argentina"
+     ],
+     [
+      9,
+      "Leandro Pereira",
+      "Chile"
+     ],
+     [
+      10,
+      "Nichollas Joselli",
+      "Argentina"
+     ],
+     [
+      11,
+      "Islan Pires",
+      "Brazil"
+     ],
+     [
+      12,
+      "Lucas Marcelo Capece",
+      "Argentina"
+     ],
+     [
+      13,
+      "Brian Zarate",
+      "Argentina"
+     ],
+     [
+      14,
+      "Bruno Fialho",
+      "Argentina"
+     ],
+     [
+      15,
+      "Daniel Trajano",
+      "Argentina"
+     ]
+    ]
+   }
   },
   "Huanji China Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-huanji-china-pro-7/",
