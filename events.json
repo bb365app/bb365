@@ -941,6 +941,22 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel. Masters classes only."
   },
   {
+   "id": "ifbbvancouverpro202720270724",
+   "name": "Vancouver Pro 2027",
+   "date": "Jul 24–25, 2027",
+   "place": "Vancouver, BC, Canada",
+   "start": "2027-07-24",
+   "end": "2027-07-25",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Vancouver Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbcolombiapro202720270725",
    "name": "Colombia Pro 2027 (Colombia)",
    "date": "Jul 25–26, 2027",
@@ -973,22 +989,6 @@
     "Huanji China Hangzhou Natural Pro 2027"
    ],
    "about": "3 IFBB Pro League shows in Hangzhou, China on the same dates: Huanji China Hangzhou Pro 2027, Huanji China Hangzhou Naturalpro 2027 and Huanji China Hangzhou Natural Pro 2027."
-  },
-  {
-   "id": "ifbbvancouverpro202720270725",
-   "name": "Vancouver Pro 2027",
-   "date": "Jul 25, 2027",
-   "place": "Vancouver, BC, Canada",
-   "start": "2027-07-25",
-   "end": "2027-07-25",
-   "divs": [
-    "classic",
-    "physique"
-   ],
-   "shows": [
-    "Vancouver Pro 2027"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
    "id": "ifbbtampapro202720270729",
@@ -2046,5 +2046,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-16T18:50:23Z"
+ "updated": "2026-12-16T19:45:23Z"
 }
