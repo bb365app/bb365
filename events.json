@@ -764,23 +764,22 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbmrbigevolutionportugalpro202720270704",
-   "name": "Mr. Big Evolution Portugal Pro 2027",
+   "id": "ifbbmrbigevoluationportugalpro202720270704",
+   "name": "Mr. Big Evoluation Portugal Pro 2027",
    "date": "Jul 4, 2027",
    "place": "Estoril, Portugal",
    "start": "2027-07-04",
    "end": "2027-07-04",
    "divs": [
     "open",
-    "212",
     "classic",
     "physique"
    ],
    "shows": [
-    "Mr. Big Evolution Portugal Pro 2027",
-    "Mr. Big Evoluation Portugal Pro 2027"
+    "Mr. Big Evoluation Portugal Pro 2027",
+    "Mr. Big Evolution Portugal Pro 2027"
    ],
-   "about": "2 IFBB Pro League shows in Estoril, Portugal on the same dates: Mr. Big Evolution Portugal Pro 2027 and Mr. Big Evoluation Portugal Pro 2027."
+   "about": "2 IFBB Pro League shows in Estoril, Portugal on the same dates: Mr. Big Evoluation Portugal Pro 2027 and Mr. Big Evolution Portugal Pro 2027."
   },
   {
    "id": "ifbbphilippinesnaturalpro202720270704",
@@ -2046,5 +2045,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-16T15:46:40Z"
+ "updated": "2026-12-16T16:47:47Z"
 }
