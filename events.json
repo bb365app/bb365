@@ -506,22 +506,20 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbmonsterzympro202720270612",
-   "name": "Monsterzym Pro 2027",
+   "id": "ifbbmonsterzymnaturalpro202720270612",
+   "name": "Monsterzym Natural Pro 2027",
    "date": "Jun 12, 2027",
-   "place": "South Korea",
+   "place": "Paradise City, South Korea",
    "start": "2027-06-12",
    "end": "2027-06-12",
    "divs": [
-    "212",
     "classic",
     "physique"
    ],
    "shows": [
-    "Monsterzym Pro 2027",
     "Monsterzym Natural Pro 2027"
    ],
-   "about": "2 IFBB Pro League shows in South Korea on the same dates: Monsterzym Pro 2027 and Monsterzym Natural Pro 2027."
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
    "id": "ifbboklahomapro202720270612",
@@ -553,6 +551,23 @@
    ],
    "shows": [
     "Toronto Pro Supershow 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbmonsterzympro202720270613",
+   "name": "Monsterzym Pro 2027",
+   "date": "Jun 13, 2027",
+   "place": "Paradise City, South Korea",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "divs": [
+    "212",
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Monsterzym Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -941,22 +956,6 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel. Masters classes only."
   },
   {
-   "id": "ifbbvancouverpro202720270724",
-   "name": "Vancouver Pro 2027",
-   "date": "Jul 24–25, 2027",
-   "place": "Vancouver, BC, Canada",
-   "start": "2027-07-24",
-   "end": "2027-07-25",
-   "divs": [
-    "classic",
-    "physique"
-   ],
-   "shows": [
-    "Vancouver Pro 2027"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
    "id": "ifbbcolombiapro202720270725",
    "name": "Colombia Pro 2027 (Colombia)",
    "date": "Jul 25–26, 2027",
@@ -989,6 +988,22 @@
     "Huanji China Hangzhou Natural Pro 2027"
    ],
    "about": "3 IFBB Pro League shows in Hangzhou, China on the same dates: Huanji China Hangzhou Pro 2027, Huanji China Hangzhou Naturalpro 2027 and Huanji China Hangzhou Natural Pro 2027."
+  },
+  {
+   "id": "ifbbvancouverpro202720270725",
+   "name": "Vancouver Pro 2027",
+   "date": "Jul 25, 2027",
+   "place": "Vancouver, BC, Canada",
+   "start": "2027-07-25",
+   "end": "2027-07-25",
+   "divs": [
+    "classic",
+    "physique"
+   ],
+   "shows": [
+    "Vancouver Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
    "id": "ifbbtampapro202720270729",
@@ -2014,10 +2029,10 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbhuanjichinapro202720271212",
-   "name": "Huanji China Pro 2027",
+   "id": "ifbbhuanjichinananjingpro202720271212",
+   "name": "Huanji China Nanjing Pro 2027",
    "date": "Dec 12, 2027",
-   "place": "China",
+   "place": "Nanjing, China",
    "start": "2027-12-12",
    "end": "2027-12-12",
    "divs": [
@@ -2025,7 +2040,7 @@
     "physique"
    ],
    "shows": [
-    "Huanji China Pro 2027"
+    "Huanji China Nanjing Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -2046,5 +2061,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-16T19:45:23Z"
+ "updated": "2026-12-16T21:45:23Z"
 }
