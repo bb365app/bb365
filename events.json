@@ -99,6 +99,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbtaiwanpro202720270328",
+   "name": "Taiwan Pro 2027",
+   "date": "Mar 28, 2027",
+   "place": "Kaohsiung, Taiwan",
+   "start": "2027-03-28",
+   "end": "2027-03-28",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Taiwan Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbtricitypro202720270403",
    "name": "Tri-city Pro 2027",
    "date": "Apr 3, 2027",
@@ -1024,6 +1039,22 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbtaiwanpro202720270801",
+   "name": "Taiwan Pro 2027 (Kaohsiung)",
+   "date": "Aug 1, 2027",
+   "place": "Kaohsiung, Taiwan",
+   "start": "2027-08-01",
+   "end": "2027-08-01",
+   "divs": [
+    "212",
+    "physique"
+   ],
+   "shows": [
+    "Taiwan Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbblendamurrayatlantapro202720270807",
    "name": "Lenda Murray Atlanta Pro 2027",
    "date": "Aug 7, 2027",
@@ -1705,6 +1736,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbzenixjapanpro202720271030",
+   "name": "Zenix Japan Pro 2027",
+   "date": "Oct 30, 2027",
+   "place": "Tokyo, Japan",
+   "start": "2027-10-30",
+   "end": "2027-10-30",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Zenix Japan Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbagpkoreanaturalpro202720271031",
    "name": "AGP Korea Natural Pro 2027 (Gyeonggi)",
    "date": "Oct 31, 2027",
@@ -1984,13 +2030,14 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbtaiwanpro202720271206",
-   "name": "Taiwan Pro 2027",
-   "date": "Dec 6, 2027",
+   "id": "ifbbtaiwanpro202720271205",
+   "name": "Taiwan Pro 2027 (Kaohsiung)",
+   "date": "Dec 5, 2027",
    "place": "Kaohsiung, Taiwan",
-   "start": "2027-12-06",
-   "end": "2027-12-06",
+   "start": "2027-12-05",
+   "end": "2027-12-05",
    "divs": [
+    "classic",
     "physique"
    ],
    "shows": [
@@ -2061,5 +2108,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-16T21:45:23Z"
+ "updated": "2026-12-17T12:56:36Z"
 }
