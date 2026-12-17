@@ -1,6 +1,6 @@
 {
  "source": "https://www.ifbbpro.com/schedule/",
- "pageUpdated": "December 15, 2026",
+ "pageUpdated": "December 17, 2026",
  "events": [
   {
    "id": "ifbbindiapro202620261218",
@@ -685,6 +685,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbstpetepro202720270625",
+   "name": "St. Pete Pro 2027",
+   "date": "Jun 25–26, 2027",
+   "place": "St, Petersburg, FL, USA",
+   "start": "2027-06-25",
+   "end": "2027-06-26",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "St. Pete Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbflexweekenditalypro202720270626",
    "name": "Flex Weekend Italy Pro 2027",
    "date": "Jun 26–27, 2027",
@@ -728,21 +743,6 @@
    ],
    "shows": [
     "Oregon Natural Pro 2027"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
-   "id": "ifbbstpetepro202720270626",
-   "name": "St. Pete Pro 2027",
-   "date": "Jun 26, 2027",
-   "place": "St, Petersburg, FL, USA",
-   "start": "2027-06-26",
-   "end": "2027-06-26",
-   "divs": [
-    "physique"
-   ],
-   "shows": [
-    "St. Pete Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -816,7 +816,7 @@
    "id": "ifbbphilippinesnaturalpro202720270704",
    "name": "Philippines Natural Pro 2027",
    "date": "Jul 4, 2027",
-   "place": "Philippines",
+   "place": "Manila, Philippines",
    "start": "2027-07-04",
    "end": "2027-07-04",
    "divs": [
@@ -1471,6 +1471,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbaceofstagepro202720271002",
+   "name": "Ace Of Stage Pro 2027",
+   "date": "Oct 2, 2027",
+   "place": "Las Vegas, NV, USA",
+   "start": "2027-10-02",
+   "end": "2027-10-02",
+   "divs": [
+    "physique"
+   ],
+   "shows": [
+    "Ace Of Stage Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbbalkangrandprixpro202720271002",
    "name": "Balkan Grand Prix Pro 2027",
    "date": "Oct 2–3, 2027",
@@ -1497,6 +1512,21 @@
    ],
    "shows": [
     "Southern Muscle Showdown Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbmonsterzympro202720271009",
+   "name": "Monsterzym Pro 2027 (Seoul)",
+   "date": "Oct 9, 2027",
+   "place": "Seoul, South Korea",
+   "start": "2027-10-09",
+   "end": "2027-10-09",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Monsterzym Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -1592,6 +1622,21 @@
    ],
    "shows": [
     "EVLS Prague Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbbmonsterzympro202720271023",
+   "name": "Monsterzym Pro 2027 (Seoul)",
+   "date": "Oct 23, 2027",
+   "place": "Seoul, South Korea",
+   "start": "2027-10-23",
+   "end": "2027-10-23",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Monsterzym Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -2108,5 +2153,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-17T12:56:36Z"
+ "updated": "2026-12-17T16:49:03Z"
 }

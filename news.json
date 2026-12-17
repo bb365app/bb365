@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-17T12:56:34Z",
+ "updated": "2026-12-17T16:49:00Z",
  "items": [
+  {
+   "t": "2027 Mr. Olympia Announces Official Date and Location",
+   "url": "https://fitnessvolt.com/2027-mr-olympia-announces-official-date-and-location/",
+   "src": "Fitness Volt",
+   "date": "Dec 17, 2026",
+   "ts": 1797523434,
+   "ic": "trophy",
+   "kind": "news"
+  },
   {
    "t": "Nick Walker Shares One Easy Fix to Help Make Greater Hamstring Gains",
    "url": "https://www.muscleandfitness.com/flexonline/flex-news/nick-walker-shares-one-easy-fix-to-help-make-greater-hamstring-gains/",
@@ -8,6 +17,15 @@
    "date": "Dec 17, 2026",
    "ts": 1797508106,
    "ic": "news",
+   "kind": "news"
+  },
+  {
+   "t": "Brazilian Wheelchair IFBB Pro Gorila Albino (Josué Fabiano) Dies at 28 After Stroke",
+   "url": "https://fitnessvolt.com/gorila-albino-josue-fabiano-dies/",
+   "src": "Fitness Volt",
+   "date": "Dec 17, 2026",
+   "ts": 1797484650,
+   "ic": "trophy",
    "kind": "news"
   },
   {
@@ -47,24 +65,6 @@
    "kind": "news"
   },
   {
-   "t": "Niall Darwen Shares Push Day Mobility Routine 13 Weeks Out from the 2027 Arnold Classic UK",
-   "url": "https://fitnessvolt.com/niall-darwen-push-day-mobility-routine-2027-arnold-classic/",
-   "src": "Fitness Volt",
-   "date": "Dec 15, 2026",
-   "ts": 1797357538,
-   "ic": "news",
-   "kind": "news"
-  },
-  {
-   "t": "Steve Weinberger Breaks Down the Right Way to Practice Posing",
-   "url": "https://fitnessvolt.com/steve-weinberger-breaks-down-posing/",
-   "src": "Fitness Volt",
-   "date": "Dec 15, 2026",
-   "ts": 1797350343,
-   "ic": "news",
-   "kind": "news"
-  },
-  {
    "t": "Arnold Schwarzenegger Blasts Trenbolone Trend in Wake-Up Call to Young Lifters",
    "url": "https://www.muscleandfitness.com/athletes-celebrities/news/arnold-schwarzenegger-blasts-trenbolone-trend-in-wake-up-call-to-young-lifters/",
    "src": "Muscle & Fitness",
@@ -72,15 +72,6 @@
    "ts": 1797331772,
    "ic": "dumbbell",
    "kind": "drama"
-  },
-  {
-   "t": "Samson Dauda Builds Massive Quads With Heavy-Duty Workout 13 Weeks Out from the 2027 Arnold Classic",
-   "url": "https://fitnessvolt.com/samson-dauda-massive-quad-workout-2027-arnold-classic/",
-   "src": "Fitness Volt",
-   "date": "Dec 14, 2026",
-   "ts": 1797278651,
-   "ic": "dumbbell",
-   "kind": "news"
   },
   {
    "t": "Hadi and Samson will Add to Nick Walker’s Challenge for a Second Arnold Win",
