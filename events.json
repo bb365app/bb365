@@ -414,6 +414,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbpolandpro202720270522",
+   "name": "Poland Pro 2027",
+   "date": "May 22–23, 2027",
+   "place": "Warsaw, Poland",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Poland Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbstlouispro202720270522",
    "name": "St. Louis Pro 2027",
    "date": "May 22, 2027",
@@ -1739,21 +1754,6 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbeverestmusclestarspro202720271030",
-   "name": "Everest Muscle Stars Pro 2027",
-   "date": "Oct 30–31, 2027",
-   "place": "Warsaw, Poland",
-   "start": "2027-10-30",
-   "end": "2027-10-31",
-   "divs": [
-    "physique"
-   ],
-   "shows": [
-    "Everest Muscle Stars Pro 2027"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
    "id": "ifbbglobalclassicguangzhoupro202720271030",
    "name": "Global Classic Guangzhou Pro 2027",
    "date": "Oct 30–31, 2027",
@@ -2157,5 +2157,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-18T11:46:11Z"
+ "updated": "2026-12-18T14:52:59Z"
 }
