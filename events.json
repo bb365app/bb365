@@ -69,24 +69,6 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
-   "id": "ifbbarnoldclassicuk202720270319",
-   "name": "Arnold Classic UK 2027",
-   "date": "Mar 19–21, 2027",
-   "place": "Birmingham, UK",
-   "start": "2027-03-19",
-   "end": "2027-03-21",
-   "divs": [
-    "open",
-    "classic",
-    "physique",
-    "wheelchair"
-   ],
-   "shows": [
-    "Arnold Classic UK 2027"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
    "id": "ifbbutahcuppro202720270320",
    "name": "Utah Cup Pro 2027",
    "date": "Mar 20, 2027",
@@ -1075,13 +1057,27 @@
   {
    "id": "ifbblendamurrayatlantapro202720270807",
    "name": "Lenda Murray Atlanta Pro 2027",
-   "date": "Aug 7–8, 2027",
+   "date": "Aug 7, 2027",
    "place": "Atlanta, GA, USA",
    "start": "2027-08-07",
-   "end": "2027-08-08",
+   "end": "2027-08-07",
    "divs": [
     "open",
-    "212",
+    "212"
+   ],
+   "shows": [
+    "Lenda Murray Atlanta Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
+   "id": "ifbblendamurrayatlantapro202720270809",
+   "name": "Lenda Murray Atlanta Pro 2027 (Atlanta)",
+   "date": "Aug 9, 2027",
+   "place": "Atlanta, GA, USA",
+   "start": "2027-08-09",
+   "end": "2027-08-09",
+   "divs": [
     "classic",
     "physique"
    ],
@@ -2157,5 +2153,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-18T01:57:08Z"
+ "updated": "2026-12-18T02:51:59Z"
 }
