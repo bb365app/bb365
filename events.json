@@ -369,6 +369,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbeverestmusclegamespro202720270522",
+   "name": "Everest Muscle Games Pro 2027",
+   "date": "May 22–23, 2027",
+   "place": "Warsaw, Poland",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "divs": [
+    "classic"
+   ],
+   "shows": [
+    "Everest Muscle Games Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
+  },
+  {
    "id": "ifbbmiamipro202720270522",
    "name": "Miami Pro 2027",
    "date": "May 22, 2027",
@@ -410,21 +425,6 @@
    ],
    "shows": [
     "Optimum Classic Pro 2027"
-   ],
-   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
-  },
-  {
-   "id": "ifbbpolandpro202720270522",
-   "name": "Poland Pro 2027",
-   "date": "May 22–23, 2027",
-   "place": "Warsaw, Poland",
-   "start": "2027-05-22",
-   "end": "2027-05-23",
-   "divs": [
-    "classic"
-   ],
-   "shows": [
-    "Poland Pro 2027"
    ],
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
@@ -1447,7 +1447,7 @@
    "id": "ifbbagpkoreapro202720270919",
    "name": "AGP Korea Pro 2027",
    "date": "Sep 19, 2027",
-   "place": "Gyeonggi, South Korea",
+   "place": "Paju City, South Korea",
    "start": "2027-09-19",
    "end": "2027-09-19",
    "divs": [
@@ -1566,6 +1566,21 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   },
   {
+   "id": "ifbbatlanticcoastpro202720271015",
+   "name": "Atlantic Coast Pro 2027",
+   "date": "Oct 15–16, 2027",
+   "place": "Fort Lauderdale, FL, USA",
+   "start": "2027-10-15",
+   "end": "2027-10-16",
+   "divs": [
+    "212"
+   ],
+   "shows": [
+    "Atlantic Coast Pro 2027"
+   ],
+   "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel. Masters classes only."
+  },
+  {
    "id": "ifbbhurricanepro202720271015",
    "name": "Hurricane Pro 2027",
    "date": "Oct 15–16, 2027",
@@ -1573,6 +1588,7 @@
    "start": "2027-10-15",
    "end": "2027-10-16",
    "divs": [
+    "212",
     "classic",
     "physique"
    ],
@@ -1615,7 +1631,7 @@
    "id": "ifbbagpkoreanaturalpro202720271017",
    "name": "AGP Korea Natural Pro 2027",
    "date": "Oct 17, 2027",
-   "place": "Gyeonggi, South Korea",
+   "place": "Paju City, South Korea",
    "start": "2027-10-17",
    "end": "2027-10-17",
    "divs": [
@@ -1801,9 +1817,9 @@
   },
   {
    "id": "ifbbagpkoreanaturalpro202720271031",
-   "name": "AGP Korea Natural Pro 2027 (Gyeonggi)",
+   "name": "AGP Korea Natural Pro 2027 (Paju City)",
    "date": "Oct 31, 2027",
-   "place": "Gyeonggi, South Korea",
+   "place": "Paju City, South Korea",
    "start": "2027-10-31",
    "end": "2027-10-31",
    "divs": [
@@ -1884,7 +1900,7 @@
    "id": "ifbbphilippinespro202720271107",
    "name": "Philippines Pro 2027",
    "date": "Nov 7, 2027",
-   "place": "Philippines",
+   "place": "Manila, Philippines",
    "start": "2027-11-07",
    "end": "2027-11-07",
    "divs": [
@@ -1961,7 +1977,7 @@
   },
   {
    "id": "ifbbatlanticcoastpro202720271120",
-   "name": "Atlantic Coast Pro 2027",
+   "name": "Atlantic Coast Pro 2027 (Fort Lauderdale)",
    "date": "Nov 20–21, 2027",
    "place": "Fort Lauderdale, FL, USA",
    "start": "2027-11-20",
@@ -2157,5 +2173,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-18T14:52:59Z"
+ "updated": "2026-12-18T18:52:40Z"
 }
