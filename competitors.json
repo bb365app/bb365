@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:03:33Z",
+ "updated": "2026-12-18T08:09:44Z",
  "source": "IFBB Pro League",
  "events": {
   "Taiwan Pro 2026": {
@@ -1638,6 +1638,270 @@
     ]
    },
    "results": {}
+  },
+  "Bharat India Pro 2026": {
+   "url": "https://www.ifbbpro.com/competition/2026-bharat-india-pro/",
+   "start": "2026-12-18",
+   "divs": {
+    "classic": [
+     [
+      "Abdullah Alrabiah",
+      "Saudi Arabia"
+     ],
+     [
+      "Mohammed Araf S",
+      "India"
+     ],
+     [
+      "David Bucheli",
+      "Colombia"
+     ],
+     [
+      "Rajat Goel",
+      "India"
+     ],
+     [
+      "Chaeleon Hendricks",
+      "South Africa"
+     ],
+     [
+      "Juri Leinvald",
+      "Estonia"
+     ],
+     [
+      "Chand Mondal",
+      "India"
+     ],
+     [
+      "Youri Kasonga Mukuna",
+      "South Africa"
+     ],
+     [
+      "Deepak Nanda",
+      "India"
+     ],
+     [
+      "Sajad Niknampour",
+      "Iran"
+     ],
+     [
+      "Levon Poghosyan",
+      "Armenia"
+     ]
+    ],
+    "physique": [
+     [
+      "Mahmood Al-Maghrabi",
+      "Bahrain"
+     ],
+     [
+      "Ravi Chaudhary",
+      "India"
+     ],
+     [
+      "Surojit Dey",
+      "India"
+     ],
+     [
+      "Anik Ghosh",
+      "India"
+     ],
+     [
+      "Aliaksei Glushak",
+      "Belarus"
+     ],
+     [
+      "Rany Issa",
+      "Lebanon"
+     ],
+     [
+      "Shubham Kandu",
+      "India"
+     ],
+     [
+      "Imran Khan",
+      "India"
+     ],
+     [
+      "Dilip Kumar N H",
+      "India"
+     ],
+     [
+      "Rambabu Nowdasari",
+      "India"
+     ],
+     [
+      "Manoj Patil",
+      "India"
+     ],
+     [
+      "Ravi Pawar",
+      "India"
+     ],
+     [
+      "Ramy Roshdy",
+      "Egypt"
+     ],
+     [
+      "Azad Selivanay",
+      "Iraq"
+     ],
+     [
+      "Harvinder Singh",
+      "India"
+     ],
+     [
+      "Ashwini Sirohi",
+      "India"
+     ]
+    ]
+   },
+   "results": {
+    "classic": [
+     [
+      1,
+      "Deepak Nanda",
+      "India"
+     ],
+     [
+      2,
+      "Abdullah Alrabiah",
+      "Saudi Arabia"
+     ],
+     [
+      3,
+      "Ashath Sulaiman",
+      "India"
+     ],
+     [
+      4,
+      "Juri Leinvald",
+      "Estonia"
+     ],
+     [
+      5,
+      "Mohammed Araf S",
+      "India"
+     ],
+     [
+      6,
+      "Levon Poghosyan",
+      "Armenia"
+     ],
+     [
+      7,
+      "Chaeleon Hendricks",
+      "South Africa"
+     ],
+     [
+      8,
+      "David Bucheli",
+      "Colombia"
+     ],
+     [
+      9,
+      "Mohan Mishra",
+      "India"
+     ],
+     [
+      10,
+      "Youri Kasonga Mukuna",
+      "South Africa"
+     ],
+     [
+      11,
+      "Chand Mondal",
+      "India"
+     ],
+     [
+      12,
+      "Sajad Niknampour",
+      "Iran"
+     ],
+     [
+      13,
+      "Rajat Goel",
+      "India"
+     ]
+    ],
+    "physique": [
+     [
+      1,
+      "Manoj Patil",
+      "India"
+     ],
+     [
+      2,
+      "Anik Ghosh",
+      "India"
+     ],
+     [
+      3,
+      "Rambabu Nowdasari",
+      "India"
+     ],
+     [
+      4,
+      "Ravi Pawar",
+      "India"
+     ],
+     [
+      5,
+      "Surojit Dey",
+      "India"
+     ],
+     [
+      6,
+      "Aliaksei Glushak",
+      "Belarus"
+     ],
+     [
+      7,
+      "Ritik Choudhary",
+      "India"
+     ],
+     [
+      8,
+      "Ravi Chaudhary",
+      "India"
+     ],
+     [
+      9,
+      "Elhaam Shaikh",
+      "India"
+     ],
+     [
+      10,
+      "Imran Khan",
+      "India"
+     ],
+     [
+      11,
+      "Shubham Kandu",
+      "India"
+     ],
+     [
+      12,
+      "Ashwini Sirohi",
+      "India"
+     ],
+     [
+      13,
+      "Harvinder Singh",
+      "India"
+     ],
+     [
+      14,
+      "Rany Issa",
+      "Lebanon"
+     ],
+     [
+      15,
+      "Dilip Kumar N H",
+      "India"
+     ]
+    ]
+   }
   }
  }
 }
