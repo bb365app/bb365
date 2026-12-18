@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-17T19:44:55Z",
+ "updated": "2026-12-18T13:57:44Z",
  "items": [
+  {
+   "t": "2027 Olympia Returns to Las Vegas as Dates and Location Officially Announced",
+   "url": "https://www.muscleandfitness.com/flexonline/flex-news/2027-olympia-returns-to-las-vegas-as-dates-and-location-officially-announced/",
+   "src": "Muscle & Fitness",
+   "date": "Dec 18, 2026",
+   "ts": 1797599054,
+   "ic": "trophy",
+   "kind": "news"
+  },
   {
    "t": "2027 Arnold Classic UK Announces Official Bodybuilding Lineups",
    "url": "https://fitnessvolt.com/2027-arnold-classic-uk-bodybuilding-lineups/",
@@ -90,24 +99,6 @@
    "ts": 1796922566,
    "ic": "news",
    "kind": "news"
-  },
-  {
-   "t": "Arnold Schwarzenegger Says ‘Man With a Bag’ Co-star Alan Ritchson Could Have Beaten Him at Mr. Olympia",
-   "url": "https://www.muscleandfitness.com/athletes-celebrities/news/arnold-schwarzenegger-says-man-with-a-bag-co-star-alan-ritchson-could-have-beaten-him-at-mr-olympia/",
-   "src": "Muscle & Fitness",
-   "date": "Dec 7, 2026",
-   "ts": 1796663213,
-   "ic": "trophy",
-   "kind": "news"
-  },
-  {
-   "t": "Even After His Bigman Weekend Win, Blessing Awodibu Advised to Skip the Arnold",
-   "url": "https://www.muscleandfitness.com/flexonline/flex-news/even-after-his-bigman-weekend-win-blessing-awodibu-advised-to-skip-the-arnold/",
-   "src": "Muscle & Fitness",
-   "date": "Dec 7, 2026",
-   "ts": 1796662851,
-   "ic": "trophy",
-   "kind": "result"
   }
  ]
 }
