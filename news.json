@@ -1,12 +1,30 @@
 {
- "updated": "2026-12-18T13:57:44Z",
+ "updated": "2026-12-18T17:41:59Z",
  "items": [
+  {
+   "t": "Coach Hany Rambod Reveals His Top 3 Exercises for 3D Shoulders",
+   "url": "https://fitnessvolt.com/hany-rambod-top-exercises-for-3d-shoulders/",
+   "src": "Fitness Volt",
+   "date": "Dec 18, 2026",
+   "ts": 1797611221,
+   "ic": "dumbbell",
+   "kind": "news"
+  },
   {
    "t": "2027 Olympia Returns to Las Vegas as Dates and Location Officially Announced",
    "url": "https://www.muscleandfitness.com/flexonline/flex-news/2027-olympia-returns-to-las-vegas-as-dates-and-location-officially-announced/",
    "src": "Muscle & Fitness",
    "date": "Dec 18, 2026",
    "ts": 1797599054,
+   "ic": "trophy",
+   "kind": "news"
+  },
+  {
+   "t": "IFBB Pro League Releases Official Schedule for 2027",
+   "url": "https://fitnessvolt.com/ifbb-pro-league-2027-schedule/",
+   "src": "Fitness Volt",
+   "date": "Dec 17, 2026",
+   "ts": 1797547913,
    "ic": "trophy",
    "kind": "news"
   },
