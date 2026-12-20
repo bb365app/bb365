@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:43:46Z",
+ "updated": "2026-12-20T20:59:01Z",
  "source": "IFBB Pro League",
  "events": {
   "Austria Pro 2026": {
@@ -712,7 +712,204 @@
      ]
     ]
    },
-   "results": {}
+   "results": {
+    "classic": [
+     [
+      1,
+      "Vahid Badpei",
+      "Iran"
+     ],
+     [
+      2,
+      "Dylan Dawson",
+      "South Africa"
+     ],
+     [
+      3,
+      "Mohammad Salar Ravanshad",
+      "Iran"
+     ],
+     [
+      4,
+      "Majid Mosharrafi",
+      "Iran"
+     ],
+     [
+      5,
+      "Farhang Abbasian Manigh",
+      "Iran"
+     ],
+     [
+      6,
+      "Deepak Nanda",
+      "India"
+     ],
+     [
+      7,
+      "Ashath Sulaiman",
+      "India"
+     ],
+     [
+      8,
+      "Niclas Pitkanen",
+      "Finland"
+     ],
+     [
+      9,
+      "Mohammed Ibrahim",
+      "India"
+     ],
+     [
+      10,
+      "Farhan Baig",
+      "India"
+     ],
+     [
+      11,
+      "Aleksandr Shmidt",
+      "Russia"
+     ],
+     [
+      12,
+      "Petr Tolstikov",
+      "Russia"
+     ],
+     [
+      13,
+      "Rajat Goel",
+      "India"
+     ],
+     [
+      14,
+      "Biswajit Basak",
+      "India"
+     ],
+     [
+      15,
+      "Roman Ivachshenko",
+      "Kazakhstan"
+     ],
+     [
+      16,
+      "Mohammed Mobin",
+      "India"
+     ],
+     [
+      16,
+      "Piyush Raj",
+      "India"
+     ]
+    ],
+    "physique": [
+     [
+      1,
+      "Anik Ghosh",
+      "India"
+     ],
+     [
+      2,
+      "Vardhan Malhotra",
+      "India"
+     ],
+     [
+      3,
+      "Manoj Patil",
+      "India"
+     ],
+     [
+      4,
+      "Surojit Dey",
+      "India"
+     ],
+     [
+      5,
+      "Maged Mansour",
+      "Egypt"
+     ],
+     [
+      6,
+      "Qaisar Alasi",
+      "Bahrain"
+     ],
+     [
+      7,
+      "Amit Agre",
+      "India"
+     ],
+     [
+      8,
+      "Subhashish Patra",
+      "India"
+     ],
+     [
+      9,
+      "Nishant Bansal",
+      "India"
+     ],
+     [
+      10,
+      "Elhaam Shaikh",
+      "India"
+     ],
+     [
+      11,
+      "Afsal Ukkayil Asharaf",
+      "India"
+     ],
+     [
+      12,
+      "Tuwalah Aedh",
+      "Saudi Arabia"
+     ],
+     [
+      13,
+      "Mohammed Iiyaz",
+      "India"
+     ],
+     [
+      14,
+      "Ashwini Sirohi",
+      "India"
+     ],
+     [
+      15,
+      "Omar Almershad",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Bader Alsabri",
+      "Kuwait"
+     ],
+     [
+      16,
+      "Gowtham Gowthu",
+      "India"
+     ],
+     [
+      16,
+      "Krishnapratap Chauhan",
+      "India"
+     ],
+     [
+      16,
+      "Narendra Singh",
+      "India"
+     ]
+    ],
+    "wheelchair": [
+     [
+      1,
+      "Manpreet Singh",
+      "India"
+     ],
+     [
+      2,
+      "Ravinder Singh",
+      "India"
+     ]
+    ]
+   }
   },
   "Bharat India Pro 2026": {
    "url": "https://www.ifbbpro.com/competition/2026-bharat-india-pro/",
