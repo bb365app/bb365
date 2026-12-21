@@ -1233,42 +1233,65 @@ SCREENS.tools = () => `
 /* ============ Form check: the phone films a set, MediaPipe Pose (vendor/mediapipe, runs on the phone; the video never leaves it)
    finds the joints, then we count reps and score each one. First exercise: biceps curl, filmed from the side. ============ */
 const FC = { st: "idle", pct: 0, err: "", url: "", res: null, h: "" }; // st: idle | load | run | done | err
-let FC_LM = null, FC_RAF = 0;
+let FC_LM = null, FC_RAF = 0, FC_TS = 0, FC_CPU = false;
 const LL = (en, ar) => (S.lang === "ar" ? ar : en);
 const fcLoad = async () => {
   if (FC_LM) return FC_LM;
   const m = await import(new URL("vendor/mediapipe/vision_bundle.mjs", location.href).href);
   const fs = await m.FilesetResolver.forVisionTasks(new URL("vendor/mediapipe/wasm", location.href).href);
   const opt = (d) => ({ baseOptions: { modelAssetPath: new URL("vendor/mediapipe/pose_landmarker_full.task", location.href).href, delegate: d }, runningMode: "VIDEO", numPoses: 1, minPoseDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
-  try { FC_LM = await m.PoseLandmarker.createFromOptions(fs, opt("GPU")); } catch (e) { FC_LM = await m.PoseLandmarker.createFromOptions(fs, opt("CPU")); }
+  try { if (FC_CPU) throw 0; FC_LM = await m.PoseLandmarker.createFromOptions(fs, opt("GPU")); } catch (e) { FC_LM = await m.PoseLandmarker.createFromOptions(fs, opt("CPU")); }
   return FC_LM; };
 const fcProgress = () => { const b = document.getElementById("fc-bar"), t = document.getElementById("fc-pct"); if (b) b.style.width = FC.pct + "%"; if (t) t.textContent = FC.pct + "%"; };
+// draw one frame of the video into a canvas, turned upright (rot = 0, 90, 180 or 270 degrees clockwise)
+const fcPaint = (g, v, w, h, rot) => { g.save(); g.translate(w / 2, h / 2); g.rotate((rot * Math.PI) / 180);
+  const sw = rot % 180 ? h : w, sh = rot % 180 ? w : h; g.drawImage(v, -sw / 2, -sh / 2, sw, sh); g.restore(); };
+const fcSeek = (v, t) => new Promise((res) => { let done = false; const fin = () => { if (!done) { done = true; clearTimeout(to); v.removeEventListener("seeked", fin); res(); } };
+  const to = setTimeout(fin, 4000); v.addEventListener("seeked", fin); v.currentTime = t; });
 const fcRun = async (file) => {
-  if (FC.url) URL.revokeObjectURL(FC.url);
+  if (FC.url && FC.file !== file) URL.revokeObjectURL(FC.url); FC.file = file;
   Object.assign(FC, { st: "load", pct: 0, err: "", res: null, url: URL.createObjectURL(file) }); render(true);
-  const fail = (en, ar) => { FC.st = "err"; FC.err = LL(en, ar); render(true); };
-  let lm; try { lm = await fcLoad(); } catch (e) { return fail("The analysis could not start on this phone. Check your connection and try again.", "ما قدر التحليل يشتغل على هالتلفون. تأكد من الإنترنت وجرّب مرة ثانية."); }
-  const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
-  v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"; document.body.appendChild(v);
+  const fail = (code, en, ar) => { FC.st = "err"; FC.err = LL(en, ar) + " (" + code + ")"; render(true); };
+  const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto";
+  v.style.cssText = "position:fixed;left:0;bottom:0;width:120px;height:120px;opacity:.01;pointer-events:none;z-index:-1"; document.body.appendChild(v);
+  v.src = FC.url;
+  try { // iPhone Safari only loads after it is asked to play, so ask, then stop
+    const meta = new Promise((res, rej) => { if (v.readyState >= 1) res(); v.addEventListener("loadedmetadata", res, { once: true }); v.addEventListener("error", rej, { once: true }); setTimeout(() => rej(new Error("timeout")), 20000); });
+    v.load(); v.play().then(() => v.pause()).catch(() => {});
+    await meta; v.pause();
+  } catch (e) { v.remove(); return fail(1, "This video could not be opened. Try another, or film a new one in the app.", "ما قدرنا نفتح الفيديو. جرّب واحد ثاني، أو صوّر واحد جديد من التطبيق."); }
+  if (!(v.duration > 1) || !v.videoWidth) { v.remove(); return fail(2, "This video could not be read. Try another.", "ما قدرنا نقرا الفيديو. جرّب واحد ثاني."); }
+  if (v.duration > 120) { v.remove(); return fail(3, "Choose a video under 2 minutes (one set).", "اختار فيديو أقل من دقيقتين (جولة وحدة)."); }
+  let lm; try { lm = await fcLoad(); } catch (e) { v.remove(); return fail(4, "The analysis could not start on this phone. Check your connection and try again.", "ما قدر التحليل يشتغل على هالتلفون. تأكد من الإنترنت وجرّب مرة ثانية."); }
   try {
-    v.src = FC.url; v.load();
-    await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = rej; setTimeout(rej, 15000); });
-    await v.play().catch(() => {}); v.pause();
-    if (!(v.duration > 1)) return fail("This video could not be read. Try another.", "ما قدرنا نقرا الفيديو. جرّب واحد ثاني.");
-    if (v.duration > 120) return fail("Choose a video under 2 minutes (one set).", "اختار فيديو أقل من دقيقتين (جولة وحدة).");
     FC.st = "run"; render(true);
+    const k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), VW = Math.round(v.videoWidth * k), VH = Math.round(v.videoHeight * k);
+    const cv = document.createElement("canvas"), g = cv.getContext("2d", { willReadFrequently: false });
+    const size = (rot) => { cv.width = rot % 180 ? VH : VW; cv.height = rot % 180 ? VW : VH; };
+    // 1) which way is up? try the four turns on a few frames and keep the one where a standing body is found best
+    await lm.setOptions({ runningMode: "IMAGE" });
+    const sc = { 0: 0, 90: 0, 180: 0, 270: 0 };
+    for (const t of [0.2, 0.4, 0.6, 0.8].map((x) => x * v.duration)) { await fcSeek(v, t);
+      for (const rot of [0, 90, 180, 270]) { size(rot); fcPaint(g, v, cv.width, cv.height, rot); const r = lm.detect(cv), p = r && r.landmarks && r.landmarks[0];
+        if (!p) continue; const vis = [11, 12, 13, 14, 15, 16, 23, 24].reduce((s, i) => s + (p[i].visibility || 0), 0) / 8;
+        const up = (p[23].y + p[24].y) / 2 - (p[11].y + p[12].y) / 2; sc[rot] += vis + (up > 0.05 ? 1 : up > 0 ? 0.3 : 0); } }
+    const rot = +Object.keys(sc).sort((a, b) => sc[b] - sc[a])[0];
+    await lm.setOptions({ runningMode: "VIDEO" }); size(rot); FC.pct = 3; fcProgress();
+    // 2) every frame, 15 a second
     const fps = 15, N = Math.floor(v.duration * fps), frames = [];
     for (let i = 0; i < N; i++) {
-      await new Promise((res) => { const t = setTimeout(res, 3000); v.onseeked = () => { clearTimeout(t); res(); }; v.currentTime = Math.min(v.duration - 0.01, i / fps); });
-      const r = lm.detectForVideo(v, Math.round(i * 1000 / fps) + 1);
+      await fcSeek(v, Math.min(v.duration - 0.02, i / fps)); fcPaint(g, v, cv.width, cv.height, rot);
+      const r = lm.detectForVideo(cv, FC_TS + Math.round(i * 1000 / fps) + 1);
       const p = r && r.landmarks && r.landmarks[0];
       frames.push(p ? p.map((q) => [q.x, q.y, q.visibility === undefined ? 1 : q.visibility]) : null);
-      const pct = Math.round(((i + 1) / N) * 100); if (pct !== FC.pct) { FC.pct = pct; fcProgress(); }
+      const pct = 3 + Math.round(((i + 1) / N) * 97); if (pct !== FC.pct) { FC.pct = pct; fcProgress(); }
       if (route()[0] !== "form") { FC.st = "idle"; return; }
     }
-    FC.res = fcAnalyze(frames, fps, v.videoWidth, v.videoHeight, parseFloat(FC.h) || 0);
+    FC_TS += N * 1000 / fps + 1000; // the landmarker needs times that only go up, also on the next video
+    FC.res = Object.assign(fcAnalyze(frames, fps, cv.width, cv.height, parseFloat(FC.h) || 0), { rot, VW: v.videoWidth, VH: v.videoHeight });
     FC.st = "done"; render(true);
-  } catch (e) { fail("This video could not be read. Try another.", "ما قدرنا نقرا الفيديو. جرّب واحد ثاني."); }
+  } catch (e) { if (!FC_CPU) { FC_CPU = true; try { FC_LM && FC_LM.close(); } catch (x) {} FC_LM = null; v.remove(); return fcRun(file); } // some phones can't use the graphics chip: try again without it
+    fail(5, "The analysis stopped on this video. Try another, or film a new one in the app.", "التحليل وقف على هالفيديو. جرّب واحد ثاني، أو صوّر واحد جديد من التطبيق."); }
   finally { v.remove(); }
 };
 const fcAnalyze = (F, fps, W, H, hcm) => {
@@ -1285,7 +1308,8 @@ const fcAnalyze = (F, fps, W, H, hcm) => {
   const smooth = (a, k = 2) => a.map((_, i) => { let s = 0, n = 0; for (let j = Math.max(0, i - k); j <= Math.min(a.length - 1, i + k); j++) if (a[j] !== null) { s += a[j]; n++; } return n ? s / n : null; });
   const seen = raw.filter((x) => x !== null).length;
   if (seen < F.length * 0.5) return { side: left ? "L" : "R", reps: [], angle: [], fps, why: "arm" };
-  const A = smooth(fill(raw)), AR = fill(arm), TR = fill(torso);
+  const unwrap = (a) => { const o = a.slice(); for (let i = 1; i < o.length; i++) { if (o[i] === null || o[i - 1] === null) continue; while (o[i] - o[i - 1] > 180) o[i] -= 360; while (o[i] - o[i - 1] < -180) o[i] += 360; } return o; };
+  const A = smooth(fill(raw)), AR = unwrap(fill(arm)), TR = unwrap(fill(torso));
   const sorted = A.slice().sort((a, b) => a - b), hi = sorted[Math.floor(sorted.length * 0.95)], lo = sorted[Math.floor(sorted.length * 0.05)];
   if (hi - lo < 35) return { side: left ? "L" : "R", reps: [], angle: A, fps, why: "reps" };
   const flexT = lo + 0.35 * (hi - lo), extT = lo + 0.7 * (hi - lo);
@@ -1321,7 +1345,7 @@ const fcChart = (R) => { const A = R.angle, n = A.length; if (n < 2) return ""; 
 const FC_BONES = [[11, 12], [11, 23], [12, 24], [23, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28]];
 /* the moving picture on top of the video: skeleton, elbow angle, rep counter and score, rep list, angle line with a cursor */
 const fcHud = (g, bw, bh, t, R) => {
-  const u = Math.min(bw, bh * 0.75) / 390, ar = S.lang === "ar", GOLD = "#E7C45A", F = (w, px) => `${w} ${Math.round(px * u)}px system-ui,-apple-system,sans-serif`;
+  const wide = bw > bh * 1.05, u = wide ? bh / 330 : Math.min(bw, bh * 0.75) / 390, ar = S.lang === "ar", GOLD = "#E7C45A", F = (w, px) => `${w} ${Math.round(px * u)}px system-ui,-apple-system,sans-serif`;
   g.direction = "ltr"; g.textAlign = "left"; g.textBaseline = "alphabetic";
   const i = Math.min(R.frames.length - 1, Math.max(0, Math.round(t * R.fps))), f = R.frames[i];
   const box = (x, y, w, h, r = 10 * u) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); };
@@ -1368,7 +1392,8 @@ const fcHud = (g, bw, bh, t, R) => {
     g.fillStyle = "#2A2A30"; box(lx0 + 10 * u, yy + 4 * u, lw - 20 * u, 4 * u, 2 * u);
     if (rep) { g.fillStyle = col(v * 4); box(lx0 + 10 * u, yy + 4 * u, (lw - 20 * u) * v / 25, 4 * u, 2 * u); } });
   ly0 += 156 * u;
-  // 3) live joint data
+  // 3) live joint data (not on wide videos: no room)
+  if (!wide) {
   const fr = R.fps, a0 = R.angle[i], vel = i > 0 ? Math.round((R.angle[i] - R.angle[i - 1]) * fr) : 0;
   g.fillStyle = "rgba(9,9,10,.8)"; box(lx0, ly0, lw, 84 * u, 12 * u);
   label(ar ? "بيانات المفصل" : "LIVE JOINT DATA", lx0 + 10 * u, ly0 + 16 * u);
@@ -1376,7 +1401,7 @@ const fcHud = (g, bw, bh, t, R) => {
   cell(lx0 + 10 * u, ly0 + 32 * u, ar ? "الزاوية" : "ANGLE", Math.round(a0) + "°", GOLD);
   cell(lx0 + 64 * u, ly0 + 32 * u, ar ? "°/ث" : "°/S", (vel > 0 ? "+" : "") + vel);
   cell(lx0 + 10 * u, ly0 + 66 * u, ar ? "المدى" : "ROM", rep ? Math.round(rep.rom) + "°" : "—");
-  cell(lx0 + 64 * u, ly0 + 66 * u, ar ? "الكوع" : "DRIFT", rep ? Math.round(rep.drift) + "°" : "—");
+  cell(lx0 + 64 * u, ly0 + 66 * u, ar ? "الكوع" : "DRIFT", rep ? Math.round(rep.drift) + "°" : "—"); }
   // right column: every rep with its score and a small bar
   const rx = bw - 62 * u; let ry = 10 * u;
   g.fillStyle = "rgba(9,9,10,.8)"; box(rx, ry, 52 * u, 20 * u + Math.max(1, Math.min(R.reps.length, 10)) * 30 * u, 12 * u);
@@ -1410,7 +1435,7 @@ const fcDraw = () => { cancelAnimationFrame(FC_RAF); const R = FC.res; if (!R ||
 const fcSave = async () => {
   const R = FC.res; if (!R || FC.saving) return;
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast(LL("This phone can't save the video. Take a screen recording instead.", "هالتلفون ما يقدر يحفظ الفيديو. سوّ تصوير شاشة بداله.")); return; }
-  const k = Math.min(1, 1080 / Math.max(R.W, R.H)), w = Math.round(R.W * k / 2) * 2, h = Math.round(R.H * k / 2) * 2;
+  const BW = R.rot % 180 ? R.VH : R.VW, BH = R.rot % 180 ? R.VW : R.VH, k = Math.min(1, 1080 / Math.max(BW, BH)), w = Math.round(BW * k / 2) * 2, h = Math.round(BH * k / 2) * 2;
   const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
   const v = document.createElement("video"); v.src = FC.url; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", "");
   v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"; document.body.appendChild(v);
@@ -1420,7 +1445,7 @@ const fcSave = async () => {
   FC.saving = true; render(true);
   const stop = new Promise((res) => { rec.onstop = res; });
   await new Promise((res) => { v.onloadeddata = res; v.load(); });
-  let raf = 0; const paint = () => { g.drawImage(v, 0, 0, w, h); fcHud(g, w, h, v.currentTime, R); if (!v.ended) raf = requestAnimationFrame(paint); };
+  let raf = 0; const paint = () => { fcPaint(g, v, w, h, R.rot || 0); fcHud(g, w, h, v.currentTime, R); if (!v.ended) raf = requestAnimationFrame(paint); };
   rec.start(250); await v.play().catch(() => {}); paint();
   await new Promise((res) => { v.onended = res; }); cancelAnimationFrame(raf); paint(); rec.stop(); await stop; v.remove();
   const mime = (rec.mimeType || type || "video/webm").split(";")[0], ext = mime.includes("mp4") ? "mp4" : "webm";
@@ -1442,7 +1467,7 @@ SCREENS.form = () => {
     else { const avg = Math.round(R.reps.reduce((s, r) => s + r.score, 0) / R.reps.length), best = R.reps.reduce((a, b) => (b.score > a.score ? b : a)), worst = R.reps.reduce((a, b) => (b.score < a.score ? b : a));
       const part = (k, v) => `<div style="display:flex;flex-direction:column;gap:4px"><div class="row" style="justify-content:space-between;font-size:12px"><span class="muted">${{ rom: LL("Range of motion", "المدى الحركي"), tempo: LL("Slow lowering", "النزول البطيء"), elbow: LL("Elbow still", "ثبات الكوع"), body: LL("Body still", "ثبات الجسم") }[k]}</span><b class="num">${v}/25</b></div><div class="bar"><i style="width:${v * 4}%;background:${fcColor(v * 4)}"></i></div></div>`;
       const avgPart = (k) => Math.round(R.reps.reduce((s, r) => s + r.parts[k], 0) / R.reps.length);
-      body = `<div class="fcv" style="aspect-ratio:${R.W}/${R.H};width:min(100%, calc(62vh * ${R.W} / ${R.H}));margin:0 auto"><video id="fc-vid" src="${FC.url}" playsinline muted autoplay loop></video><canvas id="fc-cv"></canvas><span class="fcplay" id="fc-play" hidden>${ic("play", 34)}</span></div>
+      body = `<div class="fcv" style="aspect-ratio:${R.W}/${R.H};width:min(100%, calc(62vh * ${R.W} / ${R.H}));margin:0 auto"><video id="fc-vid" src="${FC.url}" playsinline muted autoplay loop style="${R.rot % 180 ? `position:absolute;left:50%;top:50%;width:${(100 * R.H) / R.W}%;height:${(100 * R.W) / R.H}%;` : ""}${R.rot ? `transform:${R.rot % 180 ? "translate(-50%,-50%) " : ""}rotate(${R.rot}deg)` : ""}"></video><canvas id="fc-cv"></canvas><span class="fcplay" id="fc-play" hidden>${ic("play", 34)}</span></div>
       <input type="range" id="fc-seek" class="fcseek" min="0" max="1000" value="0" aria-label="${LL("Position in the video", "مكان الفيديو")}">
       <button class="btn line block" data-act="fcSave"${FC.saving ? " disabled" : ""}>${ic("share", 18)} ${FC.saving ? LL("Saving… keep this page open", "يحفظ… خل الصفحة مفتوحة") : LL("Save the video with the analysis", "احفظ الفيديو مع التحليل")}</button>
       <div class="card" style="padding:16px;display:flex;gap:16px;align-items:center">${fcRing(avg)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><b style="font-size:18px">${LL(R.reps.length + (R.reps.length === 1 ? " rep" : " reps"), "عدد العدّات: " + R.reps.length)}</b><span class="muted" style="font-size:13px">${LL("Biceps curl", "بايسبس كيرل")} · ${R.side === "L" ? LL("left arm", "الذراع اليسار") : LL("right arm", "الذراع اليمين")}</span><span style="font-size:13px;color:#D8D8DE">${LL("Best", "أفضل عدّة")}: ${R.reps.indexOf(best) + 1} · ${LL("Weakest", "أضعف عدّة")}: ${R.reps.indexOf(worst) + 1}</span></div></div>
