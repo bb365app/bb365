@@ -1361,7 +1361,7 @@ const fcAnalyze = (F, fps, W, H, hcm) => {
     const sR = Math.round(25 * cl((rom - 60) / 45) * cl((bottom - 120) / 30)), sT = Math.round(25 * cl((ecc - 0.4) / 0.8)), sE = Math.round(25 * cl((40 - drift) / 28)), sB = Math.round(25 * cl((22 - swing) / 16));
     reps.push({ s, p, e: back, bottom, peak, rom, con, ecc, drift, swing, speed, parts: { rom: sR, tempo: sT, elbow: sE, body: sB }, score: sR + sT + sE + sB });
   }
-  return { W, H, side: left ? "L" : "R", reps, angle: A, fps, approx: !(hcm > 0), why: reps.length ? "" : "reps", frames: F, idx: [S_, E_, W_] };
+  return { W, H, side: left ? "L" : "R", reps, angle: A, fps, approx: !(hcm > 0), why: reps.length ? "" : "reps", frames: F, idx: [S_, E_, W_], hip: H_, arm: AR, torso: TR };
 };
 const FC_TIP = { rom: ["Straighten your arm fully at the bottom and curl all the way up.", "افرد ذراعك كامل تحت، وارفع للآخر."], tempo: ["Lower the weight slower, about 2 seconds.", "نزّل الوزن أبطأ، تقريباً ثانيتين."], elbow: ["Keep your elbow still at your side.", "خل كوعك ثابت جنب جسمك."], body: ["Keep your body still; don't swing the weight.", "ثبّت جسمك، لا تهزّه عشان ترفع."] };
 const fcTip = (r) => { const w = Object.entries(r.parts).sort((a, b) => a[1] - b[1])[0]; return w[1] >= 20 ? LL("Clean rep. Keep it up.", "عدّة نظيفة. كمّل كذا.") : LL(...FC_TIP[w[0]]); };
@@ -1372,6 +1372,16 @@ const fcChart = (R) => { const A = R.angle, n = A.length; if (n < 2) return ""; 
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" role="img" aria-label="${LL("Elbow angle during the set", "زاوية الكوع طول الجولة")}"><path d="${d}" fill="none" stroke="var(--gold)" stroke-width="2" vector-effect="non-scaling-stroke"/>${R.reps.map((r, i) => `<circle cx="${x(r.p)}" cy="${y(r.peak)}" r="3.5" fill="${fcColor(r.score)}"/><text x="${x(r.p)}" y="${y(r.peak) - 7}" fill="#8D8D96" font-size="9" text-anchor="middle">${i + 1}</text>`).join("")}</svg>`; };
 const FC_BONES = [[11, 12], [11, 23], [12, 24], [23, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28]];
 /* the moving picture on top of the video: skeleton, elbow angle, rep counter and score, rep list, angle line with a cursor */
+// the score of the rep being watched, built up frame by frame (elbow and body react at once; the final score appears when the rep ends)
+const fcLive = (R, i) => {
+  const cur = R.reps.findIndex((r) => i >= r.s && i <= r.e); if (cur < 0) return null;
+  const r = R.reps[cur], cl = (x) => Math.max(0, Math.min(1, x)); if (i >= r.e) return { cur, r, parts: r.parts, score: r.score, rom: r.rom, drift: r.drift, swing: r.swing, final: true };
+  let mnA = Infinity, mnR = Infinity, mxR = -Infinity, mnT = Infinity, mxT = -Infinity;
+  for (let k = r.s; k <= i; k++) { mnA = Math.min(mnA, R.angle[k]); mnR = Math.min(mnR, R.arm[k]); mxR = Math.max(mxR, R.arm[k]); mnT = Math.min(mnT, R.torso[k]); mxT = Math.max(mxT, R.torso[k]); }
+  const bottom = R.angle[r.s], rom = bottom - mnA, drift = mxR - mnR, swing = mxT - mnT, ecc = i > r.p ? (i - r.p) / R.fps : 0;
+  const parts = { rom: Math.round(25 * cl((rom - 60) / 45) * cl((bottom - 120) / 30)), tempo: i > r.p ? Math.round(25 * cl((ecc - 0.4) / 0.8)) : null, elbow: Math.round(25 * cl((40 - drift) / 28)), body: Math.round(25 * cl((22 - swing) / 16)) };
+  return { cur, r, parts, score: parts.rom + (parts.tempo || 0) + parts.elbow + parts.body, rom, drift, swing, final: false };
+};
 const fcHud = (g, bw, bh, t, R) => {
   const wide = bw > bh * 1.05, u = wide ? bh / 330 : Math.min(bw, bh * 0.75) / 390, ar = S.lang === "ar", GOLD = "#E7C45A", F = (w, px) => `${w} ${Math.round(px * u)}px system-ui,-apple-system,sans-serif`;
   g.direction = "ltr"; g.textAlign = "left"; g.textBaseline = "alphabetic";
@@ -1391,9 +1401,22 @@ const fcHud = (g, bw, bh, t, R) => {
       [P1, P2, P3].forEach((q) => { g.fillStyle = "#fff"; g.beginPath(); g.arc(...q, 6 * u, 0, 7); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 2.5 * u; g.stroke(); });
       const txt = Math.round(R.angle[i]) + "°"; g.font = F(900, 20); const tw = g.measureText(txt).width;
       const lx = Math.min(bw - tw - 26 * u, P2[0] + 18 * u), ly = P2[1] + 4 * u;
-      g.fillStyle = "rgba(9,9,10,.82)"; box(lx, ly - 22 * u, tw + 18 * u, 32 * u, 8 * u); g.fillStyle = GOLD; g.fillText(txt, lx + 9 * u, ly + 3 * u); } }
+      g.fillStyle = "rgba(9,9,10,.82)"; box(lx, ly - 22 * u, tw + 18 * u, 32 * u, 8 * u); g.fillStyle = GOLD; g.fillText(txt, lx + 9 * u, ly + 3 * u); }
+    const L = fcLive(R, i), hp = R.hip;
+    if (L && R.arm && ok(s) && ok(e) && ok(hp)) { const S0 = pt(s), E0 = pt(e), H0 = pt(hp), cc = (v) => (v >= 20 ? "#57D98A" : v >= 12 ? GOLD : "#FF5A4D");
+      const ray = (o, deg, len) => [o[0] + Math.sin((deg * Math.PI) / 180) * len, o[1] + Math.cos((deg * Math.PI) / 180) * len];
+      const guide = (o, deg0, now, len, c, lbl, val, at) => { g.setLineDash([5 * u, 5 * u]); g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 2 * u; g.beginPath(); g.moveTo(...o); g.lineTo(...ray(o, deg0, len)); g.stroke(); g.setLineDash([]);
+        g.strokeStyle = c; g.lineWidth = 4 * u; g.beginPath(); g.moveTo(...o); g.lineTo(...now); g.stroke();
+        g.font = F(900, 12); const nt = Math.round(val) + "°", nw = g.measureText(nt).width; g.font = F(700, 9); const lw2 = g.measureText(lbl).width; const w2 = nw + lw2 + 6 * u;
+        const bx = Math.max(4 * u, Math.min(bw - w2 - 16 * u, at[0] - w2 - 12 * u)), by = at[1];
+        g.fillStyle = "rgba(9,9,10,.85)"; box(bx, by - 11 * u, w2 + 12 * u, 20 * u, 6 * u);
+        g.fillStyle = "#C9C9D1"; g.fillText(lbl, bx + 6 * u, by + 3 * u); g.fillStyle = c; g.font = F(900, 12); g.fillText(nt, bx + 12 * u + lw2, by + 4 * u); };
+      const armLen = Math.hypot(E0[0] - S0[0], E0[1] - S0[1]), bodyLen = Math.hypot(S0[0] - H0[0], S0[1] - H0[1]);
+      guide(H0, R.torso[L.r.s], S0, bodyLen, cc(L.parts.body), ar ? "الجسم" : "BODY", L.swing, [Math.min(H0[0], S0[0]) - 6 * u, H0[1] - 10 * u]);
+      guide(S0, R.arm[L.r.s], E0, armLen, cc(L.parts.elbow), ar ? "الكوع" : "ELBOW", L.drift, [Math.min(S0[0], E0[0]) - 6 * u, S0[1] - 22 * u]); } }
   // left column: rep number, the rep's score with its four parts, live joint data
-  const cur = R.reps.findIndex((r) => i >= r.s && i <= r.e), done = R.reps.filter((r) => r.e < i).length, show = cur >= 0 ? cur : done - 1, rep = R.reps[show];
+  const cur = R.reps.findIndex((r) => i >= r.s && i <= r.e), done = R.reps.filter((r) => r.e < i).length, show = cur >= 0 ? cur : done - 1, LV = fcLive(R, i);
+  const rep = LV ? { score: LV.score, parts: LV.parts, final: LV.final, rom: LV.rom, drift: LV.drift } : R.reps[show] ? Object.assign({ final: true }, R.reps[show]) : null;
   const col = (n) => (n >= 80 ? "#57D98A" : n >= 60 ? GOLD : "#FF8A6A");
   const lx0 = 10 * u, lw = 122 * u; let ly0 = 10 * u;
   const label = (txt, x, y) => { g.fillStyle = "#8D8D96"; g.font = F(800, 8.5); g.fillText(txt, x, y); };
@@ -1412,11 +1435,11 @@ const fcHud = (g, bw, bh, t, R) => {
   g.lineWidth = 5 * u; g.strokeStyle = "#2A2A30"; g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.stroke();
   if (rep) { g.strokeStyle = col(sc); g.lineCap = "round"; g.beginPath(); g.arc(cx, cy, rr, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * sc / 100); g.stroke(); }
   g.fillStyle = "#fff"; g.font = F(900, 15); g.textAlign = "center"; g.fillText(rep ? String(sc) : "—", cx, cy + 5 * u); g.textAlign = "left";
-  g.fillStyle = rep ? col(sc) : "#8D8D96"; g.font = F(800, 10); g.fillText(rep ? (sc >= 80 ? (ar ? "ممتازة" : "GREAT") : sc >= 60 ? (ar ? "زينة" : "GOOD") : (ar ? "تحتاج شغل" : "FIX IT")) : "", lx0 + 58 * u, cy + 4 * u);
+  g.fillStyle = rep ? col(sc) : "#8D8D96"; g.font = F(800, 10); g.fillText(rep ? (!rep.final ? (ar ? "مباشر…" : "LIVE…") : sc >= 80 ? (ar ? "ممتازة" : "GREAT") : sc >= 60 ? (ar ? "زينة" : "GOOD") : (ar ? "تحتاج شغل" : "FIX IT")) : "", lx0 + 58 * u, cy + 4 * u);
   [["rom", ar ? "المدى" : "RANGE"], ["tempo", ar ? "النزول" : "LOWERING"], ["elbow", ar ? "ثبات الكوع" : "ELBOW"], ["body", ar ? "ثبات الجسم" : "BODY"]].forEach(([k, l], j) => {
-    const yy = ly0 + 78 * u + j * 18 * u, v = rep ? rep.parts[k] : 0;
+    const yy = ly0 + 78 * u + j * 18 * u, wait = rep && rep.parts[k] === null, v = rep && !wait ? rep.parts[k] : 0;
     g.fillStyle = "#C9C9D1"; g.font = F(700, 8.5); g.fillText(l, lx0 + 10 * u, yy);
-    g.fillStyle = "#fff"; g.font = F(800, 9); g.textAlign = "right"; g.fillText(rep ? v + "/25" : "", lx0 + lw - 10 * u, yy); g.textAlign = "left";
+    g.fillStyle = "#fff"; g.font = F(800, 9); g.textAlign = "right"; g.fillText(rep ? (wait ? "…" : v + "/25") : "", lx0 + lw - 10 * u, yy); g.textAlign = "left";
     g.fillStyle = "#2A2A30"; box(lx0 + 10 * u, yy + 4 * u, lw - 20 * u, 4 * u, 2 * u);
     if (rep) { g.fillStyle = col(v * 4); box(lx0 + 10 * u, yy + 4 * u, (lw - 20 * u) * v / 25, 4 * u, 2 * u); } });
   ly0 += 156 * u;
