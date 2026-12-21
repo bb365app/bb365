@@ -3,24 +3,6 @@
  "pageUpdated": "December 17, 2026",
  "events": [
   {
-   "id": "ifbbindiapro202620261218",
-   "name": "India Pro 2026",
-   "date": "Dec 18–20, 2026",
-   "place": "Mumbai, India",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "divs": [
-    "classic",
-    "physique",
-    "wheelchair"
-   ],
-   "shows": [
-    "India Pro 2026",
-    "Bharat India Pro 2026"
-   ],
-   "about": "2 IFBB Pro League shows in Mumbai, India on the same dates: India Pro 2026 and Bharat India Pro 2026."
-  },
-  {
    "id": "ifbbmusclecontestjapanpro202720270227",
    "name": "Musclecontest Japan Pro 2027",
    "date": "Feb 27, 2027",
@@ -2173,5 +2155,5 @@
    "about": "IFBB Pro League show. Divisions and dates are from the official pro schedule and can change; check the official page before you travel."
   }
  ],
- "updated": "2026-12-18T18:52:40Z"
+ "updated": "2026-12-21T02:57:04Z"
 }
