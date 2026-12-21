@@ -2,7 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Changa:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Changa:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: one phone-sized app frame, centered on desktop, edge to edge on phones.
    Look: black and gold, photography first, athletic condensed display type. */
@@ -546,6 +546,133 @@ html[data-design="c"] .tabbar a{letter-spacing:.06em}
 html[data-design="c"] .tabbar a.on{color:var(--gold-2)}
 html[data-design="c"] .tabbar a.on::before{width:4px;height:4px;border-radius:50%;top:-4px}
 html[data-design="c"] .logo{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;color:var(--gold-2);letter-spacing:.04em}
+/* ===== Design X «الحلبة» (preview: ?design=x) ===== */
+html[data-design="x"]{--ink:#0A0A0A;--s1:#0A0A0A;--s2:#121212;--s3:#1A1A1A;--line:#272522;--gold:#D6B04C;--gold-2:#E9CB72;--text:#F2EEE6;--muted:#8E897F;
+  --display:"Changa","Barlow Condensed",Impact,sans-serif;--body:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif}
+html[data-design="x"][lang="en"]{--body:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+html[data-design="x"] body,html[data-design="x"] #phone{background:#0A0A0A}
+html[data-design="x"] body{font-size:15px}
+html[data-design="x"] .scroll.x{gap:0;padding-bottom:22px}
+.xmast{padding:12px 20px 0}
+.xmast-r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xlogo{font-family:"Changa",sans-serif;font-weight:800;font-size:42px;line-height:1;letter-spacing:-.02em;color:var(--text);direction:ltr}
+.xlogo span{color:var(--gold)}
+.xmast-b{display:flex;align-items:center}
+.xib{position:relative;width:42px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text);background:none;border:0;font-weight:700;font-size:14px}
+.xmast-s{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding:7px 0 6px;border-top:3px solid var(--text);border-bottom:1px solid var(--text);font-size:12px;font-weight:600;color:var(--text)}
+.xmast-s span:last-child{color:var(--muted);font-weight:500;text-align:end}
+html[data-design="x"] .seg{padding:0 20px;gap:22px;border-bottom:1px solid var(--line);overflow-x:auto}
+html[data-design="x"] .seg button{flex:none;min-height:48px;padding:0;border:0;border-radius:0;background:none;color:var(--muted);font-weight:600;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-1px;clip-path:none}
+html[data-design="x"] .seg button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--gold);background:none}
+.xk{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+html[lang="ar"] .xk{letter-spacing:0;font-size:13px}
+.xk-r{color:var(--muted);font-weight:500;letter-spacing:.08em}
+.xnext{padding:22px 20px 26px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}
+.xnext-t{font-family:var(--display);font-weight:800;font-size:46px;line-height:.95;text-transform:uppercase;color:var(--text);letter-spacing:-.01em;overflow-wrap:normal;word-break:normal;hyphens:none}
+.xnext-m{display:flex;flex-wrap:wrap;gap:2px 0;font-size:13.5px;color:var(--muted)}
+.xnext-m span+span::before{content:"—";margin:0 8px;color:var(--line)}
+.xcd{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border-top:1px solid var(--text);border-bottom:1px solid var(--line)}
+.xcd div{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:12px 0 10px;padding-inline-start:12px;border-inline-start:1px solid var(--line)}
+.xcd div:first-child{border:0;padding-inline-start:0}
+.xcd b{font-family:"Changa",sans-serif;font-weight:700;font-size:30px;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
+.xcd div:first-child b{font-size:64px;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.xcd span{font-size:11.5px;color:var(--muted)}
+.xbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xbtn{min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;border:1.5px solid var(--text);background:none;color:var(--text);border-radius:0}
+.xbtn.gold{background:var(--gold);border-color:var(--gold);color:#0A0A0A}
+.xbtn[aria-pressed=true]{background:var(--text);color:#0A0A0A}
+.xsec{padding:30px 20px 4px;display:flex;flex-direction:column}
+.xh{display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:2px solid var(--text)}
+.xh-n{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--gold)}
+.xh h2{flex:1;font-family:var(--display);font-weight:800;font-size:27px;line-height:1;text-transform:uppercase}
+.xlink{font-size:13px;font-weight:600;color:var(--gold)}
+.xfx{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.xd{flex:none;width:50px;display:flex;flex-direction:column;align-items:center;line-height:1;padding-inline-end:12px;border-inline-end:1px solid var(--line)}
+.xd b{font-family:"Changa",sans-serif;font-weight:700;font-size:28px}
+.xd i{font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.06em}
+.xfx-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.xfx-b b{font-weight:700;font-size:15.5px;line-height:1.25}
+.xfx-b>span{font-size:12.5px;color:var(--muted)}
+.xloc{font-style:normal;color:var(--gold);font-weight:600}
+.xst{flex:none;font-size:11px;font-weight:700;padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
+.xst.up{border-color:var(--gold);color:var(--gold)}
+.xst.live{background:#E5483B;border-color:#E5483B;color:#fff}
+.xres{display:block;padding:16px 0 8px;border-bottom:1px solid var(--line);color:var(--text)}
+.xres-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.xres-h b{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.1}
+.xres-h span{font-size:12px;color:var(--muted);white-space:nowrap}
+.xtbl{width:100%;border-collapse:collapse}
+.xtbl td{padding:10px 0;border-top:1px dashed var(--line);vertical-align:middle}
+.xtbl .xp{width:36px;font-family:"Changa",sans-serif;font-weight:800;font-size:24px;color:var(--gold)}
+.xtbl td b{display:block;font-size:15px;font-weight:700}
+.xtbl td span{font-size:12px;color:var(--muted)}
+.xtbl .xc{text-align:end;font-size:12.5px;color:var(--muted);white-space:nowrap;padding-inline-start:8px}
+.xln{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.xln-n{flex:none;width:24px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);padding-top:4px}
+.xln-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.xln-b b{font-size:16px;font-weight:600;line-height:1.45}
+.xln-b>span{font-size:12px;color:var(--muted)}
+.xvs{display:block;padding:20px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.xvs-n{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:14px}
+.xvs-n b{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.02;text-transform:uppercase}
+.xvs-n b:last-child{text-align:end}
+.xvs-n i{font-style:normal;font-family:"Changa",sans-serif;font-weight:800;font-size:14px;color:#0A0A0A;background:var(--gold);padding:5px 9px}
+.xvs-t{display:flex;flex-direction:column;gap:7px}
+.xvs-t>b{font-size:18px;line-height:1.3}
+.xvs-t p{margin:0;font-size:14px;line-height:1.65;color:#C9C4BA}
+.xtag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+html[lang="ar"] .xtag{letter-spacing:0;font-size:12.5px}
+.xsrc{font-size:12px;color:var(--muted)}
+.xgo{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.xgo b{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.1}
+.xgo span{flex:1;font-size:13px;color:var(--muted)}
+.xgo svg{align-self:center;color:var(--muted)}
+.xtop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 20px 10px;border-bottom:3px solid var(--text)}
+.xtitle{font-family:var(--display);font-weight:800;font-size:50px;line-height:.92;text-transform:uppercase}
+.xcount{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--gold);padding-bottom:6px}
+.xlist{padding:0 20px}
+.xgrp{padding:26px 0 0;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .xgrp{letter-spacing:0;font-size:14px}
+.xmon{padding:14px 0 8px;font-family:var(--display);font-weight:700;font-size:16px;color:var(--gold);border-bottom:2px solid var(--text)}
+.xempty{padding:30px 0;text-align:center}
+.xidx{padding:0 20px}
+.xidx-r{display:flex;align-items:center;gap:14px;padding:19px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.xidx-n{flex:none;width:46px;font-family:"Changa",sans-serif;font-weight:800;font-size:32px;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.xidx-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.xidx-b b{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15}
+.xidx-b span{font-size:13px;color:var(--muted);line-height:1.5}
+.xidx-r>svg{flex:none;color:var(--muted)}
+.xev{padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)}
+.xev-top{display:flex;justify-content:space-between;margin:0 -10px}
+.xev-t{font-family:var(--display);font-weight:800;font-size:48px;line-height:.93;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none}
+.xev-m{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--text);border-bottom:1px solid var(--line)}
+.xev-m div{padding:10px 0;display:flex;flex-direction:column;gap:3px;min-width:0}
+.xev-m div+div{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.xev-m span{font-size:11.5px;color:var(--muted)}
+.xev-m b{font-size:14px;font-weight:700}
+.xev-big{display:flex;align-items:baseline;gap:10px}
+.xev-big b{font-family:"Changa",sans-serif;font-weight:800;font-size:72px;line-height:.9;color:var(--gold)}
+.xev-big span{font-size:14px;color:var(--muted)}
+/* the rest of the app in design X: rules instead of cards, square corners, no glow */
+html[data-design="x"] :is(.card,.res,.news,.slim,.rowcard,.fact,.tile2,.drama,.story,.tcard,.prod,.pass){border-radius:0;background:transparent;border:0;border-top:1px solid var(--line);box-shadow:none}
+html[data-design="x"] :is(.btn,.chip,.ibtn,.input,.pc,.cover,.next-ev,.cd div,.win,.pchk,.qty,.sheet,.avatar-lg){border-radius:0}
+html[data-design="x"] .btn.gold{background:var(--gold);color:#0A0A0A}
+html[data-design="x"] .btn.line{border:1.5px solid var(--text)}
+html[data-design="x"] .ibtn{background:none;border:0}
+html[data-design="x"] .input{background:#141414;border:0;border-bottom:1.5px solid #3A3833}
+html[data-design="x"] .input:focus{border-bottom-color:var(--gold)}
+html[data-design="x"] .title{font-family:var(--display);font-weight:800;font-size:48px;line-height:.95}
+html[data-design="x"] .sec-h{border-bottom:2px solid var(--text);padding-bottom:8px}
+html[data-design="x"] .sec-h h2{font-weight:800;font-size:25px}
+html[data-design="x"] :is(.res-ic,.news .th){display:none}
+html[data-design="x"] .win{background:transparent;border-top:1px dashed var(--line);padding:9px 0}
+html[data-design="x"] :is(.pc,.cover)>img{filter:grayscale(1) contrast(1.1);opacity:.45}
+html[data-design="x"] .bar>i{background:var(--gold)}
+html[data-design="x"] .tabbar{background:#0A0A0A;border-top:1px solid var(--text);padding-top:0}
+html[data-design="x"] .tabbar a{font-size:11.5px;font-weight:700;color:var(--muted);gap:4px;min-height:58px}
+html[data-design="x"] .tabbar a svg{width:20px;height:20px}
+html[data-design="x"] .tabbar a.on{color:var(--text)}
+html[data-design="x"] .tabbar a.on::before{top:-1px;width:100%;height:3px;border-radius:0;background:var(--gold)}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -917,7 +1044,73 @@ const kwProCard = () => { const e = EV("kwpro26"); if (!e) return "";
 const autoCard = (icn) => (n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener" class="res" style="flex-direction:row;align-items:center;gap:12px"><span class="res-ic">${ic(icn, 22)}</span><div style="flex:1;min-width:0"><b dir="auto" data-keep style="display:block;font-size:15px;line-height:1.3">${esc(S.lang === "ar" && n.ar ? n.ar : n.t)}</b><div class="muted" style="font-size:12px;margin-top:4px"><bdi data-keep>${esc(n.src)}</bdi> · <bdi>${esc(n.date)}</bdi></div></div>${ic("ext", 16, 2)}</a>`;
 const newsRow = (n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener" class="news"><span class="th">${ic(IC[n.ic] ? n.ic : "news", 24)}</span><div style="flex:1;min-width:0">${n.local ? '<span class="chip gold" style="margin-bottom:6px">Kuwait</span>' : ""}<b dir="auto" data-keep>${n.sponsored ? `<span class="ad-tag">${S.lang === "ar" ? "إعلان" : "Ad"}</span>` : ""}${esc(S.lang === "ar" && n.ar ? n.ar : n.t)}</b><div class="src"><bdi data-keep>${esc(n.src || FV)}</bdi> · <bdi>${esc(n.date)}</bdi></div></div>${ic("ext", 16, 2)}</a>`;
 
+
+/* ============ Design X «الحلبة» — preview only (?design=x). Typography first: no generated pictures, rules instead of cards,
+   one flat gold, square corners. Screens: home, events, event header, tools; the rest is restyled by CSS. ============ */
+const DX = () => document.documentElement.getAttribute("data-design") === "x";
+const X_AR_MON = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const X_EN_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const X_EN_MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const xFit = (t, big) => { const n = String(t || "").length; return big ? (n > 26 ? 34 : n > 18 ? 40 : 48) : (n > 26 ? 32 : n > 18 ? 38 : 46); };
+const xOk = (e) => e && e.start instanceof Date && !isNaN(e.start) && e.date !== "Date not announced";
+const xDay = (e) => xOk(e) ? `<span class="xd" data-keep><b>${e.start.getDate()}</b><i>${S.lang === "ar" ? X_AR_MON[e.start.getMonth()] : X_EN_MON[e.start.getMonth()].toUpperCase()}</i></span>` : `<span class="xd" data-keep><b>—</b><i>${S.lang === "ar" ? "لاحقاً" : "TBA"}</i></span>`;
+const xStatus = (e) => e.status === "live" ? `<span class="xst live">Live now</span>` : e.status === "finished" ? `<span class="xst">Results</span>` : "";
+const xFixture = (e) => `<a href="#event-${e.id}" class="xfx">${xDay(e)}<span class="xfx-b"><b>${esc(e.name)}</b><span><span>${esc(e.place)}</span>${e.country && e.country === S.country ? ` <em class="xloc">${S.country === "sa" ? "Saudi Arabia" : "Kuwait"}</em>` : ""}</span></span>${xStatus(e)}</a>`;
+const xHead = (n, title, link) => `<div class="xh"><span class="xh-n" data-keep>${String(n).padStart(2, "0")}</span><h2>${title}</h2>${link || ""}</div>`;
+const xLine = (n, i) => `<a href="${esc(n.url)}" target="_blank" rel="noopener" class="xln"><span class="xln-n" data-keep>${String(i + 1).padStart(2, "0")}</span><span class="xln-b"><b dir="auto" data-keep>${esc(S.lang === "ar" && n.ar ? n.ar : n.t)}</b><span><bdi data-keep>${esc(n.src || FV)}</bdi> · <bdi>${esc(n.date)}</bdi></span></span></a>`;
+const xMast = () => { const ds = new Intl.DateTimeFormat(S.lang === "ar" ? "ar-u-nu-latn" : "en-GB", S.lang === "ar" ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date());
+  return `<header class="xmast"><div class="xmast-r"><a href="#home" class="xlogo" data-keep aria-label="BB365">BB<span>365</span></a><div class="xmast-b">${langBtn("xib xlang")}<a href="#search" class="xib" aria-label="Search">${ic("search", 21)}</a><a href="#alerts" class="xib" aria-label="Alerts${unseenN() ? ", " + unseenN() + " new" : ""}">${ic("bell", 21)}${unseenN() ? '<i class="badge-dot"></i>' : ""}</a><a href="#profile" class="xib" aria-label="My profile">${ic("user", 21)}</a></div></div>
+  <div class="xmast-s"><span data-keep>${ds}</span><span>${S.country === "sa" ? "Bodybuilding · Saudi Arabia and the Gulf" : "Bodybuilding · Kuwait and the Gulf"}</span></div></header>`; };
+const xNext = () => { const list = nextEvents(); if (!list.length) return ""; const e = list[0], on = !!S.remind[e.id];
+  return `<section class="xnext" data-cd="${e.start.getTime()}">
+    <div class="xk"><span>Next event</span>${e.fed && e.fed !== "—" ? `<span class="xk-r" data-keep>${esc(e.fed)}</span>` : ""}</div>
+    <a href="#event-${e.id}" class="xnext-t" style="font-size:${xFit(e.name)}px">${esc(e.name)}</a>
+    <div class="xnext-m"><span>${esc(e.place)}</span><span>${esc(e.date)}</span></div>
+    <div class="xcd" role="timer" aria-label="Time until it starts">${[["d", "Days"], ["h", "Hours"], ["m", "Min"], ["s", "Sec"]].map(([u, l]) => `<div><b data-u="${u}" data-keep>0</b><span>${l}</span></div>`).join("")}</div>
+    <div class="xbtns"><a href="#event-${e.id}" class="xbtn gold">See event</a><button class="xbtn" aria-pressed="${on}" data-act="remind" data-v="${e.id}">${ic("bell", 17)} ${on ? "Saved" : "Remind me"}</button></div>
+  </section>`; };
+const xResults = () => { let out = "";
+  const e = S.country === "kw" ? EV("kwpro26") : null;
+  if (e && e.res && e.res.classic && e.res.physique) out += `<a href="#event-kwpro26" class="xres"><div class="xres-h"><b>${esc(e.name)}</b><span>${esc(e.date)}</span></div>
+    <table class="xtbl"><tbody>${[["Classic Physique", e.res.classic[0], "1"], ["Men's Physique", e.res.physique[0], "1"], ["Top Kuwaiti", e.res.classic[2], "3"]].filter(([, r]) => r).map(([d, r, p]) => `<tr><td class="xp" data-keep>${p}</td><td><b>${esc(r[0])}</b><span>${d}</span></td><td class="xc">${esc(r[1] || "")}</td></tr>`).join("")}</tbody></table></a>`;
+  if (S.country === "sa") out += `<a href="https://generationiron.com/2026-romania-muscle-fest-pro-results/" target="_blank" rel="noopener" class="xres"><div class="xres-h"><b>Top Saudi result</b><span>Nov 7–8, 2026</span></div>
+    <table class="xtbl"><tbody><tr><td class="xp" data-keep>1</td><td><b>Ahmed Juraybi</b><span>Men's Open · Romania Muscle Fest Pro 2026</span></td><td class="xc">Saudi Arabia</td></tr></tbody></table></a>`;
+  return out + AUTO.res.slice(0, 6).map(xLine).join(""); };
+const xVs = (x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="xvs"><div class="xvs-n"><b>${esc(x.a)}</b><i>${S.lang === "ar" ? "ضد" : "VS"}</i><b>${esc(x.b)}</b></div><div class="xvs-t"><span class="xtag">${esc(x.tag)}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p><span class="xsrc">${esc(x.src)} · ${esc(x.date)}</span></div></a>`;
+const homeX = () => { const f = S.feed || "all", on = (k) => f === "all" || f === k; let n = 0;
+  return `<div class="scroll view-in x">${xMast()}
+    <div class="seg" role="group" aria-label="Filter the feed">${[["all", "All"], ["results", "Results"], ["drama", "Drama"], ["news", "News"]].map(([k, l]) => `<button aria-pressed="${f === k}" data-act="feed" data-v="${k}">${l}</button>`).join("")}</div>
+    ${f === "all" ? xNext() : ""}
+    ${on("results") ? `<section class="xsec">${xHead(++n, "Latest results", `<a href="#rankings" class="xlink">Rankings</a>`)}${xResults()}</section>` : ""}
+    ${on("drama") ? `<section class="xsec">${xHead(++n, "Drama")}${DRAMA.slice(0, f === "all" ? 2 : 20).map(xVs).join("")}${AUTO.drama.slice(0, 6).map(xLine).join("")}</section>` : ""}
+    ${on("news") ? `<section class="xsec">${xHead(++n, "Latest news")}${NEWS.slice(0, f === "all" ? 6 : 30).map(xLine).join("")}</section>` : ""}
+    ${f === "all" ? `<section class="xsec">${xHead(++n, "Compete and train")}${[["#predict", "Predictions", "Pick the winners"], ["#groups", "Challenges", "Compete with friends"], ["#coach", "Smart coach", "A plan built for you"]].map(([h, t, d]) => `<a href="${h}" class="xgo"><b>${t}</b><span>${d}</span>${ic("chev", 18)}</a>`).join("")}</section>` : ""}
+    ${f === "all" ? `<section class="xsec">${xHead(++n, "Upcoming events", `<a href="#events" class="xlink">See all</a>`)}${localFirst(shownEvents().filter((x) => x.status === "upcoming")).slice(1, 5).map(xFixture).join("")}</section>` : ""}
+    <p class="note" style="padding:18px 20px 0">Headlines and events open their original source.</p>
+  </div>${tabbar("home")}`; };
+const eventsX = () => {
+  const all = shownEvents().filter((e) => S.filter === "all" || e.status === S.filter);
+  const by = (list, dir) => list.slice().sort((a, b) => xOk(a) && xOk(b) ? dir * (a.start - b.start) : xOk(a) ? -1 : xOk(b) ? 1 : 0);
+  const block = (list, label) => { if (!list.length) return ""; let last = null, out = label ? `<div class="xgrp">${label}</div>` : "";
+    list.forEach((e) => { const k = xOk(e) ? e.start.getFullYear() * 12 + e.start.getMonth() : "tba";
+      if (k !== last) { last = k; out += `<div class="xmon" data-keep>${xOk(e) ? (S.lang === "ar" ? X_AR_MON[e.start.getMonth()] : X_EN_MONTH[e.start.getMonth()]) + " " + e.start.getFullYear() : S.lang === "ar" ? "لم يُعلن الموعد" : "Date not announced"}</div>`; }
+      out += xFixture(e); }); return out; };
+  const live = all.filter((e) => e.status === "live"), up = all.filter((e) => e.status === "upcoming"), fin = all.filter((e) => e.status === "finished");
+  const body = block(by(live, 1), "Live now") + block(by(up, 1), S.filter === "all" ? "Upcoming" : "") + block(by(fin, -1), S.filter === "all" ? "Finished" : "");
+  return `<div class="scroll view-in x"><div class="xtop"><h1 class="xtitle" tabindex="-1" data-focus>Events</h1><span class="xcount" data-keep>${all.length}</span></div>
+    <div class="seg" role="group" aria-label="Filter events">${[["all", "All"], ["upcoming", "Upcoming"], ["live", "Live"], ["finished", "Finished"]].map(([k, l]) => `<button aria-pressed="${S.filter === k}" data-act="filter" data-v="${k}">${l}</button>`).join("")}</div>
+    <div class="xlist">${body || `<div class="xempty"><b>${S.filter === "live" ? "No show is live right now" : "Nothing here yet"}</b></div>`}</div></div>${tabbar("events")}`; };
+const eventHeadX = (e) => { const up = e.status === "upcoming" && xOk(e);
+  return `<div class="xev"><div class="xev-top"><a href="#events" class="xib" aria-label="Back to events">${ic("back")}</a>${e.status === "finished" ? "" : `<button class="xib" aria-label="Save event" aria-pressed="${!!S.remind[e.id]}" data-act="remind" data-v="${e.id}" style="${S.remind[e.id] ? "color:var(--gold)" : ""}">${ic("bookmark")}</button>`}</div>
+    <div class="xk"><span>${e.status === "live" ? "Live now" : e.status === "finished" ? "Finished" : "Upcoming"}</span>${e.fed && e.fed !== "—" ? `<span class="xk-r" data-keep>${esc(e.fed)}</span>` : ""}</div>
+    <h1 class="xev-t" tabindex="-1" data-focus style="font-size:${xFit(e.name, true)}px">${esc(e.name)}</h1>
+    <div class="xev-m"><div><span>Date</span><b>${esc(e.date)}</b></div><div><span>Venue</span><b>${esc(e.place)}</b></div></div>
+    ${up ? `<div class="xev-big" data-cd="${e.start.getTime()}"><b data-u="d" data-keep>0</b><span>${S.lang === "ar" ? "يوم على البطولة" : "days to go"}</span></div>` : ""}</div>`; };
+const toolsX = () => `<div class="scroll view-in x"><div class="xtop"><h1 class="xtitle" tabindex="-1" data-focus>Tools</h1><span class="xcount" data-keep>${TOOLS.length}</span></div>
+  <div class="xidx">${TOOLS.map((t, i) => `<a href="#${t.id}" class="xidx-r"><span class="xidx-n" data-keep>${String(i + 1).padStart(2, "0")}</span><span class="xidx-b"><b>${esc(t.name)}</b><span>${esc(t.sub)}</span></span>${t.id === "form" ? `<span class="xst up">New</span>` : ""}${ic("chev", 18)}</a>`).join("")}</div></div>${tabbar("tools")}`;
+
 SCREENS.home = () => {
+  if (DX()) return homeX();
   const e = homeEv(); const f = S.feed || "all"; const on = (k) => f === "all" || f === k;
   return `
   <div class="scroll view-in">
@@ -943,7 +1136,7 @@ SCREENS.home = () => {
   </div>${tabbar("home")}`;
 };
 
-SCREENS.events = () => `
+SCREENS.events = () => DX() ? eventsX() : `
   <div class="scroll view-in">
     <div class="top"><h1 class="title" tabindex="-1" data-focus>Events</h1></div>
     <div class="seg" role="group" aria-label="Filter events">${[["all", "All"], ["upcoming", "Upcoming"], ["live", "Live"], ["finished", "Finished"]].map(([k, l]) => `<button aria-pressed="${S.filter === k}" data-act="filter" data-v="${k}">${l}</button>`).join("")}</div>
@@ -993,9 +1186,9 @@ SCREENS.event = (id) => {
     : e.status === "upcoming" ? `<button class="btn line" style="flex:1" data-act="remind" data-v="${e.id}">${ic("bell", 18)} ${S.remind[e.id] ? "Reminder on" : "Remind me when it opens"}</button>` : e.status === "live" ? `<a href="#predict" class="btn gold" style="flex:1">${ic("trophy", 18)} Predict the winners</a>` : "";
   return `
   <div class="scroll view-in" style="gap:20px;padding-bottom:24px">
-    <div class="cover" style="height:300px"><img src="${IMG[e.img]}" alt="">
+    ${DX() ? eventHeadX(e) : `<div class="cover" style="height:300px"><img src="${IMG[e.img]}" alt="">
       <div class="cover-top"><a href="#events" class="ibtn glass" aria-label="Back to events">${ic("back")}</a>${e.status === "finished" ? "" : `<button class="ibtn glass" aria-label="Save event" aria-pressed="${!!S.remind[e.id]}" data-act="remind" data-v="${e.id}" style="${S.remind[e.id] ? "color:var(--gold-2);border-color:var(--gold)" : ""}">${ic("bookmark")}</button>`}</div>
-      <div style="position:absolute;left:20px;right:20px;bottom:18px;display:flex;flex-direction:column;gap:8px"><div>${evChip(e)}</div><h1 class="disp" tabindex="-1" data-focus style="font-weight:800;font-size:38px;line-height:1;text-transform:uppercase">${esc(e.name)}</h1><div class="pc-sub">${ic("pin", 14)}<span>${esc(e.place)} · ${esc(e.date)}</span></div></div></div>
+      <div style="position:absolute;left:20px;right:20px;bottom:18px;display:flex;flex-direction:column;gap:8px"><div>${evChip(e)}</div><h1 class="disp" tabindex="-1" data-focus style="font-weight:800;font-size:38px;line-height:1;text-transform:uppercase">${esc(e.name)}</h1><div class="pc-sub">${ic("pin", 14)}<span>${esc(e.place)} · ${esc(e.date)}</span></div></div></div>`}
     <div class="seg tight" role="tablist" aria-label="Event sections">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${S.evTab === k}" aria-pressed="${S.evTab === k}" data-act="evTab" data-v="${k}">${l}</button>`).join("")}</div>
     ${streamBlock(e)}
     <div class="sec" style="gap:16px">${body}</div>
@@ -1358,7 +1551,7 @@ function bodyOut(kind) {
     <div class="two"><div class="fact"><span>Water</span><b class="disp num" style="font-size:28px;line-height:1">${(s.w * 0.035).toFixed(1)} L</b><span>about 35 ml per kg</span></div><div class="fact"><span>Fiber</span><b class="disp num" style="font-size:28px;line-height:1">${rnd(kcal / 1000 * 14)} g</b><span>14 g per 1,000 kcal</span></div></div>
     <p class="note">Protein is set at ${PROT[g]} g per kg for this goal and fat at about 25% of calories. This is general guidance, not medical advice. If you have a health condition, check with a doctor or dietitian.</p>`;
 }
-SCREENS.tools = () => `
+SCREENS.tools = () => DX() ? toolsX() : `
   <div class="scroll view-in">
     <div class="top"><h1 class="title" tabindex="-1" data-focus>Tools</h1></div>
     ${TOOLS_LAYOUT === "featured" ? `<div class="sec">${toolTile(TOOLS[0], true)}</div><div class="sec"><div class="tgrid">${TOOLS.slice(1).map((t) => toolTile(t)).join("")}</div></div>`
@@ -3755,6 +3948,7 @@ Object.assign(ACT, {
     const was = PF.edit; Object.assign(PF, PF0()); toast(was ? "Saved" : club ? "Club added" : "Product added"); await loadPartners(); render(true); }
 });
 Object.assign(AR, {
+  "After that": "بعدها", "Bodybuilding · Kuwait and the Gulf": "كمال الأجسام · الكويت والخليج", "Bodybuilding · Saudi Arabia and the Gulf": "كمال الأجسام · السعودية والخليج", "New": "جديد",
   "Clubs and shop": "الأندية والمتجر", "Add partner clubs and products, show the tabs": "أضف الأندية والمنتجات المتعاقد معاها، وأظهر الخانات",
   "Add only partners who signed with BB365. Turn a tab on when it is ready; until then only the team can see it.": "أضف بس اللي تعاقدوا مع BB365. شغّل الخانة لما تكون جاهزة؛ قبلها بس الفريق يشوفها.",
   "Clubs tab": "خانة الأندية", "Shop tab": "خانة المتجر", "On · everyone sees it in the bottom bar": "شغّالة · الكل يشوفها في الشريط تحت", "Off · hidden from everyone": "طافية · مخفية عن الكل",
