@@ -72,6 +72,16 @@ img{display:block}
 .pc{position:relative;display:block;border-radius:22px;overflow:hidden;background:var(--s2);isolation:isolate}
 .pc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .pc>.ph{position:absolute;inset:0;z-index:-2}
+.fcv{position:relative;border-radius:18px;overflow:hidden;background:#000;line-height:0}
+.fcv video{width:100%;height:100%;display:block;object-fit:fill}
+.fcplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(9,9,10,.7);display:flex;align-items:center;justify-content:center;color:#E7C45A;pointer-events:none}
+.fcplay[hidden]{display:none}
+.fcseek{width:100%;accent-color:#E7C45A;margin:2px 0 0}
+.fcv{cursor:pointer}
+.fcv canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fcgrid>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:var(--s2);font-size:12px}
+.fcgrid b{font-size:14px}
 .pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,10,.12) 0%,rgba(9,9,10,.5) 52%,rgba(9,9,10,.95) 100%)}
 .pc-body{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:100%;padding:16px}
 .pc-title{font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
@@ -464,6 +474,7 @@ const IC = {
   bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 21h4"/>',
+  play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
   up:'<path d="M5 15l7-7 7 7"/>', back:'<path d="M15 5l-7 7 7 7"/>', chev:'<path d="M9 5l7 7-7 7"/>',
   heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/>',
   shirt:'<path d="M8 4L3 8l2.5 3L8 10v10h8V10l2.5 1L21 8l-5-4c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/>',
@@ -499,7 +510,7 @@ const figure = () => `<svg viewBox="60 20 280 260" preserveAspectRatio="xMidYMax
 /* ============ photos (embedded) ============ */
 const IMG = {
   splash: "__IMG_splash_art__", ev1: "__IMG_ev1_gold__", ev2: "__IMG_ev2_gold__", ev3: "__IMG_ev3_gold__", ev4: "__IMG_ev4_gold__", ev5: "__IMG_ev5_gold__",
-  cv_gulfcrown: "__IMG_cv_gulfcrown__", cv_riyadh: "__IMG_cv_riyadh__", cv_arabian: "__IMG_cv_arabian__", cv_gulfpro: "__IMG_cv_gulfpro__", cv_royalcup: "__IMG_cv_royalcup__", cv_empire: "__IMG_cv_empire__", cv_kwpro26: "__IMG_cv_kwpro26__", cv_saudipro: "__IMG_cv_saudipro__", cv_arnold27: "__IMG_cv_arnold27__", cv_arnolduk27: "__IMG_cv_arnolduk27__", cv_olympia26: "__IMG_cv_olympia26__", cv_spain: "__IMG_cv_spain__", cv_hangzhou: "__IMG_cv_hangzhou__", cv_taiwan: "__IMG_cv_taiwan__", cv_safrica: "__IMG_cv_safrica__", cv_austria: "__IMG_cv_austria__", cv_beijing: "__IMG_cv_beijing__", cv_argentina: "__IMG_cv_argentina__", cv_mumbai: "__IMG_cv_mumbai__", cv_generic: "__IMG_cv_generic__", tl_coach: "__IMG_tl_coach__", tl_nutrition: "__IMG_tl_nutrition__", tl_studies: "__IMG_tl_studies__", tl_facts: "__IMG_tl_facts__", tl_prep: "__IMG_tl_prep__", tl_progress: "__IMG_tl_progress__", tl_onerm: "__IMG_tl_onerm__", tl_bodyfat: "__IMG_tl_bodyfat__", tl_food: "__IMG_tl_food__",
+  cv_gulfcrown: "__IMG_cv_gulfcrown__", cv_riyadh: "__IMG_cv_riyadh__", cv_arabian: "__IMG_cv_arabian__", cv_gulfpro: "__IMG_cv_gulfpro__", cv_royalcup: "__IMG_cv_royalcup__", cv_empire: "__IMG_cv_empire__", cv_kwpro26: "__IMG_cv_kwpro26__", cv_saudipro: "__IMG_cv_saudipro__", cv_arnold27: "__IMG_cv_arnold27__", cv_arnolduk27: "__IMG_cv_arnolduk27__", cv_olympia26: "__IMG_cv_olympia26__", cv_spain: "__IMG_cv_spain__", cv_hangzhou: "__IMG_cv_hangzhou__", cv_taiwan: "__IMG_cv_taiwan__", cv_safrica: "__IMG_cv_safrica__", cv_austria: "__IMG_cv_austria__", cv_beijing: "__IMG_cv_beijing__", cv_argentina: "__IMG_cv_argentina__", cv_mumbai: "__IMG_cv_mumbai__", cv_generic: "__IMG_cv_generic__", tl_coach: "__IMG_tl_coach__", tl_nutrition: "__IMG_tl_nutrition__", tl_studies: "__IMG_tl_studies__", tl_facts: "__IMG_tl_facts__", tl_prep: "__IMG_tl_prep__", tl_progress: "__IMG_tl_progress__", tl_onerm: "__IMG_tl_onerm__", tl_bodyfat: "__IMG_tl_bodyfat__", tl_food: "__IMG_tl_food__", tl_form: "__IMG_tl_form__",
   ath_karim: "__IMG_ath_karim__", ath_marcus: "__IMG_ath_marcus__", ath_cover: "__IMG_ath_cover__",
   club_shpooov: "__IMG_club_shpooov__", club_oxygen: "__IMG_club_oxygen__",
   prod_snickers: "__IMG_prod_snickers__", prod_critical: "__IMG_prod_critical__"
@@ -600,6 +611,7 @@ const POLL = [["Karim Nasser", 38], ["Marcus Hale", 31], ["Viktor Lang", 19], ["
 /* ---- tools data ---- */
 const TOOLS = [
   { id: "coach", name: "Smart coach", sub: "Your weekly plan built from your goal and level", icon: "bolt", img: "tl_coach" },
+  { id: "form", name: "Form check", sub: "Film a set: reps, angles and a score for each rep", icon: "camera", img: "tl_form" },
   { id: "nutrition", name: "Nutrition calculator", sub: "Daily calories, protein, carbs and fat for your goal", icon: "fork", img: "tl_nutrition" },
   { id: "food", name: "Food calculator", sub: "Calories and protein in what you eat today", icon: "fork", img: "tl_food" },
   { id: "studies", name: "Recent studies", sub: "Research in plain language, with links", icon: "flask", img: "tl_studies" },
@@ -1218,6 +1230,235 @@ SCREENS.tools = () => `
     ${TOOLS_LAYOUT === "featured" ? `<div class="sec">${toolTile(TOOLS[0], true)}</div><div class="sec"><div class="tgrid">${TOOLS.slice(1).map((t) => toolTile(t)).join("")}</div></div>`
       : `<div class="sec"><div class="tgrid">${TOOLS.map((t) => toolTile(t)).join("")}</div></div>`}
   </div>${tabbar("tools")}`;
+/* ============ Form check: the phone films a set, MediaPipe Pose (vendor/mediapipe, runs on the phone; the video never leaves it)
+   finds the joints, then we count reps and score each one. First exercise: biceps curl, filmed from the side. ============ */
+const FC = { st: "idle", pct: 0, err: "", url: "", res: null, h: "" }; // st: idle | load | run | done | err
+let FC_LM = null, FC_RAF = 0;
+const LL = (en, ar) => (S.lang === "ar" ? ar : en);
+const fcLoad = async () => {
+  if (FC_LM) return FC_LM;
+  const m = await import(new URL("vendor/mediapipe/vision_bundle.mjs", location.href).href);
+  const fs = await m.FilesetResolver.forVisionTasks(new URL("vendor/mediapipe/wasm", location.href).href);
+  const opt = (d) => ({ baseOptions: { modelAssetPath: new URL("vendor/mediapipe/pose_landmarker_full.task", location.href).href, delegate: d }, runningMode: "VIDEO", numPoses: 1, minPoseDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+  try { FC_LM = await m.PoseLandmarker.createFromOptions(fs, opt("GPU")); } catch (e) { FC_LM = await m.PoseLandmarker.createFromOptions(fs, opt("CPU")); }
+  return FC_LM; };
+const fcProgress = () => { const b = document.getElementById("fc-bar"), t = document.getElementById("fc-pct"); if (b) b.style.width = FC.pct + "%"; if (t) t.textContent = FC.pct + "%"; };
+const fcRun = async (file) => {
+  if (FC.url) URL.revokeObjectURL(FC.url);
+  Object.assign(FC, { st: "load", pct: 0, err: "", res: null, url: URL.createObjectURL(file) }); render(true);
+  const fail = (en, ar) => { FC.st = "err"; FC.err = LL(en, ar); render(true); };
+  let lm; try { lm = await fcLoad(); } catch (e) { return fail("The analysis could not start on this phone. Check your connection and try again.", "ما قدر التحليل يشتغل على هالتلفون. تأكد من الإنترنت وجرّب مرة ثانية."); }
+  const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+  v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"; document.body.appendChild(v);
+  try {
+    v.src = FC.url; v.load();
+    await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = rej; setTimeout(rej, 15000); });
+    await v.play().catch(() => {}); v.pause();
+    if (!(v.duration > 1)) return fail("This video could not be read. Try another.", "ما قدرنا نقرا الفيديو. جرّب واحد ثاني.");
+    if (v.duration > 120) return fail("Choose a video under 2 minutes (one set).", "اختار فيديو أقل من دقيقتين (جولة وحدة).");
+    FC.st = "run"; render(true);
+    const fps = 15, N = Math.floor(v.duration * fps), frames = [];
+    for (let i = 0; i < N; i++) {
+      await new Promise((res) => { const t = setTimeout(res, 3000); v.onseeked = () => { clearTimeout(t); res(); }; v.currentTime = Math.min(v.duration - 0.01, i / fps); });
+      const r = lm.detectForVideo(v, Math.round(i * 1000 / fps) + 1);
+      const p = r && r.landmarks && r.landmarks[0];
+      frames.push(p ? p.map((q) => [q.x, q.y, q.visibility === undefined ? 1 : q.visibility]) : null);
+      const pct = Math.round(((i + 1) / N) * 100); if (pct !== FC.pct) { FC.pct = pct; fcProgress(); }
+      if (route()[0] !== "form") { FC.st = "idle"; return; }
+    }
+    FC.res = fcAnalyze(frames, fps, v.videoWidth, v.videoHeight, parseFloat(FC.h) || 0);
+    FC.st = "done"; render(true);
+  } catch (e) { fail("This video could not be read. Try another.", "ما قدرنا نقرا الفيديو. جرّب واحد ثاني."); }
+  finally { v.remove(); }
+};
+const fcAnalyze = (F, fps, W, H, hcm) => {
+  const vis = (ids) => F.reduce((s, f) => s + (f ? ids.reduce((t, k) => t + f[k][2], 0) : 0), 0);
+  const left = vis([11, 13, 15]) >= vis([12, 14, 16]);
+  const [S_, E_, W_, H_] = left ? [11, 13, 15, 23] : [12, 14, 16, 24];
+  const P = (f, k) => (f && f[k][2] > 0.3 ? [f[k][0] * W, f[k][1] * H] : null);
+  const ang = (a, b, c) => { const u = [a[0] - b[0], a[1] - b[1]], w = [c[0] - b[0], c[1] - b[1]]; const d = Math.hypot(...u) * Math.hypot(...w); return d ? Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1]) / d))) * 180 / Math.PI : null; };
+  const vert = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI; // angle of a->b from straight down
+  const raw = F.map((f) => { const s = P(f, S_), e = P(f, E_), w = P(f, W_); return s && e && w ? ang(s, e, w) : null; });
+  const arm = F.map((f) => { const s = P(f, S_), e = P(f, E_); return s && e ? vert(s, e) : null; });
+  const torso = F.map((f) => { const s = P(f, S_), h = P(f, H_); return s && h ? vert(h, s) : null; });
+  const fill = (a) => { const out = a.slice(); let last = -1; for (let i = 0; i < out.length; i++) if (out[i] !== null) { if (last >= 0) for (let j = last + 1; j < i; j++) out[j] = out[last] + (out[i] - out[last]) * (j - last) / (i - last); else for (let j = 0; j < i; j++) out[j] = out[i]; last = i; } if (last >= 0) for (let j = last + 1; j < out.length; j++) out[j] = out[last]; return out; };
+  const smooth = (a, k = 2) => a.map((_, i) => { let s = 0, n = 0; for (let j = Math.max(0, i - k); j <= Math.min(a.length - 1, i + k); j++) if (a[j] !== null) { s += a[j]; n++; } return n ? s / n : null; });
+  const seen = raw.filter((x) => x !== null).length;
+  if (seen < F.length * 0.5) return { side: left ? "L" : "R", reps: [], angle: [], fps, why: "arm" };
+  const A = smooth(fill(raw)), AR = fill(arm), TR = fill(torso);
+  const sorted = A.slice().sort((a, b) => a - b), hi = sorted[Math.floor(sorted.length * 0.95)], lo = sorted[Math.floor(sorted.length * 0.05)];
+  if (hi - lo < 35) return { side: left ? "L" : "R", reps: [], angle: A, fps, why: "reps" };
+  const flexT = lo + 0.35 * (hi - lo), extT = lo + 0.7 * (hi - lo);
+  // regions: e = extended (arm straight), f = flexed (weight up)
+  const reg = []; let cur = null;
+  A.forEach((a, i) => { const z = a >= extT ? "e" : a <= flexT ? "f" : null; if (!z) return; if (!cur || cur.z !== z) { cur = { z, i0: i, i1: i }; reg.push(cur); } else cur.i1 = i; });
+  const argm = (i0, i1, best) => { let k = i0; for (let i = i0; i <= i1; i++) if (best(A[i], A[k])) k = i; return k; };
+  const reps = []; const sc = hcm > 0 ? hcm * 0.186 : 175 * 0.186; // upper arm ≈ 18.6% of height
+  const ua = (() => { const L = F.map((f) => { const s = P(f, S_), e = P(f, E_); return s && e ? Math.hypot(s[0] - e[0], s[1] - e[1]) : null; }).filter((x) => x).sort((a, b) => a - b); return L.length ? L[Math.floor(L.length / 2)] : 0; })();
+  const cmPx = ua ? sc / ua : 0;
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  for (let r = 0; r + 2 < reg.length + 1; r++) {
+    if (reg[r].z !== "e" || !reg[r + 1] || reg[r + 1].z !== "f" || !reg[r + 2] || reg[r + 2].z !== "e") continue;
+    const s = argm(reg[r].i0, reg[r].i1, (a, b) => a > b), p = argm(reg[r + 1].i0, reg[r + 1].i1, (a, b) => a < b), e2 = argm(reg[r + 2].i0, reg[r + 2].i1, (a, b) => a > b);
+    let back = p; while (back < e2 && A[back] < A[e2] - 10) back++;
+    const bottom = A[s], peak = A[p], rom = bottom - peak, con = (p - s) / fps, ecc = Math.max(0, (back - p) / fps);
+    const span = (arr) => { let mn = Infinity, mx = -Infinity; for (let i = s; i <= back; i++) { mn = Math.min(mn, arr[i]); mx = Math.max(mx, arr[i]); } return mx - mn; };
+    const drift = span(AR), swing = span(TR);
+    let path = 0; for (let i = s + 1; i <= p; i++) { const a = P(F[i], W_), b = P(F[i - 1], W_); if (a && b) path += Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    const speed = con > 0 && cmPx ? (path * cmPx) / con : 0;
+    const sR = Math.round(25 * cl((rom - 60) / 45) * cl((bottom - 120) / 30)), sT = Math.round(25 * cl((ecc - 0.4) / 0.8)), sE = Math.round(25 * cl((40 - drift) / 28)), sB = Math.round(25 * cl((22 - swing) / 16));
+    reps.push({ s, p, e: back, bottom, peak, rom, con, ecc, drift, swing, speed, parts: { rom: sR, tempo: sT, elbow: sE, body: sB }, score: sR + sT + sE + sB });
+  }
+  return { W, H, side: left ? "L" : "R", reps, angle: A, fps, approx: !(hcm > 0), why: reps.length ? "" : "reps", frames: F, idx: [S_, E_, W_] };
+};
+const FC_TIP = { rom: ["Straighten your arm fully at the bottom and curl all the way up.", "افرد ذراعك كامل تحت، وارفع للآخر."], tempo: ["Lower the weight slower, about 2 seconds.", "نزّل الوزن أبطأ، تقريباً ثانيتين."], elbow: ["Keep your elbow still at your side.", "خل كوعك ثابت جنب جسمك."], body: ["Keep your body still; don't swing the weight.", "ثبّت جسمك، لا تهزّه عشان ترفع."] };
+const fcTip = (r) => { const w = Object.entries(r.parts).sort((a, b) => a[1] - b[1])[0]; return w[1] >= 20 ? LL("Clean rep. Keep it up.", "عدّة نظيفة. كمّل كذا.") : LL(...FC_TIP[w[0]]); };
+const fcColor = (n) => (n >= 80 ? "#57D98A" : n >= 60 ? "var(--gold)" : "#FF8A6A");
+const fcRing = (n, size = 96) => { const r = size / 2 - 7, c = 2 * Math.PI * r; return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#2A2A30" stroke-width="7"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${fcColor(n)}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c * n) / 100} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${size * 0.32}" font-weight="800">${n}</text></svg>`; };
+const fcChart = (R) => { const A = R.angle, n = A.length; if (n < 2) return ""; const w = 320, h = 110, x = (i) => (i / (n - 1)) * w, y = (a) => h - 8 - ((a - 30) / 150) * (h - 16);
+  const d = A.map((a, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(a).toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" role="img" aria-label="${LL("Elbow angle during the set", "زاوية الكوع طول الجولة")}"><path d="${d}" fill="none" stroke="var(--gold)" stroke-width="2" vector-effect="non-scaling-stroke"/>${R.reps.map((r, i) => `<circle cx="${x(r.p)}" cy="${y(r.peak)}" r="3.5" fill="${fcColor(r.score)}"/><text x="${x(r.p)}" y="${y(r.peak) - 7}" fill="#8D8D96" font-size="9" text-anchor="middle">${i + 1}</text>`).join("")}</svg>`; };
+const FC_BONES = [[11, 12], [11, 23], [12, 24], [23, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28]];
+/* the moving picture on top of the video: skeleton, elbow angle, rep counter and score, rep list, angle line with a cursor */
+const fcHud = (g, bw, bh, t, R) => {
+  const u = Math.min(bw, bh * 0.75) / 390, ar = S.lang === "ar", GOLD = "#E7C45A", F = (w, px) => `${w} ${Math.round(px * u)}px system-ui,-apple-system,sans-serif`;
+  g.direction = "ltr"; g.textAlign = "left"; g.textBaseline = "alphabetic";
+  const i = Math.min(R.frames.length - 1, Math.max(0, Math.round(t * R.fps))), f = R.frames[i];
+  const box = (x, y, w, h, r = 10 * u) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); };
+  // skeleton
+  if (f) { const pt = (k) => [f[k][0] * bw, f[k][1] * bh], ok = (k) => f[k][2] > 0.3;
+    g.lineCap = "round"; g.strokeStyle = "rgba(160,220,255,.75)"; g.lineWidth = 2.2 * u;
+    FC_BONES.forEach(([a, b]) => { if (ok(a) && ok(b)) { g.beginPath(); g.moveTo(...pt(a)); g.lineTo(...pt(b)); g.stroke(); } });
+    [11, 12, 23, 24, 25, 26, 27, 28].forEach((k) => { if (ok(k)) { g.fillStyle = "rgba(160,220,255,.9)"; g.beginPath(); g.arc(...pt(k), 3 * u, 0, 7); g.fill(); } });
+    const [s, e, w] = R.idx;
+    if (ok(s) && ok(e) && ok(w)) { const P1 = pt(s), P2 = pt(e), P3 = pt(w);
+      g.shadowColor = GOLD; g.shadowBlur = 14 * u; g.strokeStyle = GOLD; g.lineWidth = 7 * u;
+      g.beginPath(); g.moveTo(...P1); g.lineTo(...P2); g.lineTo(...P3); g.stroke(); g.shadowBlur = 0;
+      const a1 = Math.atan2(P1[1] - P2[1], P1[0] - P2[0]), a2 = Math.atan2(P3[1] - P2[1], P3[0] - P2[0]); let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      g.strokeStyle = "rgba(231,196,90,.9)"; g.lineWidth = 2.5 * u; g.beginPath(); g.arc(...P2, 26 * u, a1, a1 + d, d < 0); g.stroke();
+      [P1, P2, P3].forEach((q) => { g.fillStyle = "#fff"; g.beginPath(); g.arc(...q, 6 * u, 0, 7); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 2.5 * u; g.stroke(); });
+      const txt = Math.round(R.angle[i]) + "°"; g.font = F(900, 20); const tw = g.measureText(txt).width;
+      const lx = Math.min(bw - tw - 26 * u, P2[0] + 18 * u), ly = P2[1] + 4 * u;
+      g.fillStyle = "rgba(9,9,10,.82)"; box(lx, ly - 22 * u, tw + 18 * u, 32 * u, 8 * u); g.fillStyle = GOLD; g.fillText(txt, lx + 9 * u, ly + 3 * u); } }
+  // left column: rep number, the rep's score with its four parts, live joint data
+  const cur = R.reps.findIndex((r) => i >= r.s && i <= r.e), done = R.reps.filter((r) => r.e < i).length, show = cur >= 0 ? cur : done - 1, rep = R.reps[show];
+  const col = (n) => (n >= 80 ? "#57D98A" : n >= 60 ? GOLD : "#FF8A6A");
+  const lx0 = 10 * u, lw = 122 * u; let ly0 = 10 * u;
+  const label = (txt, x, y) => { g.fillStyle = "#8D8D96"; g.font = F(800, 8.5); g.fillText(txt, x, y); };
+  // 1) rep
+  g.fillStyle = "rgba(9,9,10,.8)"; box(lx0, ly0, lw, 78 * u, 12 * u);
+  g.fillStyle = "#FF4D4D"; g.beginPath(); g.arc(lx0 + 12 * u, ly0 + 14 * u, 3.5 * u, 0, 7); g.fill();
+  g.fillStyle = "#C9C9D1"; g.font = F(800, 8.5); g.fillText(ar ? "تحليل مباشر" : "LIVE ANALYSIS", lx0 + 20 * u, ly0 + 17 * u);
+  label(ar ? "العدّة" : "REP", lx0 + 10 * u, ly0 + 34 * u);
+  g.fillStyle = "#fff"; g.font = F(900, 36); g.fillText(String(Math.max(0, cur >= 0 ? cur + 1 : done)).padStart(2, "0"), lx0 + 9 * u, ly0 + 68 * u);
+  g.fillStyle = "#8D8D96"; g.font = F(800, 11); g.textAlign = "right"; g.fillText("/" + String(R.reps.length).padStart(2, "0"), lx0 + lw - 10 * u, ly0 + 68 * u); g.textAlign = "left";
+  ly0 += 84 * u;
+  // 2) rep score
+  g.fillStyle = "rgba(9,9,10,.8)"; box(lx0, ly0, lw, 150 * u, 12 * u);
+  label(ar ? "درجة العدّة" : "REP SCORE", lx0 + 10 * u, ly0 + 16 * u);
+  const cx = lx0 + 30 * u, cy = ly0 + 46 * u, rr = 19 * u, sc = rep ? rep.score : 0;
+  g.lineWidth = 5 * u; g.strokeStyle = "#2A2A30"; g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.stroke();
+  if (rep) { g.strokeStyle = col(sc); g.lineCap = "round"; g.beginPath(); g.arc(cx, cy, rr, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * sc / 100); g.stroke(); }
+  g.fillStyle = "#fff"; g.font = F(900, 15); g.textAlign = "center"; g.fillText(rep ? String(sc) : "—", cx, cy + 5 * u); g.textAlign = "left";
+  g.fillStyle = rep ? col(sc) : "#8D8D96"; g.font = F(800, 10); g.fillText(rep ? (sc >= 80 ? (ar ? "ممتازة" : "GREAT") : sc >= 60 ? (ar ? "زينة" : "GOOD") : (ar ? "تحتاج شغل" : "FIX IT")) : "", lx0 + 58 * u, cy + 4 * u);
+  [["rom", ar ? "المدى" : "RANGE"], ["tempo", ar ? "النزول" : "LOWERING"], ["elbow", ar ? "ثبات الكوع" : "ELBOW"], ["body", ar ? "ثبات الجسم" : "BODY"]].forEach(([k, l], j) => {
+    const yy = ly0 + 78 * u + j * 18 * u, v = rep ? rep.parts[k] : 0;
+    g.fillStyle = "#C9C9D1"; g.font = F(700, 8.5); g.fillText(l, lx0 + 10 * u, yy);
+    g.fillStyle = "#fff"; g.font = F(800, 9); g.textAlign = "right"; g.fillText(rep ? v + "/25" : "", lx0 + lw - 10 * u, yy); g.textAlign = "left";
+    g.fillStyle = "#2A2A30"; box(lx0 + 10 * u, yy + 4 * u, lw - 20 * u, 4 * u, 2 * u);
+    if (rep) { g.fillStyle = col(v * 4); box(lx0 + 10 * u, yy + 4 * u, (lw - 20 * u) * v / 25, 4 * u, 2 * u); } });
+  ly0 += 156 * u;
+  // 3) live joint data
+  const fr = R.fps, a0 = R.angle[i], vel = i > 0 ? Math.round((R.angle[i] - R.angle[i - 1]) * fr) : 0;
+  g.fillStyle = "rgba(9,9,10,.8)"; box(lx0, ly0, lw, 84 * u, 12 * u);
+  label(ar ? "بيانات المفصل" : "LIVE JOINT DATA", lx0 + 10 * u, ly0 + 16 * u);
+  const cell = (x, y, t1, t2, c) => { g.fillStyle = "#8D8D96"; g.font = F(700, 7.5); g.fillText(t1, x, y); g.fillStyle = c || "#fff"; g.font = F(900, 15); g.fillText(t2, x, y + 17 * u); };
+  cell(lx0 + 10 * u, ly0 + 32 * u, ar ? "الزاوية" : "ANGLE", Math.round(a0) + "°", GOLD);
+  cell(lx0 + 64 * u, ly0 + 32 * u, ar ? "°/ث" : "°/S", (vel > 0 ? "+" : "") + vel);
+  cell(lx0 + 10 * u, ly0 + 66 * u, ar ? "المدى" : "ROM", rep ? Math.round(rep.rom) + "°" : "—");
+  cell(lx0 + 64 * u, ly0 + 66 * u, ar ? "الكوع" : "DRIFT", rep ? Math.round(rep.drift) + "°" : "—");
+  // right column: every rep with its score and a small bar
+  const rx = bw - 62 * u; let ry = 10 * u;
+  g.fillStyle = "rgba(9,9,10,.8)"; box(rx, ry, 52 * u, 20 * u + Math.max(1, Math.min(R.reps.length, 10)) * 30 * u, 12 * u);
+  g.fillStyle = "#8D8D96"; g.font = F(800, 8); g.fillText(ar ? "العدّات" : "REPS", rx + 8 * u, ry + 14 * u); ry += 22 * u;
+  R.reps.slice(0, 10).forEach((r, k) => { const seen = r.e < i || k === cur, c = seen ? col(r.score) : "#3A3A40";
+    if (k === cur) { g.fillStyle = "rgba(231,196,90,.22)"; box(rx + 3 * u, ry - 2 * u, 46 * u, 28 * u, 7 * u); }
+    g.fillStyle = seen ? "#C9C9D1" : "#55555C"; g.font = F(800, 9); g.fillText(String(k + 1).padStart(2, "0"), rx + 8 * u, ry + 11 * u);
+    g.fillStyle = c; g.font = F(900, 11); g.textAlign = "right"; g.fillText(seen ? (k === cur && i < r.e ? "…" : String(r.score)) : "··", rx + 46 * u, ry + 11 * u); g.textAlign = "left";
+    g.fillStyle = "#2A2A30"; box(rx + 8 * u, ry + 16 * u, 38 * u, 3.5 * u, 2 * u); if (seen && !(k === cur && i < r.e)) { g.fillStyle = c; box(rx + 8 * u, ry + 16 * u, 38 * u * r.score / 100, 3.5 * u, 2 * u); }
+    ry += 30 * u; });
+  // bottom strip: elbow angle over the whole set, with a moving cursor
+  const A = R.angle, n = A.length; if (n > 1) { const sx = 12 * u, sw = bw - 24 * u, sh = 54 * u, sy = bh - sh - 12 * u;
+    g.fillStyle = "rgba(9,9,10,.78)"; box(sx, sy, sw, sh, 10 * u);
+    g.fillStyle = "#8D8D96"; g.font = F(800, 8); g.fillText(ar ? "زاوية الكوع" : "ELBOW ANGLE", sx + 8 * u, sy + 12 * u);
+    const X = (k) => sx + 8 * u + (k / (n - 1)) * (sw - 16 * u), Y = (a) => sy + sh - 6 * u - ((a - 30) / 150) * (sh - 22 * u);
+    g.strokeStyle = "rgba(231,196,90,.35)"; g.lineWidth = 1.5 * u; g.beginPath(); A.forEach((a, k) => (k ? g.lineTo(X(k), Y(a)) : g.moveTo(X(k), Y(a)))); g.stroke();
+    g.strokeStyle = GOLD; g.lineWidth = 2 * u; g.beginPath(); for (let k = 0; k <= i; k++) (k ? g.lineTo(X(k), Y(A[k])) : g.moveTo(X(k), Y(A[k]))); g.stroke();
+    g.strokeStyle = "#fff"; g.lineWidth = 1.5 * u; g.beginPath(); g.moveTo(X(i), sy + 14 * u); g.lineTo(X(i), sy + sh - 4 * u); g.stroke();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(X(i), Y(A[i]), 3.5 * u, 0, 7); g.fill(); }
+  // watermark
+  g.fillStyle = "rgba(231,196,90,.9)"; g.font = F(900, 13); g.textAlign = "right"; g.fillText("BB365", bw - 12 * u, bh - 74 * u); g.textAlign = "left";
+};
+const fcDraw = () => { cancelAnimationFrame(FC_RAF); const R = FC.res; if (!R || !R.frames) return;
+  const tick = () => { const v = document.getElementById("fc-vid"), cv = document.getElementById("fc-cv"); if (!v || !cv) return;
+    const bw = cv.clientWidth, bh = cv.clientHeight, dpr = window.devicePixelRatio || 1; if (cv.width !== Math.round(bw * dpr) || cv.height !== Math.round(bh * dpr)) { cv.width = Math.round(bw * dpr); cv.height = Math.round(bh * dpr); }
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, bw, bh); fcHud(g, bw, bh, v.currentTime, R);
+    const sk = document.getElementById("fc-seek"), pl = document.getElementById("fc-play"); if (sk && document.activeElement !== sk && v.duration) sk.value = Math.round(v.currentTime / v.duration * 1000); if (pl) pl.hidden = !v.paused;
+    FC_RAF = requestAnimationFrame(tick); };
+  FC_RAF = requestAnimationFrame(tick); };
+/* Save the video with the analysis drawn on it (plays the set once and records it on the phone) */
+const fcSave = async () => {
+  const R = FC.res; if (!R || FC.saving) return;
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast(LL("This phone can't save the video. Take a screen recording instead.", "هالتلفون ما يقدر يحفظ الفيديو. سوّ تصوير شاشة بداله.")); return; }
+  const k = Math.min(1, 1080 / Math.max(R.W, R.H)), w = Math.round(R.W * k / 2) * 2, h = Math.round(R.H * k / 2) * 2;
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+  const v = document.createElement("video"); v.src = FC.url; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", "");
+  v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"; document.body.appendChild(v);
+  const type = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find((x) => MediaRecorder.isTypeSupported(x)) || "";
+  const rec = new MediaRecorder(c.captureStream(30), type ? { mimeType: type, videoBitsPerSecond: 6e6 } : {}), parts = [];
+  rec.ondataavailable = (e) => e.data && e.data.size && parts.push(e.data);
+  FC.saving = true; render(true);
+  const stop = new Promise((res) => { rec.onstop = res; });
+  await new Promise((res) => { v.onloadeddata = res; v.load(); });
+  let raf = 0; const paint = () => { g.drawImage(v, 0, 0, w, h); fcHud(g, w, h, v.currentTime, R); if (!v.ended) raf = requestAnimationFrame(paint); };
+  rec.start(250); await v.play().catch(() => {}); paint();
+  await new Promise((res) => { v.onended = res; }); cancelAnimationFrame(raf); paint(); rec.stop(); await stop; v.remove();
+  const mime = (rec.mimeType || type || "video/webm").split(";")[0], ext = mime.includes("mp4") ? "mp4" : "webm";
+  const file = new File([new Blob(parts, { type: mime })], "bb365-form-check." + ext, { type: mime });
+  FC.saving = false; render(true);
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "BB365" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+};
+SCREENS.form = () => {
+  const R = FC.res;
+  const how = `<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b>${LL("How to film", "شلون تصوّر")}</b>${[LL("From the side, your whole body in the picture.", "من الجنب، وجسمك كله طالع بالصورة."), LL("Good light, phone held still or on a stand.", "إضاءة زينة، والتلفون ثابت أو على ستاند."), LL("One set of biceps curls, under 2 minutes.", "جولة وحدة بايسبس كيرل، أقل من دقيقتين.")].map((x) => `<div class="row g8" style="color:#D8D8DE;align-items:flex-start">${ic("check", 16)}<span>${x}</span></div>`).join("")}</div>`;
+  const pick = `<div class="field"><label for="fc-h">${LL("Your height in cm (optional, for speed)", "طولك بالسنتيمتر (اختياري، عشان السرعة)")}</label><input class="input" id="fc-h" type="number" inputmode="numeric" min="120" max="230" value="${esc(FC.h)}" dir="ltr" placeholder="175"></div>
+    <label for="fc-file" class="btn gold block" style="cursor:pointer">${ic("camera", 18)} ${R ? LL("Analyze another video", "حلّل فيديو ثاني") : LL("Film or choose a video", "صوّر أو اختار فيديو")}</label><input class="vh" id="fc-file" type="file" accept="video/*">`;
+  let body = "";
+  if (FC.st === "load" || FC.st === "run") body = `<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px"><b>${FC.st === "load" ? LL("Getting the analysis ready…", "نجهّز التحليل…") : LL("Finding your joints in every frame…", "نحدد مفاصلك بكل لقطة…")}</b><div class="bar"><i id="fc-bar" style="width:${FC.pct}%"></i></div><div class="muted" style="font-size:12px"><span id="fc-pct">${FC.pct}%</span> · ${LL("The video stays on your phone.", "الفيديو ما يطلع من تلفونك.")}</div></div>`;
+  else if (FC.st === "err") body = `<div class="card" style="padding:16px;color:#FF8A8A">${esc(FC.err)}</div>${pick}${how}`;
+  else if (FC.st === "done" && R) {
+    if (!R.reps.length) body = `<div class="card" style="padding:16px;line-height:1.6;color:#D8D8DE">${R.why === "arm" ? LL("We couldn't see your arm clearly. Film from the side with your whole body in the picture.", "ما شفنا ذراعك زين. صوّر من الجنب وجسمك كله طالع.") : LL("We couldn't find full reps in this video. Film one set of biceps curls from the side.", "ما لقينا عدّات كاملة بهالفيديو. صوّر جولة بايسبس كيرل من الجنب.")}</div>${pick}${how}`;
+    else { const avg = Math.round(R.reps.reduce((s, r) => s + r.score, 0) / R.reps.length), best = R.reps.reduce((a, b) => (b.score > a.score ? b : a)), worst = R.reps.reduce((a, b) => (b.score < a.score ? b : a));
+      const part = (k, v) => `<div style="display:flex;flex-direction:column;gap:4px"><div class="row" style="justify-content:space-between;font-size:12px"><span class="muted">${{ rom: LL("Range of motion", "المدى الحركي"), tempo: LL("Slow lowering", "النزول البطيء"), elbow: LL("Elbow still", "ثبات الكوع"), body: LL("Body still", "ثبات الجسم") }[k]}</span><b class="num">${v}/25</b></div><div class="bar"><i style="width:${v * 4}%;background:${fcColor(v * 4)}"></i></div></div>`;
+      const avgPart = (k) => Math.round(R.reps.reduce((s, r) => s + r.parts[k], 0) / R.reps.length);
+      body = `<div class="fcv" style="aspect-ratio:${R.W}/${R.H};width:min(100%, calc(62vh * ${R.W} / ${R.H}));margin:0 auto"><video id="fc-vid" src="${FC.url}" playsinline muted autoplay loop></video><canvas id="fc-cv"></canvas><span class="fcplay" id="fc-play" hidden>${ic("play", 34)}</span></div>
+      <input type="range" id="fc-seek" class="fcseek" min="0" max="1000" value="0" aria-label="${LL("Position in the video", "مكان الفيديو")}">
+      <button class="btn line block" data-act="fcSave"${FC.saving ? " disabled" : ""}>${ic("share", 18)} ${FC.saving ? LL("Saving… keep this page open", "يحفظ… خل الصفحة مفتوحة") : LL("Save the video with the analysis", "احفظ الفيديو مع التحليل")}</button>
+      <div class="card" style="padding:16px;display:flex;gap:16px;align-items:center">${fcRing(avg)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><b style="font-size:18px">${LL(R.reps.length + (R.reps.length === 1 ? " rep" : " reps"), "عدد العدّات: " + R.reps.length)}</b><span class="muted" style="font-size:13px">${LL("Biceps curl", "بايسبس كيرل")} · ${R.side === "L" ? LL("left arm", "الذراع اليسار") : LL("right arm", "الذراع اليمين")}</span><span style="font-size:13px;color:#D8D8DE">${LL("Best", "أفضل عدّة")}: ${R.reps.indexOf(best) + 1} · ${LL("Weakest", "أضعف عدّة")}: ${R.reps.indexOf(worst) + 1}</span></div></div>
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">${["rom", "tempo", "elbow", "body"].map((k) => part(k, avgPart(k))).join("")}</div>
+      <div class="card" style="padding:14px 14px 8px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:14px">${LL("Elbow angle", "زاوية الكوع")}</b><span class="muted" style="font-size:11px">${LL("each wave = one rep", "كل موجة = عدّة")}</span></div>${fcChart(R)}</div>
+      ${R.reps.map((r, i) => `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between"><b>${LL("Rep", "العدّة")} ${i + 1}</b><b class="num" style="color:${fcColor(r.score)}">${r.score}/100</b></div>
+        <div class="fcgrid">${[[LL("Elbow", "الكوع"), `${Math.round(r.bottom)}° → ${Math.round(r.peak)}°`], [LL("Up · down", "رفع · نزول"), `${r.con.toFixed(1)}s · ${r.ecc.toFixed(1)}s`], [LL("Elbow moved", "حركة الكوع"), `${Math.round(r.drift)}°`], [LL("Body swing", "هزّ الجسم"), `${Math.round(r.swing)}°`]].concat(r.speed ? [[LL("Speed up", "سرعة الرفع"), `${R.approx ? "~" : ""}${Math.round(r.speed)} ${LL("cm/s", "سم/ث")}`]] : []).map(([k, v]) => `<div><span class="muted">${k}</span><b class="num" dir="ltr">${v}</b></div>`).join("")}</div>
+        <div style="font-size:13px;color:${fcColor(r.score)}">${fcTip(r)}</div></div>`).join("")}
+      <p class="note">${LL("Estimates from your video, not a coach's judgement.", "أرقام تقريبية من الفيديو، مو حكم مدرب.")}${R.approx ? " " + LL("Add your height for a closer speed.", "حط طولك عشان السرعة تكون أدق.") : ""}</p>${pick}`; }
+  } else body = `${pick}${how}<p class="note">${LL("Everything runs on your phone. The video is not uploaded anywhere.", "كل شي يصير داخل تلفونك. الفيديو ما ينرفع لأي مكان.")}</p>`;
+  if (FC.st === "done") setTimeout(fcDraw, 0);
+  return `<div class="scroll view-in">${toolHead(LL("Form check", "تحليل التمرين"))}<div class="sec" style="gap:14px" data-keep>${body}</div></div>`;
+};
+document.addEventListener("change", (ev) => { const t = ev.target; if (t && t.id === "fc-file" && t.files && t.files[0]) fcRun(t.files[0]); });
+document.addEventListener("input", (ev) => { const t = ev.target; if (t && t.id === "fc-h") FC.h = t.value; if (t && t.id === "fc-seek") { const v = document.getElementById("fc-vid"); if (v && v.duration) { v.pause(); v.currentTime = (t.value / 1000) * v.duration; } } });
+document.addEventListener("click", (ev) => { const w = ev.target && ev.target.closest && ev.target.closest(".fcv"); if (!w) return; const v = document.getElementById("fc-vid"); if (v) { if (v.paused) v.play().catch(() => {}); else v.pause(); } });
 /* Food calculator: what you ate today, from foods.json (per 100 g; USDA FoodData Central for everyday foods, official Gulf tables for Gulf dishes).
    The day's list stays on this phone and starts over each new day. */
 let FOODS = null;
@@ -1750,6 +1991,7 @@ function readPhoto(file) {
   });
 }
 const ACT = {
+  fcSave: () => { fcSave(); },
   filter: (v) => { S.filter = v; }, evTab: (v) => { S.evTab = v; }, evCat: (v) => { S.evCat = v; },
   vote: (v) => { S.vote = v; }, remind: (v) => { if (S.remind[v]) delete S.remind[v]; else S.remind[v] = 1; persist(); toast(S.remind[v] ? "Saved. Reminders show in Alerts." : "Removed from your events"); },
   ics: (v) => { const e = EV(v); if (!e || !e.start) return; const d = (x) => isoD(x).replace(/-/g, ""); const end = new Date(e.endIso ? e.endIso + "T12:00" : e.start); end.setDate(end.getDate() + 1);
@@ -2697,7 +2939,7 @@ applyLang();
 /* Arabic for coach, photos and groups */
 Object.assign(AR, {
   // entry points
-  "Smart coach": "المدرب الذكي", "Your weekly plan built from your goal and level": "خطة أسبوعية حسب هدفك ومستواك",
+  "Smart coach": "المدرب الذكي", "Form check": "تحليل التمرين", "Film a set: reps, angles and a score for each rep": "صوّر جولتك: العدّات والزوايا ودرجة لكل عدّة", "Your weekly plan built from your goal and level": "خطة أسبوعية حسب هدفك ومستواك",
   "Progress photos": "صور التقدّم", "A photo every week, then compare before and after": "صورة كل أسبوع، ثم قارن قبل وبعد",
   "Your training": "تمرينك", "Challenges": "التحديات", "Compete with friends": "نافس أصدقاءك", "A plan built for you": "خطة مصممة لك", "Weekly before and after": "قبل وبعد كل أسبوع",
   "My groups": "قروباتي", "Create or join": "أنشئ أو انضم",
