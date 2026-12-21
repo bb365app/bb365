@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Changa:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Alexandria:wght@700;800;900&family=Changa:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: one phone-sized app frame, centered on desktop, edge to edge on phones.
    Look: black and gold, photography first, athletic condensed display type. */
@@ -701,6 +701,158 @@ html[data-design="x"] .tabbar a{font-size:11.5px;font-weight:700;color:var(--mut
 html[data-design="x"] .tabbar a svg{width:20px;height:20px}
 html[data-design="x"] .tabbar a.on{color:var(--text)}
 html[data-design="x"] .tabbar a.on::before{top:-1px;width:100%;height:3px;border-radius:0;background:var(--gold)}
+/* ===== Design Y «الحلبة» (preview: ?design=y) — modern sports app, no generated pictures, one flat gold ===== */
+html[data-design="y"]{--ink:#0B0B0D;--s1:#121215;--s2:#17171B;--s3:#202026;--line:rgba(255,255,255,.08);--gold:#D9AE45;--gold-2:#ECC765;--text:#F4F2EE;--muted:#8D8B95;
+  --display:"Alexandria","Barlow Condensed",sans-serif;--body:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;--num:"Barlow Condensed","Alexandria",sans-serif}
+html[data-design="y"][lang="en"]{--body:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+html[data-design="y"] body,html[data-design="y"] #phone{background:#0B0B0D}
+html[data-design="y"] body{font-size:15px}
+html[data-design="y"] .scroll.y{gap:0;padding-bottom:24px}
+@keyframes yIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes yRing{from{stroke-dashoffset:var(--c)}}
+@keyframes ySlide{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes yLive{0%{box-shadow:0 0 0 0 rgba(255,69,58,.55)}70%{box-shadow:0 0 0 7px rgba(255,69,58,0)}100%{box-shadow:0 0 0 0 rgba(255,69,58,0)}}
+.yanim .yin{animation:yIn .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+.yanim .yring .fg{animation:yRing 1.3s cubic-bezier(.2,.75,.25,1) .25s both}
+.yanim .ychip{animation:ySlide .5s cubic-bezier(.2,.75,.25,1) both}
+.yanim .ychip:nth-child(2){animation-delay:.06s}.yanim .ychip:nth-child(3){animation-delay:.12s}.yanim .ychip:nth-child(4){animation-delay:.18s}.yanim .ychip:nth-child(n+5){animation-delay:.24s}
+.ydot.live{animation:yLive 1.6s infinite}
+@media (prefers-reduced-motion:reduce){.yanim .yin,.yanim .yring .fg,.yanim .ychip,.ydot.live{animation:none}}
+html[data-design="y"] :is(.ycard,.ynews,.yfight,.yev,.ytool,.ygo,.ychip,.ybtn){transition:transform .12s ease}
+html[data-design="y"] :is(.ynews,.yfight,.yev,.ytool,.ygo,.ychip,.ybtn):active{transform:scale(.98)}
+.yhead{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 4px 20px}
+html[lang="ar"] .yhead{padding:12px 20px 4px 12px}
+.ylogo{font-family:"Alexandria",sans-serif;font-weight:900;font-size:30px;letter-spacing:-.03em;color:var(--text);direction:ltr;line-height:1.1}
+.ylogo span{color:var(--gold)}
+.yhead-b{display:flex;align-items:center}
+.yib{position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--text);background:none;border:0;font-weight:700;font-size:14px;border-radius:50%}
+.yib.round{background:rgba(255,255,255,.07)}
+.ystrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 20px 14px;scroll-snap-type:x proximity}
+.ystrip::-webkit-scrollbar{display:none}
+.ychip{flex:none;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:5px;width:136px;padding:11px 12px 12px;border-radius:16px;background:var(--s2);border:1px solid var(--line);color:var(--text)}
+.ychip .ydot{position:absolute;top:14px;inset-inline-end:12px}
+.ychip-d{font-weight:700;font-size:12.5px;color:var(--muted)}
+.ychip b{font-family:var(--display);font-size:14px;font-weight:700;line-height:1.3}
+.ychip.on{background:var(--gold);border-color:var(--gold);color:#140F00}
+.ychip.on .ychip-d{color:rgba(20,15,0,.62)}
+.ydot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.ydot.up{background:var(--gold)}
+.ychip.on .ydot.up{background:#140F00}
+.ydot.live{background:#FF453A}
+html[data-design="y"] .seg{padding:0 20px;gap:6px}
+html[data-design="y"] .seg button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:14px;clip-path:none}
+html[data-design="y"] .seg button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:#0B0B0D}
+.yhero{margin:14px 16px 0;padding:20px 18px 18px;border-radius:26px;background:var(--s2);border:1px solid var(--line);border-top:2px solid var(--gold);display:flex;flex-direction:column;gap:16px}
+.yhero-top{display:flex;gap:14px;align-items:center}
+.yhero-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ykick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--gold)}
+.yhero-t{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.2;color:var(--text);text-transform:uppercase}
+.yhero-m{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);min-width:0}
+.yflag{width:21px;height:15px;object-fit:cover;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.yring{position:relative;flex:none;width:116px;height:116px}
+.yring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.yring circle{fill:none;stroke-width:9}
+.yring .bg{stroke:rgba(255,255,255,.08)}
+.yring .fg{stroke:var(--gold);stroke-linecap:round}
+.yring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.yring b{font-family:var(--num);font-weight:800;font-size:46px;font-variant-numeric:tabular-nums;color:var(--text)}
+.yring span{font-size:12px;color:var(--muted);margin-top:3px}
+.yring.sm{width:100px;height:100px}
+.yring.sm b{font-size:38px}
+.ycd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ycd div{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:10px 0;border-radius:14px;background:rgba(255,255,255,.045)}
+.ycd b{font-family:var(--num);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;line-height:1}
+.ycd span{font-size:12px;color:var(--muted)}
+.ybtns{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.ybtn{min-height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;background:rgba(255,255,255,.08);color:var(--text);border:0}
+.ybtn.gold{background:var(--gold);color:#140F00}
+.ybtn[aria-pressed=true]{background:var(--text);color:#0B0B0D}
+.ysec{padding:32px 16px 0;display:flex;flex-direction:column;gap:10px}
+.ysh{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.ysh h2{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.25}
+.ylink{font-size:13.5px;font-weight:600;color:var(--gold)}
+.ycard{border-radius:22px;background:var(--s2);border:1px solid var(--line);overflow:hidden}
+.ycard-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px 12px;color:var(--text)}
+.ycard-h b{display:block;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.3}
+.ycard-h span{font-size:12.5px;color:var(--muted)}
+.ypill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-size:12px;font-weight:700;color:var(--text)}
+.ypill .yflag{width:18px;height:13px}
+.ypill.gold{background:rgba(217,174,69,.16);color:var(--gold-2)}
+.ypill.live{background:#FF453A;color:#fff}
+.yrow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);color:var(--text)}
+.ymed{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:800;font-size:17px;background:rgba(255,255,255,.08);color:var(--text)}
+.ymed.m1{background:var(--gold);color:#140F00}
+.yrow-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.yrow-n b{font-size:15px;font-weight:700}
+.yrow-n span{font-size:12px;color:var(--muted)}
+.yrow-c{flex:none;font-size:12px;color:var(--muted)}
+.ycard-src{display:flex;align-items:center;gap:6px;padding:11px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.ynews{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:20px;background:var(--s2);border:1px solid var(--line);color:var(--text)}
+.ysb{flex:none;min-width:46px;height:46px;padding:0 6px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:800;font-size:15px;letter-spacing:.02em;border:1px solid rgba(255,255,255,.14);color:var(--text)}
+.ynews-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ynews-b b{font-size:15px;font-weight:600;line-height:1.55}
+.ynews-b>span{font-size:12px;color:var(--muted)}
+.yfight{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:var(--s2);border:1px solid var(--line);color:var(--text)}
+.yfight-top{display:flex;justify-content:space-between;align-items:center}
+.ytag{font-size:12.5px;font-weight:700;color:var(--gold)}
+.ymeta{font-size:12px;color:var(--muted)}
+.yfight-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:4px 0}
+.yfighter{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.yav{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:800;font-size:23px;background:#24242A;color:var(--text);border:2px solid var(--gold)}
+.yav.b{border-color:rgba(255,255,255,.28)}
+.yfighter b{font-family:var(--display);font-weight:800;font-size:16px;line-height:1.25}
+.yvs{font-family:var(--display);font-weight:900;font-size:18px;color:var(--muted)}
+.yfight-t{font-size:17px;font-weight:700;line-height:1.4}
+.yfight p{margin:0;font-size:13.5px;line-height:1.65;color:#C8C6CF}
+.ygo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ygo{display:flex;flex-direction:column;gap:5px;padding:14px 12px;border-radius:20px;background:var(--s2);border:1px solid var(--line);color:var(--text);min-height:124px}
+.ygo>svg{color:var(--gold);align-self:flex-end}
+.ygo b{font-family:var(--display);font-weight:800;font-size:16px;line-height:1.25;margin-top:auto}
+.ygo span{font-size:12px;color:var(--muted);line-height:1.45}
+.ylist{display:flex;flex-direction:column;gap:8px}
+.yev{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:20px;background:var(--s2);border:1px solid var(--line);color:var(--text)}
+.yev-d{flex:none;width:56px;height:60px;border-radius:15px;background:rgba(255,255,255,.055);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.yev-d b{font-family:var(--num);font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+.yev-d i{font-style:normal;font-size:11px;color:var(--muted);margin-top:4px}
+.yev-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.yev-b b{font-size:15px;font-weight:700;line-height:1.35}
+.yev-b>span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.yev>svg{flex:none;color:var(--muted)}
+.ymon{position:sticky;top:0;z-index:2;padding:18px 4px 8px;font-family:var(--display);font-weight:800;font-size:17px;color:var(--text);background:linear-gradient(#0B0B0D 72%,rgba(11,11,13,0))}
+.ytop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 12px}
+.ytitle{font-family:var(--display);font-weight:900;font-size:34px;line-height:1.2}
+.ycount{font-family:var(--num);font-weight:700;font-size:15px;color:var(--muted);padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07)}
+.ytools{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.ytool{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:22px;background:var(--s2);border:1px solid var(--line);color:var(--text);min-height:150px;overflow:hidden}
+.ytool.wide{grid-column:1/-1;min-height:196px;padding-bottom:64px;border-color:rgba(217,174,69,.4)}
+.ytool-u{font-family:var(--num);font-weight:800;font-size:38px;line-height:1;color:rgba(255,255,255,.22)}
+html[lang="ar"] .ytool-u{font-family:var(--display);font-size:30px}
+.ytool.wide .ytool-u{font-size:54px}
+.ytool.wide .ytool-u{color:var(--gold)}
+.ytool .ypill{position:absolute;top:16px;inset-inline-end:16px}
+.ytool b{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.3;margin-top:auto}
+.ytool-s{font-size:12.5px;color:var(--muted);line-height:1.5}
+.ytool.wide .ytool-s{max-width:70%}
+.ywave{position:absolute;inset-inline:0;bottom:0;width:100%;height:54px;color:var(--gold);opacity:.3}
+.yevh{padding:8px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.yevh-top{display:flex;justify-content:space-between;margin:0 -6px 4px}
+.yevh-row{display:flex;align-items:center;gap:14px}
+.yevh-t{font-family:var(--display);font-weight:900;font-size:27px;line-height:1.2;text-transform:uppercase;margin-bottom:6px}
+html[data-design="y"] :is(.card,.res,.news,.slim,.rowcard,.fact,.tile2,.drama,.story,.tcard,.prod){border-radius:20px;background:var(--s2);border:1px solid var(--line)}
+html[data-design="y"] .btn{border-radius:15px}
+html[data-design="y"] .btn.gold{background:var(--gold);color:#140F00}
+html[data-design="y"] .btn.line{background:rgba(255,255,255,.08);border:0}
+html[data-design="y"] .ibtn{border-radius:50%;background:rgba(255,255,255,.07);border:0}
+html[data-design="y"] .title{font-family:var(--display);font-weight:900;font-size:34px;line-height:1.2;text-transform:none}
+html[data-design="y"] .sec-h h2{font-family:var(--display);font-weight:800;font-size:22px;text-transform:none;letter-spacing:0}
+html[data-design="y"] :is(.res-ic,.news .th){display:none}
+html[data-design="y"] .chip.gold{background:rgba(217,174,69,.16);color:var(--gold-2)}
+html[data-design="y"] .bar>i{background:var(--gold)}
+html[data-design="y"] :is(.pc,.cover)>img{filter:grayscale(1) contrast(1.05);opacity:.4}
+html[data-design="y"] .tabbar{margin:0 12px calc(8px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:24px;background:#17171B;border:1px solid var(--line)}
+html[data-design="y"] .tabbar a{border-radius:18px;min-height:50px;font-size:11px;font-weight:700;color:var(--muted);gap:3px}
+html[data-design="y"] .tabbar a.on{background:var(--gold);color:#140F00}
+html[data-design="y"] .tabbar a.on::before{display:none}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -1137,8 +1289,87 @@ const eventHeadX = (e) => { const up = e.status === "upcoming" && xOk(e);
 const toolsX = () => `<div class="scroll view-in x"><div class="xtop"><h1 class="xtitle" tabindex="-1" data-focus>Tools</h1><span class="xcount" data-keep>${TOOLS.length}</span></div>
   <div class="xidx">${TOOLS.map((t, i) => `<a href="#${t.id}" class="xidx-r"><span class="xidx-n" data-keep>${String(i + 1).padStart(2, "0")}</span><span class="xidx-b"><b>${esc(t.name)}</b><span>${esc(t.sub)}</span></span>${t.id === "form" ? `<span class="xst up">New</span>` : ""}${ic("chev", 18)}</a>`).join("")}</div></div>${tabbar("tools")}`;
 
+/* ============ Design Y «الحلبة» — preview only (?design=y): a modern sports app. Event strip, countdown ring, score cards
+   with real country flags (vendor/flags, MIT), fight cards for drama, source badges for news, motion when a screen opens.
+   No generated pictures. ============ */
+const DY = () => document.documentElement.getAttribute("data-design") === "y";
+const Y_FLAG = {"Afghanistan": "af", "Algeria": "dz", "Argentina": "ar", "Armenia": "am", "Australia": "au", "Austria": "at", "Bahrain": "bh", "Barbados": "bb", "Belgium": "be", "Brazil": "br", "BRA": "br", "Bulgaria": "bg", "Canada": "ca", "CAN": "ca", "Chile": "cl", "China": "cn", "Colombia": "co", "Croatia": "hr", "Cuba": "cu", "Curacao": "cw", "Czech Republic": "cz", "Denmark": "dk", "Dominican Republic": "do", "Egypt": "eg", "England": "gb", "Finland": "fi", "France": "fr", "Georgia": "ge", "Germany": "de", "GER": "de", "Ghana": "gh", "Greece": "gr", "Hong Kong": "hk", "Hungary": "hu", "India": "in", "Indonesia": "id", "Iran": "ir", "Iraq": "iq", "Ireland": "ie", "Italy": "it", "ITA": "it", "Jamaica": "jm", "Japan": "jp", "Jordan": "jo", "Kazakhstan": "kz", "Kenya": "ke", "Kuwait": "kw", "KUW": "kw", "Lebanon": "lb", "Libya": "ly", "Lithuania": "lt", "Malaysia": "my", "Mexico": "mx", "Morocco": "ma", "Netherlands": "nl", "New Zealand": "nz", "Nigeria": "ng", "Norway": "no", "Oman": "om", "Pakistan": "pk", "Peru": "pe", "Philippines": "ph", "Poland": "pl", "Portugal": "pt", "Qatar": "qa", "Romania": "ro", "Russia": "ru", "Saudi Arabia": "sa", "KSA": "sa", "Serbia": "rs", "Singapore": "sg", "Slovakia": "sk", "Slovenia": "si", "South Africa": "za", "South Korea": "kr", "Korea": "kr", "Spain": "es", "ESP": "es", "Sweden": "se", "SWE": "se", "Switzerland": "ch", "Syria": "sy", "Taiwan": "tw", "Thailand": "th", "Trinidad and Tobago": "tt", "Tunisia": "tn", "Turkey": "tr", "UAE": "ae", "United Arab Emirates": "ae", "UK": "gb", "United Kingdom": "gb", "GBR": "gb", "Ukraine": "ua", "USA": "us", "United States": "us", "Venezuela": "ve", "Vietnam": "vn", "Yemen": "ye", "Latvia": "lv", "Estonia": "ee", "Belarus": "by", "Uzbekistan": "uz", "Azerbaijan": "az", "Mongolia": "mn", "Costa Rica": "cr", "Panama": "pa", "Puerto Rico": "pr", "Bahamas": "bs", "Ecuador": "ec", "Uruguay": "uy", "Paraguay": "py", "Bolivia": "bo", "Iceland": "is", "Luxembourg": "lu", "Malta": "mt", "Cyprus": "cy", "Israel": "il", "Sudan": "sd", "Ethiopia": "et", "Cameroon": "cm", "Senegal": "sn", "Ivory Coast": "ci", "Zimbabwe": "zw", "Uganda": "ug", "Palestine": "ps", "Bangladesh": "bd", "Sri Lanka": "lk", "Nepal": "np", "Brunei": "bn", "Macau": "mo", "Montenegro": "me", "Bosnia and Herzegovina": "ba", "North Macedonia": "mk", "Albania": "al", "Moldova": "md", "Kosovo": "xk", "Scotland": "gb-sct", "Wales": "gb-wls", "Netherlands Antilles": "cw", "Aruba": "aw", "Guyana": "gy", "Suriname": "sr", "Haiti": "ht", "Honduras": "hn", "Guatemala": "gt", "El Salvador": "sv", "Nicaragua": "ni"};
+let Y_ANIM = true; setTimeout(() => { Y_ANIM = false; }, 1600);
+window.addEventListener("hashchange", () => { Y_ANIM = true; clearTimeout(window.Y_AT); window.Y_AT = setTimeout(() => { Y_ANIM = false; }, 900); });
+const yAnim = () => (Y_ANIM ? " yanim" : "");
+const yFlag = (country) => { const k = Y_FLAG[String(country || "").trim()]; return k ? `<img class="yflag" src="vendor/flags/${k}.svg" alt="" loading="lazy">` : ""; };
+const yPlaceCountry = (place) => { const p = String(place || "").split(",").map((x) => x.trim()); return p[p.length - 1] || ""; };
+const yInit = (n) => String(n || "").replace(/[^A-Za-z\u0600-\u06FF ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const ySrc = (s) => { const t = String(s || ""); return /fitness ?volt/i.test(t) ? ["FV", "fv"] : /muscle ?& ?fitness|muscleandfitness/i.test(t) ? ["M&F", "mf"] : /generation ?iron/i.test(t) ? ["GI", "gi"] : /ifbb/i.test(t) ? ["IFBB", "ifbb"] : /npc/i.test(t) ? ["NPC", "npc"] : [t.slice(0, 2).toUpperCase() || "BB", "x"]; };
+const yOk = (e) => e && e.start instanceof Date && !isNaN(e.start) && e.date !== "Date not announced";
+const yMon = (d, long) => S.lang === "ar" ? ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"][d.getMonth()] : (long ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])[d.getMonth()];
+const yShort = (n) => String(n || "").replace(/\s*\b20\d\d\b/, "").replace(/\s+Pro$/i, "").trim();
+const ySh = (title, link) => `<div class="ysh"><h2>${title}</h2>${link || ""}</div>`;
+const yDot = (e) => `<i class="ydot ${e.status === "live" ? "live" : e.status === "finished" ? "fin" : "up"}"></i>`;
+const yStrip = () => { const list = shownEvents().filter((e) => (e.status === "live" || e.status === "upcoming") && yOk(e)).sort((a, b) => (a.status === "live" ? -1 : 0) - (b.status === "live" ? -1 : 0) || a.start - b.start).slice(0, 10);
+  if (!list.length) return "";
+  return `<div class="ystrip" aria-label="Next events">${list.map((e, i) => `<a href="#event-${e.id}" class="ychip${i ? "" : " on"}">${yDot(e)}<span class="ychip-d" data-keep>${e.start.getDate()} ${yMon(e.start)}</span><b>${esc(yShort(e.name))}</b></a>`).join("")}</div>`; };
+const yHero = () => { const list = nextEvents(); if (!list.length) return ""; const e = list[0], on = !!S.remind[e.id];
+  const days = Math.max(0, Math.ceil((e.start - Date.now()) / 864e5)), p = Math.max(0.04, 1 - Math.min(days, 120) / 120), C = 2 * Math.PI * 52;
+  return `<section class="yhero yin" style="--i:1" data-cd="${e.start.getTime()}">
+    <div class="yhero-top"><div class="yhero-txt"><span class="ykick">${yDot(e)} Next event</span><a href="#event-${e.id}" class="yhero-t">${esc(e.name)}</a>
+      <span class="yhero-m">${yFlag(yPlaceCountry(e.place))}<span>${esc(e.place)}</span></span><span class="yhero-m"><span>${esc(e.date)}</span></span></div>
+      <div class="yring" role="timer" aria-label="Time until it starts"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" style="--c:${C.toFixed(1)};stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C * (1 - p)).toFixed(1)}"/></svg><div><b data-u="d" data-keep>0</b><span>Days</span></div></div></div>
+    <div class="ycd">${[["h", "Hours"], ["m", "Min"], ["s", "Sec"]].map(([u, l]) => `<div><b data-u="${u}" data-keep>00</b><span>${l}</span></div>`).join("")}</div>
+    <div class="ybtns"><a href="#event-${e.id}" class="ybtn gold">See event</a><button class="ybtn" aria-pressed="${on}" data-act="remind" data-v="${e.id}">${ic("bell", 17)} ${on ? "Saved" : "Remind me"}</button></div></section>`; };
+const yRow = (p, name, sub, country, href) => `<${href ? `a href="${href}"` : "div"} class="yrow"><span class="ymed m${p}" data-keep>${p}</span>${yFlag(country)}<span class="yrow-n"><b>${esc(name)}</b><span>${sub}</span></span>${country ? `<span class="yrow-c">${esc(country)}</span>` : ""}</${href ? "a" : "div"}>`;
+const yResults = (i0) => { let out = "", i = i0;
+  const e = S.country === "kw" ? EV("kwpro26") : null;
+  if (e && e.res && e.res.classic && e.res.physique) out += `<div class="ycard yin" style="--i:${i++}"><a href="#event-kwpro26" class="ycard-h"><div><b>${esc(e.name)}</b><span>${esc(e.place)} · ${esc(e.date)}</span></div><span class="ypill">${yFlag("Kuwait")}<span>Kuwait</span></span></a>
+    ${[[1, e.res.classic[0], "Classic Physique"], [1, e.res.physique[0], "Men's Physique"], [3, e.res.classic[2], "Top Kuwaiti"]].filter(([, r]) => r).map(([p, r, d]) => yRow(p, r[0], d, r[1], athLink(r[0], e.id))).join("")}</div>`;
+  if (S.country === "sa") out += `<div class="ycard yin" style="--i:${i++}"><div class="ycard-h"><div><b>Top Saudi result</b><span>Romania Muscle Fest Pro 2026 · Nov 7–8, 2026</span></div><span class="ypill">${yFlag("Saudi Arabia")}<span>Saudi Arabia</span></span></div>${yRow(1, "Ahmed Juraybi", "Men's Open", "Saudi Arabia")}<a class="ycard-src" href="https://generationiron.com/2026-romania-muscle-fest-pro-results/" target="_blank" rel="noopener">${GI} ${ic("ext", 13, 2)}</a></div>`;
+  out += `<div class="ycard yin" style="--i:${i++}"><div class="ycard-h"><div><b>2026 Olympia champions</b><span>Las Vegas · Sep 24–27, 2026</span></div><span class="ypill">${yFlag("USA")}<span>Olympia</span></span></div>${CHAMPS.map(([d, w]) => yRow(1, w.split(" · ")[0], d + (w.includes(" · ") ? " · " + w.split(" · ")[1] : ""), "")).join("")}<a class="ycard-src" href="https://fitnessvolt.com/2026-mr-olympia-results/" target="_blank" rel="noopener">${FV} ${ic("ext", 13, 2)}</a></div>`;
+  return out + AUTO.res.slice(0, 5).map((n) => yNews(n, i++)).join(""); };
+const yNews = (n, i) => { const [b, k] = ySrc(n.src || FV); return `<a href="${esc(n.url)}" target="_blank" rel="noopener" class="ynews yin" style="--i:${Math.min(i, 12)}"><span class="ysb ${k}" data-keep>${esc(b)}</span><span class="ynews-b"><b dir="auto" data-keep>${esc(S.lang === "ar" && n.ar ? n.ar : n.t)}</b><span><bdi data-keep>${esc(n.src || FV)}</bdi> · <bdi>${esc(n.date)}</bdi></span></span></a>`; };
+const yFight = (x, i) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="yfight yin" style="--i:${i}"><div class="yfight-top"><span class="ytag">${esc(x.tag)}</span><span class="ymeta">${esc(x.date)}</span></div>
+  <div class="yfight-vs"><div class="yfighter"><span class="yav" data-keep>${esc(yInit(x.a))}</span><b>${esc(x.a)}</b></div><span class="yvs">${S.lang === "ar" ? "ضد" : "VS"}</span><div class="yfighter"><span class="yav b" data-keep>${esc(yInit(x.b))}</span><b>${esc(x.b)}</b></div></div>
+  <b class="yfight-t">${esc(x.t)}</b><p>${esc(x.d)}</p><span class="ymeta">${esc(x.src)}</span></a>`;
+const yEvRow = (e, i) => `<a href="#event-${e.id}" class="yev yin" style="--i:${Math.min(i, 12)}"><span class="yev-d" data-keep>${yOk(e) ? `<b>${e.start.getDate()}</b><i>${yMon(e.start)}</i>` : `<b>—</b><i>${S.lang === "ar" ? "لاحقاً" : "TBA"}</i>`}</span><span class="yev-b"><b>${esc(e.name)}</b><span>${yFlag(yPlaceCountry(e.place))}<span>${esc(e.place)}</span></span></span>${e.status === "live" ? `<span class="ypill live">Live now</span>` : e.status === "finished" ? `<span class="ypill">Results</span>` : e.country === S.country ? `<span class="ypill gold">${S.country === "sa" ? "Saudi Arabia" : "Kuwait"}</span>` : ""}${ic("chev", 16)}</a>`;
+const homeY = () => { const f = S.feed || "all", on = (k) => f === "all" || f === k; let i = 2;
+  return `<div class="scroll view-in y${yAnim()}">
+    <header class="yhead"><a href="#home" class="ylogo" data-keep aria-label="BB365">BB<span>365</span></a><div class="yhead-b">${langBtn("yib")}<a href="#search" class="yib" aria-label="Search">${ic("search", 20)}</a><a href="#alerts" class="yib" aria-label="Alerts${unseenN() ? ", " + unseenN() + " new" : ""}">${ic("bell", 20)}${unseenN() ? '<i class="badge-dot"></i>' : ""}</a><a href="#profile" class="yib" aria-label="My profile">${ic("user", 20)}</a></div></header>
+    ${f === "all" ? yStrip() : ""}
+    <div class="seg" role="group" aria-label="Filter the feed">${[["all", "All"], ["results", "Results"], ["drama", "Drama"], ["news", "News"]].map(([k, l]) => `<button aria-pressed="${f === k}" data-act="feed" data-v="${k}">${l}</button>`).join("")}</div>
+    ${f === "all" ? yHero() : ""}
+    ${on("results") ? `<section class="ysec">${ySh("Latest results", `<a href="#rankings" class="ylink">Rankings</a>`)}${yResults(i++)}</section>` : ""}
+    ${on("drama") ? `<section class="ysec">${ySh("Drama")}${DRAMA.slice(0, f === "all" ? 2 : 20).map((x, k) => yFight(x, i + k)).join("")}${AUTO.drama.slice(0, 5).map((n, k) => yNews(n, i + k + 2)).join("")}</section>` : ""}
+    ${on("news") ? `<section class="ysec">${ySh("Latest news")}${NEWS.slice(0, f === "all" ? 6 : 30).map((n, k) => yNews(n, i + k)).join("")}</section>` : ""}
+    ${f === "all" ? `<section class="ysec">${ySh("Compete and train")}<div class="ygo-row">${[["#predict", "Predictions", "Pick the winners"], ["#groups", "Challenges", "Compete with friends"], ["#coach", "Smart coach", "A plan built for you"]].map(([h, t, d]) => `<a href="${h}" class="ygo">${ic("chev", 16)}<b>${t}</b><span>${d}</span></a>`).join("")}</div></section>` : ""}
+    ${f === "all" ? `<section class="ysec">${ySh("Upcoming events", `<a href="#events" class="ylink">See all</a>`)}<div class="ylist">${localFirst(shownEvents().filter((x) => x.status === "upcoming")).slice(1, 5).map(yEvRow).join("")}</div></section>` : ""}
+    <p class="note" style="padding:16px 20px 0">Headlines and events open their original source.</p>
+  </div>${tabbar("home")}`; };
+const eventsY = () => {
+  const all = shownEvents().filter((e) => S.filter === "all" || e.status === S.filter);
+  const by = (list, dir) => list.slice().sort((a, b) => yOk(a) && yOk(b) ? dir * (a.start - b.start) : yOk(a) ? -1 : yOk(b) ? 1 : 0);
+  let k = 0;
+  const block = (list) => { let last = null, out = ""; list.forEach((e) => { const m = yOk(e) ? e.start.getFullYear() * 12 + e.start.getMonth() : "tba";
+      if (m !== last) { last = m; out += `<div class="ymon" data-keep>${yOk(e) ? yMon(e.start, true) + " " + e.start.getFullYear() : S.lang === "ar" ? "لم يُعلن الموعد" : "Date not announced"}</div>`; }
+      out += yEvRow(e, k++); }); return out; };
+  const body = block(by(all.filter((e) => e.status === "live"), 1)) + block(by(all.filter((e) => e.status === "upcoming"), 1)) + block(by(all.filter((e) => e.status === "finished"), -1));
+  return `<div class="scroll view-in y${yAnim()}"><div class="ytop"><h1 class="ytitle" tabindex="-1" data-focus>Events</h1><span class="ycount" data-keep>${all.length}</span></div>
+    <div class="seg" role="group" aria-label="Filter events">${[["all", "All"], ["upcoming", "Upcoming"], ["live", "Live"], ["finished", "Finished"]].map(([k2, l]) => `<button aria-pressed="${S.filter === k2}" data-act="filter" data-v="${k2}">${l}</button>`).join("")}</div>
+    <div class="ylist" style="padding:0 16px">${body || `<div class="ycard" style="padding:24px;text-align:center"><b>${S.filter === "live" ? "No show is live right now" : "Nothing here yet"}</b></div>`}</div></div>${tabbar("events")}`; };
+const eventHeadY = (e) => { const up = e.status === "upcoming" && yOk(e); const days = up ? Math.max(0, Math.ceil((e.start - Date.now()) / 864e5)) : 0, p = Math.max(0.04, 1 - Math.min(days, 120) / 120), C = 2 * Math.PI * 52;
+  return `<div class="yevh yin" style="--i:0"><div class="yevh-top"><a href="#events" class="yib round" aria-label="Back to events">${ic("back")}</a>${e.status === "finished" ? "" : `<button class="yib round" aria-label="Save event" aria-pressed="${!!S.remind[e.id]}" data-act="remind" data-v="${e.id}" style="${S.remind[e.id] ? "color:var(--gold)" : ""}">${ic("bookmark")}</button>`}</div>
+    <span class="ykick">${yDot(e)}<span>${e.status === "live" ? "Live now" : e.status === "finished" ? "Finished" : "Upcoming"}</span>${e.fed && e.fed !== "—" ? `<span class="ymeta">·</span><bdi class="ymeta" data-keep>${esc(e.fed)}</bdi>` : ""}</span>
+    <div class="yevh-row"><div style="flex:1;min-width:0"><h1 class="yevh-t" tabindex="-1" data-focus>${esc(e.name)}</h1><span class="yhero-m">${yFlag(yPlaceCountry(e.place))}<span>${esc(e.place)}</span></span><span class="yhero-m"><span>${esc(e.date)}</span></span></div>
+    ${up ? `<div class="yring sm" data-cd="${e.start.getTime()}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" style="--c:${C.toFixed(1)};stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C * (1 - p)).toFixed(1)}"/></svg><div><b data-u="d" data-keep>0</b><span>Days</span></div></div>` : ""}</div></div>`; };
+const yUnit = (id) => { const ar = S.lang === "ar";
+  if (id === "progress" && S.log && S.log.length) return S.log[S.log.length - 1].w + (ar ? " كغ" : " kg");
+  if (id === "bodyfat" && S.body && S.body.bf) return Math.round(S.body.bf) + "%";
+  return { coach: ar ? "خطة" : "PLAN", form: ar ? "عدّة" : "REPS", nutrition: ar ? "سعرة" : "kcal", food: ar ? "غ" : "g", studies: ar ? "بحث" : "STUDY", facts: "?", prep: ar ? "يوم" : "DAYS", progress: ar ? "كغ" : "kg", onerm: "1RM", bodyfat: "%" }[id] || ""; };
+const toolsY = () => `<div class="scroll view-in y${yAnim()}"><div class="ytop"><h1 class="ytitle" tabindex="-1" data-focus>Tools</h1></div>
+  <div class="ytools">${[...TOOLS.filter((t) => t.id === "form"), ...TOOLS.filter((t) => t.id !== "form")].map((t, i) => t.id === "form" ? `<a href="#form" class="ytool wide yin" style="--i:${i}"><span class="ytool-u" data-keep>${yUnit(t.id)}</span><span class="ypill gold">New</span><b>${esc(t.name)}</b><span class="ytool-s">${esc(t.sub)}</span><svg class="ywave" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 20 40, 25 8, 45 8 S 70 52, 90 52 S 115 10, 135 10 S 160 50, 180 50 S 205 12, 225 12 S 250 48, 270 48 S 290 30, 300 30" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>`
+    : `<a href="#${t.id}" class="ytool yin" style="--i:${i}"><span class="ytool-u" data-keep>${yUnit(t.id)}</span><b>${esc(t.name)}</b><span class="ytool-s">${esc(t.sub)}</span></a>`).join("")}</div></div>${tabbar("tools")}`;
+
 SCREENS.home = () => {
   if (DX()) return homeX();
+  if (DY()) return homeY();
   const e = homeEv(); const f = S.feed || "all"; const on = (k) => f === "all" || f === k;
   return `
   <div class="scroll view-in">
@@ -1164,7 +1395,7 @@ SCREENS.home = () => {
   </div>${tabbar("home")}`;
 };
 
-SCREENS.events = () => DX() ? eventsX() : `
+SCREENS.events = () => DX() ? eventsX() : DY() ? eventsY() : `
   <div class="scroll view-in">
     <div class="top"><h1 class="title" tabindex="-1" data-focus>Events</h1></div>
     <div class="seg" role="group" aria-label="Filter events">${[["all", "All"], ["upcoming", "Upcoming"], ["live", "Live"], ["finished", "Finished"]].map(([k, l]) => `<button aria-pressed="${S.filter === k}" data-act="filter" data-v="${k}">${l}</button>`).join("")}</div>
@@ -1214,7 +1445,7 @@ SCREENS.event = (id) => {
     : e.status === "upcoming" ? `<button class="btn line" style="flex:1" data-act="remind" data-v="${e.id}">${ic("bell", 18)} ${S.remind[e.id] ? "Reminder on" : "Remind me when it opens"}</button>` : e.status === "live" ? `<a href="#predict" class="btn gold" style="flex:1">${ic("trophy", 18)} Predict the winners</a>` : "";
   return `
   <div class="scroll view-in" style="gap:20px;padding-bottom:24px">
-    ${DX() ? eventHeadX(e) : `<div class="cover" style="height:300px"><img src="${IMG[e.img]}" alt="">
+    ${DX() ? eventHeadX(e) : DY() ? eventHeadY(e) : `<div class="cover" style="height:300px"><img src="${IMG[e.img]}" alt="">
       <div class="cover-top"><a href="#events" class="ibtn glass" aria-label="Back to events">${ic("back")}</a>${e.status === "finished" ? "" : `<button class="ibtn glass" aria-label="Save event" aria-pressed="${!!S.remind[e.id]}" data-act="remind" data-v="${e.id}" style="${S.remind[e.id] ? "color:var(--gold-2);border-color:var(--gold)" : ""}">${ic("bookmark")}</button>`}</div>
       <div style="position:absolute;left:20px;right:20px;bottom:18px;display:flex;flex-direction:column;gap:8px"><div>${evChip(e)}</div><h1 class="disp" tabindex="-1" data-focus style="font-weight:800;font-size:38px;line-height:1;text-transform:uppercase">${esc(e.name)}</h1><div class="pc-sub">${ic("pin", 14)}<span>${esc(e.place)} · ${esc(e.date)}</span></div></div></div>`}
     <div class="seg tight" role="tablist" aria-label="Event sections">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${S.evTab === k}" aria-pressed="${S.evTab === k}" data-act="evTab" data-v="${k}">${l}</button>`).join("")}</div>
@@ -1579,7 +1810,7 @@ function bodyOut(kind) {
     <div class="two"><div class="fact"><span>Water</span><b class="disp num" style="font-size:28px;line-height:1">${(s.w * 0.035).toFixed(1)} L</b><span>about 35 ml per kg</span></div><div class="fact"><span>Fiber</span><b class="disp num" style="font-size:28px;line-height:1">${rnd(kcal / 1000 * 14)} g</b><span>14 g per 1,000 kcal</span></div></div>
     <p class="note">Protein is set at ${PROT[g]} g per kg for this goal and fat at about 25% of calories. This is general guidance, not medical advice. If you have a health condition, check with a doctor or dietitian.</p>`;
 }
-SCREENS.tools = () => DX() ? toolsX() : `
+SCREENS.tools = () => DX() ? toolsX() : DY() ? toolsY() : `
   <div class="scroll view-in">
     <div class="top"><h1 class="title" tabindex="-1" data-focus>Tools</h1></div>
     ${TOOLS_LAYOUT === "featured" ? `<div class="sec">${toolTile(TOOLS[0], true)}</div><div class="sec"><div class="tgrid">${TOOLS.slice(1).map((t) => toolTile(t)).join("")}</div></div>`
