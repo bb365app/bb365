@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-21T18:54:23Z",
+ "updated": "2026-12-22T15:53:43Z",
  "items": [
+  {
+   "t": "2026 India Pro Results: Vahid Badpei Wins Classic Physique",
+   "url": "https://fitnessvolt.com/2026-india-pro-results/",
+   "src": "Fitness Volt",
+   "date": "Dec 22, 2026",
+   "ts": 1797922700,
+   "ic": "trophy",
+   "kind": "result"
+  },
+  {
+   "t": "Wesley Vissers Talks Bulking & Cheat Meals, Smashes Arm Workout Ahead of 2027 Arnold Classic",
+   "url": "https://fitnessvolt.com/wesley-vissers-arm-workout-for-2027-arnold-classic/",
+   "src": "Fitness Volt",
+   "date": "Dec 21, 2026",
+   "ts": 1797884179,
+   "ic": "flame",
+   "kind": "news"
+  },
   {
    "t": "Bodybuilding Legend Jay Cutler Breaks Down the Best Forms of Cardio to Burn Fat",
    "url": "https://fitnessvolt.com/jay-cutler-shares-top-cardio-for-fat-burn/",
@@ -56,39 +74,12 @@
    "kind": "news"
   },
   {
-   "t": "Coach Hany Rambod Reveals His Top 3 Exercises for 3D Shoulders",
-   "url": "https://fitnessvolt.com/hany-rambod-top-exercises-for-3d-shoulders/",
-   "src": "Fitness Volt",
-   "date": "Dec 18, 2026",
-   "ts": 1797611221,
-   "ic": "dumbbell",
-   "kind": "news"
-  },
-  {
    "t": "2027 Olympia Returns to Las Vegas as Dates and Location Officially Announced",
    "url": "https://www.muscleandfitness.com/flexonline/flex-news/2027-olympia-returns-to-las-vegas-as-dates-and-location-officially-announced/",
    "src": "Muscle & Fitness",
    "date": "Dec 18, 2026",
    "ts": 1797599054,
    "ic": "trophy",
-   "kind": "news"
-  },
-  {
-   "t": "IFBB Pro League Releases Official Schedule for 2027",
-   "url": "https://fitnessvolt.com/ifbb-pro-league-2027-schedule/",
-   "src": "Fitness Volt",
-   "date": "Dec 17, 2026",
-   "ts": 1797547913,
-   "ic": "trophy",
-   "kind": "news"
-  },
-  {
-   "t": "2027 Arnold Classic UK Announces Official Bodybuilding Lineups",
-   "url": "https://fitnessvolt.com/2027-arnold-classic-uk-bodybuilding-lineups/",
-   "src": "Fitness Volt",
-   "date": "Dec 17, 2026",
-   "ts": 1797531214,
-   "ic": "news",
    "kind": "news"
   },
   {
