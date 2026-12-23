@@ -65,7 +65,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir _site
-          cp -r vendor _site/
+          cp -r vendor img _site/
           cp index.html news.json news_ar.json events.json events_manual.json streams.json streams_auto.json athletes.json athletes_ar.json competitors.json foods.json og.jpg manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png _site/
 
       - uses: actions/configure-pages@v5
