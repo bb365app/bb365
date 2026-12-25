@@ -11,7 +11,7 @@ const isDay = () => S.food.day === today();
 /* one short line for each tool, from what this phone already knows */
 const LINE = {
   coach: () => { const p = S.coachPlan; if (!p) return t("A weekly plan that fits you, in a minute", "خطة أسبوعية على مقاسك في دقيقة"); const d = p.days[todayIs()]; return d ? t(`Today: ${TYPE[d.t][0]}, about ${minutes(d)} min`, `اليوم: ${TYPE[d.t][1]}، نحو ${minutes(d)} دقيقة`) : t("Rest day", "اليوم راحة"); },
-  form: () => t("Film a set, get a score for every rep", "صوّر جولة وخذ درجة لكل عدّة"),
+  form: () => { const r = S.form[S.form.length - 1]; return r ? t(`Last set: ${r.s} of 100 on ${fDate(r.d, false)}`, `آخر جولة: ${r.s} من 100 في ${fDate(r.d, false)}`) : t("Film a set, get a score for every rep", "صوّر جولة وخذ درجة لكل عدّة"); },
   onerm: () => { const L = [["bench", t("bench", "بنش")], ["squat", t("squat", "سكوات")], ["dead", t("deadlift", "ديدلفت")]].filter(([k]) => n0(S.orm.best && S.orm.best[k]) > 0); return L.length ? L.map(([k, l]) => `${l} ${kg(S.orm.best[k])}`).join(ar() ? "، " : ", ") + t(" kg", " كجم") : t("Your one-rep max, and how to load the bar", "أقصى وزن لعدّة واحدة، وكيف تحمّل البار"); },
   posing: () => t("The judge calls the pose, you hold it", "الحكم ينادي الوضعية وأنت تثبت"),
   food: () => { use("foods"); const F = DB.foods, T = target(S.body); if (isDay() && F && Object.keys(S.food.items).length) { const k = sum(Object.entries(S.food.items).map(([id, g]) => [F.by[id], g]).filter(([f]) => f))[0]; return T ? t(`${num(k)} of ${num(T.kcal)} kcal today`, `اليوم ${num(k)} من ${num(T.kcal)} سعرة`) : t(`${num(k)} kcal today`, `اليوم ${num(k)} سعرة`); } return t("Write down your day, or get one ready to cook", "سجّل أكلك، أو خذ يومًا جاهزًا"); },

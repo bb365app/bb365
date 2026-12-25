@@ -6,3 +6,4 @@ speaker-high
 speaker-slash
 images
 first-aid-kit
+device-mobile

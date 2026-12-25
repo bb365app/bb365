@@ -66,7 +66,7 @@ export const SPLIT = {
   5: { name: "Upper / Lower + Push Pull Legs", ar: "علوي وسفلي، ثم دفع وسحب وأرجل", days: ["upper", "lower", null, "push", "pull", "legs", null] },
   6: { name: "Push Pull Legs", ar: "دفع وسحب وأرجل", days: ["push", "pull", "legs", "push", "pull", "legs", null] },
 };
-export const TYPE = { full: ["Full body A", "الجسم كامل A", "yel", "open"], fullB: ["Full body B", "الجسم كامل B", "grn", "classic"], upper: ["Upper", "علوي", "red", "most"], lower: ["Lower", "سفلي", "blue", "dead"], push: ["Push", "دفع", "red", "press"], pull: ["Pull", "سحب", "blue", "d212"], legs: ["Legs", "أرجل", "yel", "dead"] };
+export const TYPE = { full: ["Full body A", "الجسم كامل A", "yel", "open"], fullB: ["Full body B", "الجسم كامل B", "grn", "classic"], upper: ["Upper", "علوي", "red", "most"], lower: ["Lower", "سفلي", "blue", "squat"], push: ["Push", "دفع", "red", "press"], pull: ["Pull", "سحب", "blue", "d212"], legs: ["Legs", "أرجل", "yel", "squat"] };
 export const planName = (p) => { const s = Object.values(SPLIT).find((x) => x.name === p.name); return s ? t(s.name, s.ar) : p.name; };
 const COUNT = { 45: 5, 60: 6, 75: 7, 90: 8 };
 /* sets, reps and rest for one exercise; rank is its place in the day */

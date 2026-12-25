@@ -8,6 +8,7 @@ def J(a,P):
     press={**spine(-7),**headp(-10,0),**arms([.72,.68,.1],[.12,.99,.02],[.02,.99,.05],clav=24,sh=16),**both(**LEG(.26,.1,-.1,.14)),**H()}
     hold={**spine(-9),**headp(-14,0),**arms([.62,.78,.1],[-.1,.99,.06],[-.05,.99,.05],clav=24,sh=16),**both(**LEG(.26,.1,-.1,.14)),**H()}
     cross={**spine(-6),**headp(2,-16),**arm('L',[.42,-.84,.34],[-.93,.12,.34],[-.95,.18,.1],clav=2,fwd=16),**arm('R',[.42,-.84,.34],[-.9,-.06,.44],[-.9,-.1,.4],clav=2,fwd=16),**both(**LEG()),**H(.8,.8)}
+    squat={**spine(26),**headp(-22,0),**arms([.46,-.86,-.24],[.2,.93,-.12],[.1,.7,-.1],clav=4,fwd=-14),**both(upperleg01=dict(dir=[.42,-.2,.88]),upperleg02=dict(dir=[.42,-.2,.88]),lowerleg01=dict(dir=[.06,-.92,-.38]),lowerleg02=dict(dir=[.06,-.92,-.38])),**H()}
     R25,B20,Y15=(2.55,.62,8),(2.55,.52,9),(2.2,.42,10)
     # name: pose, division palette, yaw, wear, extra, size (w,h), scale, centre
     return {
@@ -17,18 +18,19 @@ def J(a,P):
      'physique':(P['phy'],'physique',18,'shorts',None,(900,1250),80,(0,2.5)),
      'wheelchair':(P['sit'],'wheelchair',-24,None,'chair',(1000,1250),86,(.3,3.2)),
      'most':(P['most'],'iron',-10,None,None,(1000,1000),100,(0,4.6)),
-     'side':(P['side'],'iron',66,None,None,(800,1100),90,(.2,3.4)),
-     'lat':(P['lat'],'iron',0,None,None,(1000,1100),92,(0,3.6)),
+     'side':(P['side'],'iron',66,None,None,(800,1260),90,(.2,4.3)),
+     'lat':(P['lat'],'iron',0,None,None,(1000,1260),92,(0,4.5)),
      'win':(hold,'iron',0,None,'cup',(1000,1350),68,(0,6.9)),
      'press':(press,'iron',0,None,('bar',[R25,B20,Y15]),(1500,1300),62,(0,6.6)),
      'dead':(dead,'iron',0,None,('bar',[R25,R25,B20]),(1500,1150),72,(0,2.6)),
-     'curl':(curl,'iron',58,None,'db',(800,1100),84,(.3,3.0)),
+     'curl':(curl,'iron',58,None,'db',(1180,1260),84,(1.3,3.95)),
+     'squat':(squat,'iron',52,None,('bar',[(2.05,.5,9),(2.05,.5,9)]),(1400,1300),78,(0,2.0)),
      'cross':(cross,'iron',-6,None,None,(900,1000),104,(0,5.0)),
      'blat':(P['blat'],'iron',180,None,None,(1000,1180),92,(0,3.9)),
-     'tri':(P['tri'],'iron',64,None,None,(800,1100),90,(.1,3.4)),
+     'tri':(P['tri'],'iron',64,None,None,(800,1260),90,(.1,4.3)),
      'abs':(P['abs'],'iron',-10,None,None,(940,1150),90,(0,3.4)),
      'phyb':(P['phy'],'physique',196,'shorts',None,(900,1250),80,(0,2.5)),
-     'tape':(P['lat'],'iron',0,None,'tape',(1000,1100),92,(0,3.6)),
+     'tape':(P['lat'],'iron',0,None,'tape',(1000,1260),92,(0,4.5)),
     }
 def run(a,P,name,k=1.,seed=1,spec=None):
     sp,div,yaw,wear,ex,(w,h),s,(cx,cy)=J(a,P)[name]; sp=spec or sp; extra=None

@@ -28,7 +28,7 @@ const fill = (saved) => ({
   coach: { goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [], ...obj(saved.coach) }, coachPlan: saved.coachPlan || null,
   food: obj(saved.food).v === 2 && obj(saved.food.items, null) ? saved.food : { v: 2, day: "", items: {} },
   alerts: { shows: true, results: true, follow: true, news: true, ...obj(saved.alerts) },
-  skin: saved.skin === "chalk" ? "chalk" : "iron", quiz: obj(saved.quiz), replay: obj(saved.replay), duels: obj(saved.duels), rpAt: obj(saved.rpAt), unsent: obj(saved.unsent), meal: obj(saved.meal), orm: obj(saved.orm), fat: obj(saved.fat), marks: obj(saved.marks), lifts: obj(saved.lifts), gymDays: obj(saved.gymDays), eaten: obj(saved.eaten), posing: obj(saved.posing), brand: saved.brand || "",
+  skin: saved.skin === "chalk" ? "chalk" : "iron", quiz: obj(saved.quiz), replay: obj(saved.replay), duels: obj(saved.duels), rpAt: obj(saved.rpAt), unsent: obj(saved.unsent), meal: obj(saved.meal), orm: obj(saved.orm), fat: obj(saved.fat), marks: obj(saved.marks), lifts: obj(saved.lifts), gymDays: obj(saved.gymDays), eaten: obj(saved.eaten), posing: obj(saved.posing), form: arr(saved.form), brand: saved.brand || "",
 });
 export const S = fill(saved);
 /* "delete what this phone keeps": everything goes except the language, the look and the country */

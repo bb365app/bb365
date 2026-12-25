@@ -7,3 +7,4 @@ export { Prep } from "./prep.jsx";
 export { Progress } from "./progress.jsx";
 export { Posing } from "./posing.jsx";
 export { Studies, Facts } from "./learn.jsx";
+export { Form } from "./form.jsx";
