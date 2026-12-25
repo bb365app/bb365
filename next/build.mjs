@@ -14,10 +14,11 @@ writeFileSync(join(root, "src/js/icons.gen.js"), "// written by build.mjs from P
 const r = await esbuild.build({ entryPoints: [join(root, "src/js/main.jsx")], bundle: true, minify: !process.argv.includes("--dev"), format: "esm", splitting: true, outdir: join(root, out), entryNames: "app", chunkNames: "js/[name]-[hash]", target: ["es2020", "safari15"], jsx: "automatic", jsxImportSource: "preact", define: { __PREVIEW__: String(preview) }, legalComments: "none", logLevel: "warning", metafile: true });
 const css = readdirSync(join(root, "src/css")).sort().map((f) => readFileSync(join(root, "src/css", f), "utf8")).join("\n");
 writeFileSync(join(root, out, "app.css"), (await esbuild.transform(css, { loader: "css", minify: true, target: ["safari15"] })).code);
-const v = Date.now().toString(36);
-writeFileSync(join(root, out, "index.html"), readFileSync(join(root, "src/index.html"), "utf8").replaceAll("{{v}}", v));
+const v = Date.now().toString(36), NAME = readFileSync(join(root, "src/js/brand.js"), "utf8").match(/name: "([^"]+)"/)[1];
+const DESC = "Men's bodybuilding for the Gulf and the world, in Arabic and English: official pro results, the show calendar, the road to the Olympia, rankings, athletes, predictions and gym tools. Every result and headline links to its source.";
+writeFileSync(join(root, out, "index.html"), readFileSync(join(root, "src/index.html"), "utf8").replaceAll("{{v}}", v).replaceAll("{{name}}", NAME).replace("{{descKey}}", preview ? "claude:search" : "description").replaceAll("{{desc}}", DESC));
 for (const d of ["img", "fonts"]) cpSync(join(root, d), join(root, out, d), { recursive: true });
-for (const f of ["people.json", "olympia.json", "ar.json", "countries.json"]) cpSync(join(root, "data", f), join(root, out, "data", f));
+for (const f of ["people.json", "race.json", "ar.json", "countries.json", "lineups.json"]) cpSync(join(root, "data", f), join(root, out, "data", f));
 // the live site's own data files, written by its robots
 for (const f of ["news.json", "news_ar.json", "events.json", "events_manual.json", "competitors.json", "streams.json", "streams_auto.json", "foods.json"]) { const s = process.env.LIVE_DATA && existsSync(join(process.env.LIVE_DATA, f)) ? join(process.env.LIVE_DATA, f) : join(live, f); cpSync(s, join(root, out, "data", f)); }
 if (existsSync(join(live, "vendor"))) cpSync(join(live, "vendor"), join(root, out, "vendor"), { recursive: true });

@@ -1,0 +1,292 @@
+{
+ "note": "Line-ups announced before the official competitor list is out. Checked by hand; each has its source.",
+ "shows": {
+  "Arnold Classic 2027": {
+   "start": "2027-03-04",
+   "url": "https://fitnessvolt.com/2027-arnold-classic-official-rosters-revealed/",
+   "src": "Fitness Volt",
+   "from": "Arnold Sports (Instagram, Dec 1, 2026)",
+   "checked": "2026-12-25",
+   "divs": {
+    "open": [
+     [
+      "Andrew Jacked",
+      "andrew-jacked",
+      "AE"
+     ],
+     [
+      "Nick Walker",
+      "nick-walker",
+      "US"
+     ],
+     [
+      "Samson Dauda",
+      "samson-dauda",
+      "GB"
+     ],
+     [
+      "Brandon Curry",
+      "brandon-curry",
+      "US"
+     ],
+     [
+      "Mohamed Foda",
+      "mohamed-foda",
+      "AE"
+     ],
+     [
+      "Akim Williams",
+      "akim-williams",
+      "US"
+     ],
+     [
+      "Hadi Choopan",
+      "hadi-choopan",
+      "IR"
+     ],
+     [
+      "Blessing Awodibu",
+      "blessing-awodibu",
+      "US"
+     ],
+     [
+      "Sasan Heirati",
+      "sasan-heirati",
+      "GB"
+     ],
+     [
+      "Patrick Moore",
+      "patrick-moore",
+      "US"
+     ],
+     [
+      "Leandro Sencini Peres",
+      "leandro-sencini-peres",
+      "BR"
+     ],
+     [
+      "Eric Wood",
+      "eric-wood",
+      "US"
+     ]
+    ],
+    "classic": [
+     [
+      "Mohammad Ali",
+      "mohammad-ali",
+      "AT"
+     ],
+     [
+      "Michael Daboul",
+      "michael-daboul",
+      "SY"
+     ],
+     [
+      "Caleb Gelin",
+      "",
+      ""
+     ],
+     [
+      "Mike Sommerfeld",
+      "mike-sommerfeld",
+      "DE"
+     ],
+     [
+      "Logan Franklin",
+      "logan-franklin",
+      "US"
+     ],
+     [
+      "Diego Galindo",
+      "",
+      ""
+     ],
+     [
+      "Chen Kang",
+      "chen-kang",
+      "CN"
+     ],
+     [
+      "Wesley Vissers",
+      "wesley-vissers",
+      "NL"
+     ],
+     [
+      "Matheus Menegate",
+      "matheus-menegate-piccioli",
+      "BR"
+     ],
+     [
+      "Joaquim Camps Angel",
+      "joaquim-camps-angel",
+      "ES"
+     ],
+     [
+      "Piotr Wojtowicz",
+      "piotr-wojtowicz",
+      "PL"
+     ],
+     [
+      "Terrence Ruffin",
+      "terrence-ruffin",
+      "US"
+     ],
+     [
+      "Junior Javorski",
+      "junior-javorski",
+      "BR"
+     ],
+     [
+      "Livingstone Livinho",
+      "livingstone-livinho",
+      "BR"
+     ],
+     [
+      "Jorge Herrera",
+      "jorge-herrera",
+      "MX"
+     ]
+    ],
+    "physique": [
+     [
+      "Vitor Chaves",
+      "vitor-chaves",
+      "BR"
+     ],
+     [
+      "Rhyan Clark",
+      "rhyan-clark",
+      "US"
+     ],
+     [
+      "Kyron Holden",
+      "kyron-holden",
+      "US"
+     ],
+     [
+      "Diogo Montenegro",
+      "diogo-ferreira-montenegro",
+      "US"
+     ],
+     [
+      "Dallas Botchway",
+      "dallas-botchway",
+      "GH"
+     ],
+     [
+      "Dan Ibrahim",
+      "dan-ibrahim",
+      "US"
+     ],
+     [
+      "Francisco Martinez",
+      "francisco-martinez",
+      "PY"
+     ],
+     [
+      "Hossein Karimi",
+      "hossein-karimi",
+      "IR"
+     ],
+     [
+      "Corey Morris",
+      "corey-morris",
+      "US"
+     ],
+     [
+      "Burak King",
+      "burak-king",
+      "US"
+     ],
+     [
+      "Michael Quinones",
+      "",
+      ""
+     ],
+     [
+      "Emile Walker",
+      "emile-walker",
+      "GB"
+     ],
+     [
+      "Torre Washington",
+      "torre-washington",
+      "US"
+     ],
+     [
+      "Kaique Santos",
+      "kaique-santos",
+      "BR"
+     ],
+     [
+      "Edvan Palmeira",
+      "edvan-palmeira",
+      "BR"
+     ]
+    ],
+    "wheelchair": [
+     [
+      "Josue Fabiano Barreto Monteiro",
+      "josue-fabiano-barretto-monteiro",
+      "BR"
+     ],
+     [
+      "Kevin Secundino",
+      "kevin-secundino",
+      "FR"
+     ],
+     [
+      "Tyler Dunham",
+      "",
+      ""
+     ],
+     [
+      "Mostafa Darvish Khezri",
+      "",
+      ""
+     ],
+     [
+      "Jan Povysil",
+      "jan-povysil",
+      "CZ"
+     ],
+     [
+      "Ravinder Singh",
+      "ravinder-singh",
+      "IN"
+     ],
+     [
+      "Brayden Hofman",
+      "brayden-hofman",
+      "CA"
+     ],
+     [
+      "Gabriele Andriulli",
+      "gabriele-andriulli",
+      "IT"
+     ],
+     [
+      "Cosmo Trikes",
+      "cosmo-trikes",
+      "US"
+     ],
+     [
+      "Rajesh John",
+      "rajesh-john",
+      "IN"
+     ],
+     [
+      "James Berger",
+      "james-berger",
+      "US"
+     ],
+     [
+      "Bradley Betts",
+      "bradley-betts",
+      "US"
+     ]
+    ]
+   }
+  }
+ }
+}

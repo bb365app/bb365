@@ -47,11 +47,11 @@ export const t = (en, a) => (S.lang === "ar" ? a : en);
 export const applyLook = () => { const d = document.documentElement; d.lang = S.lang; d.dir = ar() ? "rtl" : "ltr"; d.dataset.skin = S.skin; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.skin === "chalk" ? "#f4ecdd" : "#141210"; };
 /* Arabic counts: one, two, 3–10, 11+ */
 export const cnt = (n, [one, two, few, many], [e1, en]) => (!ar() ? `${n} ${n === 1 ? e1 : en}` : n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`);
-export const nDays = (n) => cnt(n, ["يوم", "يومين", "أيام", "يوم"], ["day", "days"]);
-export const nPts = (n) => cnt(n, ["نقطة", "نقطتين", "نقاط", "نقطة"], ["point", "points"]);
-export const nShows = (n) => cnt(n, ["بطولة", "بطولتين", "بطولات", "بطولة"], ["show", "shows"]);
-export const nAths = (n) => cnt(n, ["لاعب", "لاعبين", "لاعبين", "لاعب"], ["athlete", "athletes"]);
-export const nWins = (n) => cnt(n, ["فوز", "فوزين", "مرات فوز", "فوز"], ["win", "wins"]);
+export const nDays = (n) => cnt(n, ["يوم واحد", "يومان", "أيام", "يومًا"], ["day", "days"]);
+export const nPts = (n) => cnt(n, ["نقطة واحدة", "نقطتان", "نقاط", "نقطة"], ["point", "points"]);
+export const nShows = (n) => cnt(n, ["بطولة واحدة", "بطولتان", "بطولات", "بطولة"], ["show", "shows"]);
+export const nAths = (n) => cnt(n, ["لاعب واحد", "لاعبان", "لاعبين", "لاعبًا"], ["athlete", "athletes"]);
+export const nWins = (n) => cnt(n, ["فوز واحد", "فوزان", "مرات فوز", "مرة فوز"], ["win", "wins"]);
 export const ord = (n) => (ar() ? ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"][n] || `رقم ${n}` : n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"));
 
 /* ---- time ---- */
@@ -69,9 +69,9 @@ export const fDate = (iso, yr = true) => { if (!iso) return ""; const [y, m, d] 
 export const fRange = (a, b, yr = true) => { if (!b || a === b) return fDate(a, yr); const [y, m, d] = part(a), [, m2, d2] = part(b); return m === m2 ? (ar() ? `${d}–${d2} ${month(m - 1)}${yr ? " " + y : ""}` : `${month(m - 1)} ${d}–${d2}${yr ? ", " + y : ""}`) : `${fDate(a, false)} – ${fDate(b, yr)}`; };
 export const wday = (iso) => WD[new Date(iso + "T12:00:00Z").getUTCDay()][L()];
 export const daysTo = (iso) => Math.round((gulf(iso) - gulf(today())) / DAY);
-export const inDays = (iso) => { const n = daysTo(iso); return n < 0 ? "" : n === 0 ? t("Today", "اليوم") : n === 1 ? t("Tomorrow", "بكرة") : t(`In ${n} days`, `بعد ${nDays(n)}`); };
+export const inDays = (iso) => { const n = daysTo(iso); return n < 0 ? "" : n === 0 ? t("Today", "اليوم") : n === 1 ? t("Tomorrow", "غدًا") : t(`In ${n} days`, n === 2 ? "بعد يومين" : `بعد ${nDays(n)}`); };
 export const ago = (ts) => { const s = Math.max(0, (now() - ts) / 1000); const u = (n, a, e) => (ar() ? `قبل ${cnt(n, a, e)}` : `${cnt(n, a, e)} ago`);
-  return s < 90 ? t("Just now", "الحين") : s < 5400 ? u(Math.round(s / 60), ["دقيقة", "دقيقتين", "دقايق", "دقيقة"], ["minute", "minutes"]) : s < 129600 ? u(Math.round(s / 3600), ["ساعة", "ساعتين", "ساعات", "ساعة"], ["hour", "hours"]) : s < 86400 * 27 ? u(Math.round(s / 86400), ["يوم", "يومين", "أيام", "يوم"], ["day", "days"]) : fDate(new Date(ts).toISOString().slice(0, 10)); };
+  return s < 90 ? t("Just now", "الآن") : s < 5400 ? u(Math.round(s / 60), ["دقيقة", "دقيقتين", "دقائق", "دقيقة"], ["minute", "minutes"]) : s < 129600 ? u(Math.round(s / 3600), ["ساعة", "ساعتين", "ساعات", "ساعة"], ["hour", "hours"]) : s < 86400 * 27 ? u(Math.round(s / 86400), ["يوم", "يومين", "أيام", "يوم"], ["day", "days"]) : fDate(new Date(ts).toISOString().slice(0, 10)); };
 export const num = (n, d = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
 
 /* ---- addresses: #name or #name-id, so an old link still opens ---- */

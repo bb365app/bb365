@@ -1,0 +1,27 @@
+.top{position:fixed;inset-inline:0;top:0;height:var(--top);padding:var(--safe-t) 8px 0 var(--pad);display:flex;align-items:center;gap:2px;z-index:40;background:var(--bg);color:var(--tx);transition:background .25s,color .25s}[dir=rtl] .top{padding:var(--safe-t) var(--pad) 0 8px}
+.top .logo{display:inline-flex;align-items:center;gap:9px;font-size:31px;margin-inline-end:auto;min-height:46px}.top .logo .mark{color:var(--yel)}[data-skin=chalk] .top .logo .mark{color:var(--ink)}
+.top.over{background:transparent;color:var(--over,#141210)}.top.over .logo .mark{color:inherit}.top.over .word{--o:currentColor}
+.ib .badge{position:absolute;margin:-18px 0 0 18px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/18px Rubik;text-align:center;padding:0 4px}
+/* the bar at the foot of the phone is a barbell: the plate rolls to where you are */
+.tabs{position:fixed;inset-inline:0;bottom:0;height:var(--tab);padding-bottom:var(--safe-b);z-index:50;background:var(--s1);display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.tabs::before{content:"";position:absolute;inset-inline:0;top:-4px;height:7px;background:#7b7368;box-shadow:inset 0 2px 0 #a59c8e,inset 0 -2px 0 #4a443c}
+.tabs a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding-bottom:7px;font-size:12px;font-weight:550;color:var(--mut);line-height:1.2}.tabs a .ic{transition:transform .3s var(--ease),color .2s;margin-bottom:1px}
+.tabs a[aria-current]{color:var(--tx)}.tabs a[aria-current] .ic{transform:translateY(-22px) scale(1.06);color:#141210}
+.roll{position:absolute;top:-28px;inset-inline-start:0;width:calc(100%/var(--n));height:54px;display:grid;place-items:center;z-index:1;pointer-events:none;transform:translateX(calc(var(--i)*100%*var(--dir)));transition:transform .42s var(--ease)}.roll svg{transform:rotate(calc(var(--i)*190deg*var(--dir)));transition:transform .42s var(--ease)}
+main{min-height:100dvh;padding-bottom:calc(var(--tab) + 46px)}
+.foot{padding:52px var(--pad) 10px;color:var(--mut);font-size:14px;display:grid;gap:14px}.foot nav{display:flex;flex-wrap:wrap;gap:0 18px}.foot nav a{min-height:44px;display:inline-flex;align-items:center}.foot .logo{font-size:26px;color:var(--tx);display:inline-flex;gap:8px;align-items:center}.foot .mark{color:var(--yel)}[data-skin=chalk] .foot .mark{color:var(--ink)}
+.off{position:sticky;top:var(--top);z-index:39;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:7px var(--pad);display:flex;gap:8px;align-items:center}
+.side,.aside{display:none}
+/* computer: the barbell stands up on the side */
+@media (min-width:1000px){:root{--pad:34px;--tab:0px;--top:0px}
+.wrap{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1680px;margin-inline:auto}.top,.tabs{display:none}
+.side{display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;padding:24px 14px 18px 20px;background:var(--s1);z-index:30}[dir=rtl] .side{padding:24px 20px 18px 14px}
+.side .logo{display:flex;align-items:center;gap:10px;font-size:34px;margin:0 6px 26px}.side .logo .mark{color:var(--yel)}[data-skin=chalk] .side .logo .mark{color:var(--ink)}
+.side nav{position:relative;display:grid}.side nav.main::before{content:"";position:absolute;inset-block:-12px;inset-inline-start:20px;width:8px;border-radius:4px;background:#7b7368;box-shadow:inset 2px 0 0 #a59c8e,inset -2px 0 0 #4a443c}
+.side nav a{position:relative;z-index:2;display:flex;align-items:center;gap:16px;height:54px;padding-inline-start:12px;color:var(--mut);font:400 21px/1 Lalezar,Rubik}.side nav.main a>i{width:24px;display:grid;place-items:center}.side nav.main a>i .ic{opacity:0;transition:opacity .2s}.side nav a[aria-current]{color:var(--tx)}.side nav.main a[aria-current]>i .ic{opacity:1;color:#141210}.side nav a:hover{color:var(--tx)}
+.side .rollv{position:absolute;inset-inline-start:0;top:3px;width:48px;height:48px;z-index:1;transform:translateY(calc(var(--i)*54px));transition:transform .42s var(--ease)}.side .rollv svg{transform:rotate(calc(var(--i)*150deg));transition:transform .42s var(--ease)}
+.side nav.sub{margin-top:auto}.side nav.sub a{height:46px;font:500 16px/1 Rubik}
+.head{padding-top:30px}.toasts{bottom:28px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 362px;align-items:start}.page.solo{grid-template-columns:minmax(0,1fr)}.page>.hero-w{grid-column:1/-1}
+.aside{display:block;position:sticky;top:0;max-height:100dvh;overflow:auto;padding:26px 28px 40px 24px;scrollbar-width:thin}[dir=rtl] .aside{padding:26px 24px 40px 28px}.aside .sec{padding:0 0 30px}.aside h2{font-size:25px}
+main{padding-bottom:40px}.shade{align-items:center}.sheet{max-height:84dvh;border-radius:6px}}
