@@ -32,7 +32,7 @@ const Hero = () => { const L = slides(); const r = useRef(); const [i, setI] = u
   return <div class="hero-w"><div class="hero" ref={r} onScroll={on} role="group" aria-roledescription="carousel" aria-label={t("Top stories", "أبرز الأحداث")} tabIndex={0} onKeyDown={(e) => { if (e.target === r.current && /Arrow(Left|Right)/.test(e.key)) { to(Math.max(0, Math.min(L.length - 1, i + ((e.key === "ArrowRight") !== ar() ? 1 : -1)))); e.preventDefault(); } }}>
     {L.map((s, n) => <article key={s.k} class={cx("slide", "b-" + s.c, "s-" + s.k, s.title.length > 1 && "l2")} aria-hidden={n === i ? undefined : "true"} inert={n !== i}>
       <a class="s-art" href={s.href} tabIndex={-1} aria-hidden="true"><span class="tex" />{s.film ? <Film wait={250} /> : <Fig n={s.fig} c={"f-" + s.fig} eager={n < 2} />}<i class="s-edge" /></a>
-      <div class="s-t"><p class="s-k">{s.kick}</p><Fit lines={s.title} max={wide() ? 190 : s.title.length > 1 ? 84 : 92} as={n ? "h2" : "h1"} /></div>
+      <div class="s-t"><p class="s-k">{s.kick}</p><Fit lines={s.title} max={wide() ? Math.min(190, innerHeight * 0.175) : s.title.length > 1 ? 84 : 92} as={n ? "h2" : "h1"} /></div>
       <div class="s-f">{s.foot}</div></article>)}</div>
     {L.length > 1 && <div class="dots">{L.map((s, n) => <button key={s.k} aria-label={s.kick} aria-current={n === i ? "true" : undefined} onClick={() => to(n)}><Plate s={n === i ? 26 : 16} c={n === i ? "yel" : "iron"} /></button>)}</div>}</div>; };
 
@@ -81,7 +81,9 @@ export const Home = () => { const ok = useDb(), ev = use("events", "events_manua
   return <><Hero /><div class="page home"><div><Latest /><Coming /><Race /><Stars /><Predict /><Ranks /><Trending /><News /><Quiz /><Tools /></div><Aside home /></div></>; };
 
 /* ---- the right-hand column on a computer ---- */
-export const Aside = ({ home }) => { if (!DB.people || !DB.events) return <aside class="aside" />; const up = upcoming().slice(0, 5), N = news().slice(0, home ? 0 : 5), F = Object.keys(S.follow).filter((k) => S.follow[k]).map(person).filter(Boolean).slice(0, 6); const R = recent(4);
+/* the right column, on wide screens only, so a phone never loads data for it */
+export const Aside = (p) => (innerWidth >= 1000 ? <Column {...p} /> : null);
+const Column = ({ home }) => { useDb(); use("events", "events_manual", "competitors", "lineups"); useNews(); if (!DB.people || !DB.events || !DB.events_manual) return <aside class="aside" />; const up = upcoming().slice(0, 5), N = news().slice(0, home ? 0 : 5), F = Object.keys(S.follow).filter((k) => S.follow[k]).map(person).filter(Boolean).slice(0, 6); const R = recent(4);
   return <aside class="aside"><Sec title={t("Next up", "القادم")} href="#shows" more={t("Calendar", "التقويم")}><div class="list">{up.map((e) => <a key={e.id} class="row" href={link(e)}><span class="ad n">{+e.s.slice(8)}<i>{month(+e.s.slice(5, 7) - 1)}</i></span><div><b>{sn(e.n)}</b><small>{plc(e.p, 1)}</small></div></a>)}</div></Sec>
     <Sec title={t("My corner", "ركني")} href="#corner" more={t("Open", "افتح")}>{F.length ? <div class="list">{F.map((a) => { const r = rows(a)[0]; return <a key={a.id} class="row" href={"#athlete-" + a.id}><Flag c={a.c} s={26} /><div><b>{nm(a.name)}</b>{r && <small>{r.p ? t(`${r.p === 1 ? "Won" : "No. " + r.p} · ${r.s.n}`, `${r.p === 1 ? "الأول" : "المركز " + r.p} · ${sn(r.s.n)}`) : sn(r.s.n)}</small>}</div></a>; })}</div> : <p class="mut sm">{t("Follow athletes and their results land here.", "تابع لاعبين وتظهر نتائجهم هنا.")}</p>}</Sec>
     <Sec title={t("Latest winners", "آخر الفائزين")}><div class="list">{R.map((s) => { const o = results(s), d = mainDiv(o), w = o[d][0]; return <a key={s.id} class="row" href={link(s)}><Plate c={DIV[d].c} s={34} n="1" /><div><b>{nm(w.a.name)}</b><small>{sn(s.n)}</small></div></a>; })}</div></Sec>

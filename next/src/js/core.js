@@ -13,13 +13,12 @@ const ZONES = { "Asia/Kuwait": "kw", "Asia/Riyadh": "sa", "Asia/Dubai": "ae", "A
 const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
 const region = () => { const m = (navigator.languages || [navigator.language || ""]).join(" ").match(/-(KW|SA|AE|BH|QA|OM)\b/i); return m ? m[1].toLowerCase() : ""; };
 export const COUNTRIES = ["kw", "sa", "ae", "bh", "qa", "om"];
-const manual = !!saved.countryManual && COUNTRIES.includes(saved.country);
 const firstLang = () => (/^Asia\/(Kuwait|Riyadh|Dubai|Bahrain|Qatar|Muscat|Baghdad|Amman|Beirut|Damascus|Aden|Hebron|Gaza)|^Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|Khartoum)/.test(zone) || /^ar/i.test(navigator.language || "") ? "ar" : "en");
 
 /* What is kept. `saved` is spread first so keys this version does not use are written back untouched. */
-export const S = {
+const fill = (saved) => ({
   ...saved,
-  countryManual: manual, country: manual ? saved.country : ZONES[zone] || region() || "kw",
+  countryManual: !!saved.countryManual && COUNTRIES.includes(saved.country), country: saved.countryManual && COUNTRIES.includes(saved.country) ? saved.country : ZONES[zone] || region() || "kw",
   lang: saved.lang === "ar" || saved.lang === "en" ? saved.lang : firstLang(),
   langSet: !!saved.langSet || (!!saved.lang && !!saved.suDone), suDone: !!saved.suDone,
   user: saved.user && saved.user.id ? saved.user : null,
@@ -30,7 +29,10 @@ export const S = {
   food: obj(saved.food).v === 2 && obj(saved.food.items, null) ? saved.food : { v: 2, day: "", items: {} },
   alerts: { shows: true, results: true, follow: true, news: true, ...obj(saved.alerts) },
   skin: saved.skin === "chalk" ? "chalk" : "iron", quiz: obj(saved.quiz), replay: obj(saved.replay), duels: obj(saved.duels), rpAt: obj(saved.rpAt), unsent: obj(saved.unsent), meal: obj(saved.meal), orm: obj(saved.orm), fat: obj(saved.fat), marks: obj(saved.marks), brand: saved.brand || "",
-};
+});
+export const S = fill(saved);
+/* "delete what this phone keeps": everything goes except the language, the look and the country */
+export const forget = () => { const k = { lang: S.lang, skin: S.skin, countryManual: S.countryManual, country: S.country, langSet: true, suDone: true, brand: S.brand }; Object.keys(S).forEach((x) => delete S[x]); Object.assign(S, fill(k)); save(); };
 /* Lives only while the app is open. */
 export const V = { sheet: null, toast: null, asOf: PREVIEW ? read("tm") || 0 : 0, perms: null, online: true };
 
@@ -75,7 +77,7 @@ export const ago = (ts) => { const s = Math.max(0, (now() - ts) / 1000); const u
 export const num = (n, d = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
 
 /* ---- addresses: #name or #name-id, so an old link still opens ---- */
-const OLD = { group: "leagues", bodyfat: "fat", organizer: "admin", events: "shows", event: "show", profile: "me", groups: "leagues", rankings: "ranks", signup: "join", splash: "home", lang: "welcome", tickets: "me", register: "shows", live: "live", board: "live" };
+const OLD = { alerts: "corner", plan: "coach", group: "leagues", bodyfat: "fat", organizer: "admin", events: "shows", event: "show", profile: "me", groups: "leagues", rankings: "ranks", signup: "join", splash: "home", lang: "welcome", tickets: "me", register: "shows", live: "live", board: "live" };
 export const route = () => { let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken link opens home */ } const i = h.indexOf("-"); const n = i < 0 ? h : h.slice(0, i); return [OLD[n] || n || "home", i < 0 ? "" : h.slice(i + 1)]; };
 export const go = (h) => { location.hash = h; };
 const spots = new Map(); let here = location.hash, back = false;

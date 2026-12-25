@@ -16,7 +16,7 @@ export const LIVE = { streams: {}, results: {}, events: [], flags: {}, clubs: []
 export const fresh0 = () => { memo.at = 0; };
 /* ---- people.json ---- */
 onLoad("people", (d) => {
-  const shows = d.contests.map(([n, y, s, p, sl, off], i) => ({ i, n, y, s, p, id: off ? sl : sl.startsWith(y + "-") || !sl ? sl || slug(n) + "-" + y : sl, slug: sl, off: !!off, url: off ? `https://www.ifbbpro.com/competition/${sl}/` : sl ? `https://fitnessvolt.com/bodybuilding/contests/${sl}/` : SRC.fv.url, src: off ? "ifbb" : "fv" }));
+  const shows = d.contests.map(([n, y, s, p, sl, off, media, fv], i) => ({ i, m: (media || []).map((k) => d.divs[k]), fv: fv ? `https://fitnessvolt.com/bodybuilding/contests/${fv}/` : "", n, y, s, p, id: off ? sl : sl.startsWith(y + "-") || !sl ? sl || slug(n) + "-" + y : sl, slug: sl, off: !!off, url: off ? `https://www.ifbbpro.com/competition/${sl}/` : sl ? `https://fitnessvolt.com/bodybuilding/contests/${sl}/` : SRC.fv.url, src: off ? "ifbb" : "fv" }));
   const people = new Map(d.people.map(([id, name, c, dv, fv, r]) => [id, { id, name, c, div: d.divs[dv], fv: !!fv, r }]));
   const byId = new Map(); shows.forEach((s) => { if (!byId.has(s.id) || s.off) byId.set(s.id, s); });
   return { ...d, shows, people, byId };
@@ -33,6 +33,8 @@ export const nPlace = (r, p) => r.reduce((n, x) => n + (x.p === p), 0);
 export const statOf = (r) => { const pl = r.filter((x) => x.p); return { w: nPlace(r, 1), s: nPlace(r, 2), t: nPlace(r, 3), n: r.length, pod: pl.filter((x) => x.p < 4).length, best: pl.length ? Math.min(...pl.map((x) => x.p)) : 0, from: r.length ? r[r.length - 1].s.y : 0, to: r.length ? r[0].s.y : 0 }; };
 export const divOf = (d) => (DIVS.includes(d) ? d : /212/.test(d) ? "212" : /Classic/.test(d) ? "classic" : /Physique/.test(d) ? "physique" : /Wheelchair/.test(d) ? "wheelchair" : "open");
 export const isMasters = (d) => /Masters/.test(d);
+/* is this division of this show on the league's own site? An official show can hold Masters classes that only the media record has */
+export const isOff = (s, d) => s.off && !(s.m || []).includes(d);
 
 /* ---- rankings. The owner's rule: most 1st places, then 2nd, then 3rd, then the best other placing, then how many placings.
    Every show counts the same. Equal records share a number. ---- */
@@ -100,6 +102,8 @@ export const trending = (n = 8) => { const m = fresh(); if (m.tr) return m.tr.sl
   recent(60, (s) => gulf(s.s) > from).forEach((s) => Object.entries(results(s)).forEach(([d, l]) => l.forEach((x) => { if (x.p && x.p < 4) add(x.a, [0, 6, 3, 2][x.p] * (isBig(s) ? 2 : 1), { s, d, p: x.p }); })));
   const N = DB.news; if (N) N.items.filter((x) => x.ts > now() / 1000 - 14 * 864e2).forEach((x) => mentions(x.t).forEach((a) => add(a, 7, { news: x })));
   return (m.tr = [...pts.values()].sort((x, y) => y.v - x.v || x.a.name.localeCompare(y.a.name))).slice(0, n); };
-export const mentions = (text) => { const P = DB.people; if (!P) return []; const s = " " + slug(text).replace(/-/g, " ") + " "; const m = P.men || (P.men = [...P.people.values()].filter((a) => a.id.includes("-") && a.id.length > 7).map((a) => [" " + a.id.replace(/-\d+$/, "").replace(/-/g, " ") + " ", a])); return m.filter(([k]) => s.includes(k)).map(([, a]) => a).filter((a, i, l) => l.findIndex((b) => b.name === a.name) === i); };
+const seenIn = new Map();
+export const mentions = (text) => { if (!DB.people) return []; if (!seenIn.has(text)) seenIn.set(text, named(text)); return seenIn.get(text); };
+const named = (text) => { const P = DB.people; const s = " " + slug(text).replace(/-/g, " ") + " "; const m = P.men || (P.men = [...P.people.values()].filter((a) => a.id.includes("-") && a.id.length > 7).map((a) => [" " + a.id.replace(/-\d+$/, "").replace(/-/g, " ") + " ", a])); return m.filter(([k]) => s.includes(k)).map(([, a]) => a).filter((a, i, l) => l.findIndex((b) => b.name === a.name) === i); };
 export const useNews = () => { use("news_ar"); return use("news"); };
 export const useDb = () => use("people", "ar", "countries");

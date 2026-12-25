@@ -38,8 +38,8 @@ export const Flag = ({ c, s = 22, text }) => { const C = DB.countries, x = C && 
 
 /* ---- where a fact comes from: official, media or not confirmed ---- */
 export const KIND = { official: ["seal-check", "Official", "رسمي"], media: ["newspaper", "Media", "إعلامي"], none: ["question", "Not confirmed", "غير مؤكد"] };
-export const Src = ({ url, name, kind = "media", date, src }) => { const o = src ? SRC[src] : null; const k = o ? o.kind : kind, K = KIND[k]; const N = name || (o && o.name) || ""; const inner = <><Ic n={K[0]} f s={16} /><b>{t(K[1], K[2])}</b>{N && <bdi>{N}</bdi>}{date && <span>{date}</span>}</>;
-  return url && /^https:\/\//.test(url) ? <a class={cx("src", k)} href={url} target="_blank" rel="noopener">{inner}<Ic n="arrow-square-out" s={14} /></a> : <span class={cx("src", k)}>{inner}</span>; };
+export const Src = ({ url, name, kind = "media", date, src }) => { const o = src ? SRC[src] : null; const k = o ? o.kind : kind, K = KIND[k]; const N = name || (o && o.name) || "", out = url && /^https:\/\//.test(url), arrow = <Ic n="arrow-square-out" s={14} />; const inner = <><Ic n={K[0]} f s={16} /><b>{t(K[1], K[2])}</b>{N && <bdi>{N}{out && !date && arrow}</bdi>}{date && <span>{date}{out && arrow}</span>}</>;
+  return out ? <a class={cx("src", k)} href={url} target="_blank" rel="noopener">{inner}</a> : <span class={cx("src", k)}>{inner}</span>; };
 
 /* ---- blocks ---- */
 export const Fig = ({ n, c, eager }) => <img class={cx("fig", c)} src={`img/${n}.webp`} alt="" loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />;
