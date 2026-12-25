@@ -29,7 +29,7 @@ export const S = {
   coach: { goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [], ...obj(saved.coach) }, coachPlan: saved.coachPlan || null,
   food: obj(saved.food).v === 2 && obj(saved.food.items, null) ? saved.food : { v: 2, day: "", items: {} },
   alerts: { shows: true, results: true, follow: true, news: true, ...obj(saved.alerts) },
-  skin: saved.skin === "chalk" ? "chalk" : "iron", quiz: obj(saved.quiz), replay: obj(saved.replay), meal: obj(saved.meal), orm: obj(saved.orm), fat: obj(saved.fat), marks: obj(saved.marks), brand: saved.brand || "",
+  skin: saved.skin === "chalk" ? "chalk" : "iron", quiz: obj(saved.quiz), replay: obj(saved.replay), duels: obj(saved.duels), rpAt: obj(saved.rpAt), unsent: obj(saved.unsent), meal: obj(saved.meal), orm: obj(saved.orm), fat: obj(saved.fat), marks: obj(saved.marks), brand: saved.brand || "",
 };
 /* Lives only while the app is open. */
 export const V = { sheet: null, toast: null, asOf: PREVIEW ? read("tm") || 0 : 0, perms: null, online: true };
@@ -75,7 +75,7 @@ export const ago = (ts) => { const s = Math.max(0, (now() - ts) / 1000); const u
 export const num = (n, d = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
 
 /* ---- addresses: #name or #name-id, so an old link still opens ---- */
-const OLD = { events: "shows", event: "show", profile: "me", groups: "leagues", rankings: "ranks", signup: "join", splash: "home", lang: "welcome", tickets: "me", register: "shows", live: "live", board: "live" };
+const OLD = { group: "leagues", bodyfat: "fat", organizer: "admin", events: "shows", event: "show", profile: "me", groups: "leagues", rankings: "ranks", signup: "join", splash: "home", lang: "welcome", tickets: "me", register: "shows", live: "live", board: "live" };
 export const route = () => { let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken link opens home */ } const i = h.indexOf("-"); const n = i < 0 ? h : h.slice(0, i); return [OLD[n] || n || "home", i < 0 ? "" : h.slice(i + 1)]; };
 export const go = (h) => { location.hash = h; };
 const spots = new Map(); let here = location.hash, back = false;

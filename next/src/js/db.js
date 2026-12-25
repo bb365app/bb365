@@ -1,6 +1,6 @@
 /* Athletes, shows, results, rankings and the Olympia race: every number on the screen is counted here from the data files. */
 import { DB, S, V, use, onLoad, now, gulf, today, DAY } from "./core.js";
-import { slug, ccAt } from "./names.js";
+import { slug, ccAt, ccOf } from "./names.js";
 
 export const DIVS = ["open", "212", "classic", "physique", "wheelchair"];
 export const GULF = ["KW", "SA", "AE", "BH", "QA", "OM"];
@@ -12,7 +12,7 @@ export const SRC = {
 };
 
 /* what the team adds from the admin panel (tables in Supabase); empty until the first answer */
-export const LIVE = { streams: {}, results: {}, events: [], flags: {}, clubs: [], products: [], at: 0 };
+export const LIVE = { streams: {}, results: {}, events: [], flags: {}, clubs: [], products: [], names: {}, locks: {}, at: 0 };
 export const fresh0 = () => { memo.at = 0; };
 /* ---- people.json ---- */
 onLoad("people", (d) => {
@@ -75,11 +75,11 @@ const seen = (o) => (V.asOf && V.asOf < gulf(o.start, "19:00") ? { ...o, results
 export const compOf = (e) => { const C = DB.competitors; if (!C || !e) return null; const n = e.full || `${e.n} ${e.y}`; const h = C.events[n] ? { name: n, ...C.events[n] } : Object.entries(C.events).map(([k, o]) => ({ name: k, ...o })).find((o) => o.url && o.url === e.url); return h ? seen(h) : null; };
 const has = (o) => /^\d{4}-\d\d-\d\d$/.test(o.start || "") && Object.values(o.divs || {}).some((l) => l.length);
 /* every show with a list of competitors: the league's own list, or before it the line-up the organisers announced */
-export const rounds = () => { if (!DB.competitors) return []; const m = fresh(); if (m.rounds) return m.rounds; const L = Object.entries(DB.competitors.events).map(([name, o]) => ({ name, official: true, ...seen(o) })).filter(has), K = new Set(L.map((o) => slug(o.name))); if (DB.lineups) Object.entries(DB.lineups.shows).forEach(([name, o]) => { if (!K.has(slug(name)) && has(o)) L.push({ name, official: false, results: {}, ...o, divs: Object.fromEntries(Object.entries(o.divs).map(([d, l]) => [d, l.map(([n, id, c]) => [n, c, id])])) }); }); return (m.rounds = L.sort((a, b) => a.start.localeCompare(b.start))); };
+export const rounds = () => { if (!DB.competitors) return []; const m = fresh(); if (m.rounds) return m.rounds; if (!DB.countries) return []; const L = Object.entries(DB.competitors.events).map(([name, o]) => ({ name, official: true, ...seen(o), divs: Object.fromEntries(Object.entries(o.divs || {}).map(([d, l]) => [d, l.map(([n, c]) => [n, ccOf(c)])])) })).filter(has), K = new Set(L.map((o) => slug(o.name))); if (DB.lineups) Object.entries(DB.lineups.shows).forEach(([name, o]) => { if (!K.has(slug(name)) && has(o)) L.push({ name, official: false, results: {}, ...o, divs: Object.fromEntries(Object.entries(o.divs).map(([d, l]) => [d, l.map(([n, id, c]) => [n, c, id])])) }); }); return (m.rounds = L.sort((a, b) => a.start.localeCompare(b.start))); };
 export const lineup = (e) => { const k = slug(e.full || `${e.n} ${e.y}`); return rounds().find((o) => slug(o.name) === k || (o.url && o.url === e.url)) || null; };
 export const teamRes = (e) => { for (const i of e.ids || [e.id]) if (LIVE.results[i]) return LIVE.results[i]; return null; };
 export const streamOf = (e) => { for (const i of e.ids || [e.id]) { const u = LIVE.streams[i] || (DB.streams || {})[i] || (((DB.streams_auto || {}).streams || {})[i] || {}).url; if (/^https:\/\//.test(u || "")) return u; } return ""; };
-export const lockAt = (o) => gulf(o.start);
+export const lockAt = (o) => LIVE.locks[o.name] || gulf(o.start); // the team can move it when a show moves
 
 /* ---- the Olympia race ---- */
 export const CUT = 20;

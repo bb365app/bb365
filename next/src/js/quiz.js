@@ -1,2 +1,16 @@
-import { DB, now, t } from "./core.js";
-export const quizDay = () => null;
+/* The daily question: one real athlete, six clues from his record, everyone gets the same man on the same day. */
+import { DB, S, now, t, today, save, DAY } from "./core.js";
+import { rows, statOf, results, DIVS, isMasters, rivals } from "./db.js";
+import { sn, cn, nm } from "./names.js";
+import { cnt, nWins } from "./core.js";
+const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const pool = () => DB.people.quiz || (DB.people.quiz = [...DB.people.people.values()].filter((a) => { if (!DIVS.includes(a.div) || !a.c || a.c === "IL") return false; const r = rows(a).filter((x) => !isMasters(x.d)); const s = statOf(r); return s.w >= 5 && s.to >= 2012 && r.length >= 10; }).sort((a, b) => a.id.localeCompare(b.id)));
+export const manOf = (day) => { if (S.quiz.day === day && S.quiz.id && DB.people.people.has(S.quiz.id)) return DB.people.people.get(S.quiz.id); const P = pool(); return P.length ? P[hash("man" + day) % P.length] : null; };
+/* six names a fan could mix up: the same division and years that overlap */
+export const choices = (a, day) => { const s = statOf(rows(a)); const L = pool().filter((x) => x.id !== a.id && x.div === a.div).map((x) => { const z = statOf(rows(x)); return [x, Math.abs(z.to - s.to) + Math.abs(z.w - s.w) / 3 + (hash(x.id + day) % 100) / 60]; }).sort((x, y) => x[1] - y[1]).slice(0, 5).map((x) => x[0]); return [...L, a].sort((x, y) => hash(x.id + "o" + day) - hash(y.id + "o" + day)); };
+export const clues = (a) => { const r = rows(a), s = statOf(r), first = [...r].reverse().find((x) => x.p === 1), O = r.filter((x) => x.p && /olympia/i.test(x.s.n) && !/masters/i.test(x.s.n)).sort((x, y) => x.p - y.p)[0], R = rivals(a, 1)[0], lastW = r.find((x) => x.p === 1);
+  return [t(`${s.n} pro shows between ${s.from} and ${s.to}.`, `${cnt(s.n, ["بطولة واحدة", "بطولتان", "بطولات", "بطولة"], ["", ""])} احترافية بين ${s.from} و${s.to}.`), t(`${s.w} wins, and ${s.pod} times on the podium.`, `${nWins(s.w)}، و${cnt(s.pod, ["صعود واحد", "صعودان", "مرات صعود", "مرة صعود"], ["", ""])} إلى المنصة.`),
+    O ? t(`Best at the Olympia: ${O.p === 1 ? "champion" : "No. " + O.p} in ${O.s.y}.`, `أفضل مركز له في الأولمبيا: ${O.p === 1 ? "البطل" : O.p} سنة ${O.s.y}.`) : t("He has never been placed at the Olympia.", "لم يُسجل له مركز في الأولمبيا."), first && t(`First pro win: ${first.s.n}, ${first.s.y}.`, `أول فوز احترافي: ${sn(first.s.n)}، ${first.s.y}.`), R && t(`He met ${R.a.name} ${R.n} times.`, `واجه ${nm(R.a.name)} ${cnt(R.n, ["مرة", "مرتين", "مرات", "مرة"], ["", ""])}.`), t(`He represents ${cn(a.c)}.`, `يمثّل ${cn(a.c)}.`)].filter(Boolean); };
+export const quizDay = () => { if (!DB.people || !DB.ar) return null; const day = today(), a = manOf(day); return a ? { day, d: a.div, a, hint: clues(a)[0] } : null; };
+/* playing on consecutive days keeps the streak */
+export const answer = (day, a, pts, tries) => { const q = S.quiz, y = new Date(Date.parse(day) - DAY).toISOString().slice(0, 10), won = pts > 0, streak = won ? (q.last === y && q.streak ? q.streak + 1 : 1) : 0; save({ quiz: { ...q, day, id: a.id, tries, pts, done: true, last: won ? day : q.last, streak, best: Math.max(q.best || 0, streak), total: (q.total || 0) + pts, n: (q.n || 0) + 1 } }); };
