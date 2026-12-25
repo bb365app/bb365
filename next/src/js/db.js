@@ -15,6 +15,7 @@ export const SRC = {
 export const LIVE = { streams: {}, results: {}, events: [], flags: {}, clubs: [], products: [], names: {}, locks: {}, at: 0 };
 export const fresh0 = () => { memo.at = 0; };
 /* ---- people.json ---- */
+onLoad("foods", (d) => { d.by = Object.fromEntries(d.foods.map((f) => [f.id, f])); });
 onLoad("people", (d) => {
   const shows = d.contests.map(([n, y, s, p, sl, off, media, fv], i) => ({ i, m: (media || []).map((k) => d.divs[k]), fv: fv ? `https://fitnessvolt.com/bodybuilding/contests/${fv}/` : "", n, y, s, p, id: off ? sl : sl.startsWith(y + "-") || !sl ? sl || slug(n) + "-" + y : sl, slug: sl, off: !!off, url: off ? `https://www.ifbbpro.com/competition/${sl}/` : sl ? `https://fitnessvolt.com/bodybuilding/contests/${sl}/` : SRC.fv.url, src: off ? "ifbb" : "fv" }));
   const people = new Map(d.people.map(([id, name, c, dv, fv, r]) => [id, { id, name, c, div: d.divs[dv], fv: !!fv, r }]));

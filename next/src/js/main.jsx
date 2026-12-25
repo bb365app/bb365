@@ -1,7 +1,7 @@
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { S, V, DB, PREVIEW, ar, t, useApp, useRoute, route, applyLook, load, bump } from "./core.js";
-import { cx, Ic, Plate, Mark, Word, SheetHost, ToastHost, Loading, Empty, Btn } from "./ui.jsx";
+import { cx, Ic, Plate, Mark, Word, SheetHost, ToastHost, Loading, Empty, Btn, Fail } from "./ui.jsx";
 import { BRAND } from "./brand.js";
 import { Home, Aside } from "./home.jsx";
 import { Shows, Show, Live, Archive, Champs } from "./shows.jsx";
@@ -17,9 +17,14 @@ import { Welcome } from "./welcome.jsx";
 import { Sources, About, Privacy, Terms } from "./legal.jsx";
 import { notices } from "./notice.js";
 
+/* the gym tools arrive in their own file, fetched quietly once the first screen is up */
+let GYM = null, gymWait = null; const gym = () => gymWait || (gymWait = import("./floor.js").then((m) => { GYM = m; bump(); }).catch(() => { gymWait = null; GYM = GYM || false; bump(); }));
+const tool = (n) => (p) => { useEffect(() => { gym(); }, []); if (GYM) { const C = GYM[n]; return <C {...p} />; } return GYM === false ? <><div class="head" /><Fail /></> : <><div class="head" /><Loading /></>; };
+const FLOOR = Object.fromEntries(Object.entries({ tools: "Tools", coach: "Coach", form: "Form", onerm: "OneRep", posing: "Posing", food: "Food", nutrition: "Calories", prep: "Prep", progress: "Progress", fat: "Fat", studies: "Studies", facts: "Facts" }).map(([k, n]) => [k, tool(n)]));
+
 const TABS = () => [["home", "house", t("Home", "الرئيسية")], ["shows", "calendar-dots", t("Shows", "البطولات")], ["predict", "target", t("Predict", "توقّع")], ["athletes", "person-arms-spread", t("Athletes", "اللاعبون")], ["tools", "barbell", t("Tools", "الأدوات")]];
-const IN = { home: 0, news: 0, live: 1, shows: 1, show: 1, archive: 1, champs: 1, predict: 2, replay: 2, leagues: 2, league: 2, quiz: 2, duel: 2, athletes: 3, athlete: 3, compare: 3, ranks: 3, radar: 3, race: 3, tools: 4, coach: 4, form: 4, food: 4, nutrition: 4, onerm: 4, fat: 4, prep: 4, progress: 4, studies: 4, facts: 4 };
-const R = { home: Home, shows: Shows, show: Show, live: Live, archive: Archive, champs: Champs, athletes: Athletes, athlete: Athlete, compare: Compare, ranks: Ranks, radar: Radar, race: Race, predict: Predict, replay: Replay, duel: Duel, leagues: Leagues, league: League, quiz: Quiz, news: News, search: Search, me: Me, corner: Corner, prefs: Prefs, join: Join, sources: Sources, about: About, privacy: Privacy, terms: Terms };
+const IN = { home: 0, news: 0, live: 1, shows: 1, show: 1, archive: 1, champs: 1, predict: 2, replay: 2, leagues: 2, league: 2, quiz: 2, duel: 2, athletes: 3, athlete: 3, compare: 3, ranks: 3, radar: 3, race: 3, tools: 4, coach: 4, form: 4, food: 4, nutrition: 4, onerm: 4, posing: 4, fat: 4, prep: 4, progress: 4, studies: 4, facts: 4 };
+const R = { home: Home, shows: Shows, show: Show, live: Live, archive: Archive, champs: Champs, athletes: Athletes, athlete: Athlete, compare: Compare, ranks: Ranks, radar: Radar, race: Race, predict: Predict, replay: Replay, duel: Duel, leagues: Leagues, league: League, quiz: Quiz, news: News, search: Search, me: Me, corner: Corner, prefs: Prefs, join: Join, sources: Sources, about: About, privacy: Privacy, terms: Terms, ...FLOOR };
 
 const Brand = ({ s = 34 }) => <a class="logo" href="#home" aria-label={BRAND().name}><Mark s={s} /><Word /></a>;
 const Top = ({ name }) => { const [up, setUp] = useState(true); const f = () => { const h = document.querySelector(".hero,.shero"); setUp(!!h && scrollY < h.offsetHeight - 190); if (h && h.matches(".shero")) document.documentElement.style.setProperty("--over", getComputedStyle(h).getPropertyValue("--on")); }; useEffect(f); useEffect(() => { addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
@@ -32,8 +37,8 @@ const Lost = () => <><div class="head" /><Empty fig="cross" title={t("This page 
 /* a yellow dot when something happened to the athletes and shows this person follows */
 const hasNew = () => { try { return notices().length > 0; } catch { return false; } };
 const App = () => { useApp(); useRoute(); applyLook(); const [name, arg] = route(); if (name === "welcome" || (!S.suDone && name === "home")) return <><Welcome /><ToastHost /></>; const Page = R[name] || Lost; const i = IN[name] ?? -1;
-  return <><div class="wrap"><Side i={i} name={name} /><div><Top name={name} />{!V.online && <p class="off"><Ic n="wifi-slash" s={18} />{t("You're offline. Showing what was loaded.", "لا يوجد اتصال. نعرض ما تم تحميله.")}</p>}<main id="main" key={name + arg}>{name === "home" ? <Page arg={arg} /> : <div class="page"><div><Page arg={arg} /></div><Aside /></div>}<Foot /></main></div></div><Tabs i={i} /><SheetHost /><ToastHost /></>; };
+  return <><div class="wrap"><Side i={i} name={name} /><div><Top name={name} />{!V.online && <p class="off"><Ic n="wifi-slash" s={18} />{t("You're offline. Showing what was loaded.", "لا يوجد اتصال. نعرض ما تم تحميله.")}</p>}<main id="main" key={name + arg} class={i === 4 ? "t-gym" : undefined}>{name === "home" ? <Page arg={arg} /> : <div class="page"><div><Page arg={arg} /></div><Aside /></div>}<Foot /></main></div></div><Tabs i={i} /><SheetHost /><ToastHost /></>; };
 
 document.title = BRAND().name;
-const root = document.getElementById("app"); root.textContent = ""; render(<App />, root); startLive();
+const root = document.getElementById("app"); root.textContent = ""; render(<App />, root); startLive(); setTimeout(gym, 2500);
 if (PREVIEW || location.hostname === "localhost") window.__app = { S, V, DB, bump };

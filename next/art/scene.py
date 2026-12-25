@@ -6,7 +6,7 @@ GROUND=dict(open='#e5232b',d212='#1a4fe0',classic='#ffbe0b',physique='#12a150',w
 def shorts(a,v):
     """loose board shorts grown from the hips and thighs"""
     r,q=subdivide(a.r,a.q); vv,_=subdivide(v,a.q); sm,_=subdivide(a.smooth(v,30),a.q); r,q2=subdivide(r,q); vv,_=subdivide(vv,q); sm,_=subdivide(sm,q); q=q2
-    y=r[:,1]; ok=(np.abs(r[:,0])<2.75)&(y>-3.0)&(y<1.95); q=q[ok[q].all(1)]; w=np.clip((1.9-y)/3.6,0,1); N=normals(sm,tris(q2)); p=sm*.85+vv*.15+N*(.16+.42*w)[:,None]
+    y=r[:,1]; ok=(np.abs(r[:,0])<2.75)&(y>-3.0)&(y<1.95+a.high*ss(-r[:,2],-1.1,-.3)); q=q[ok[q].all(1)]; w=np.clip((1.9-y)/3.6,0,1); N=normals(sm,tris(q2)); up=(ss(y,-.2,.9)*ss(-r[:,2],-1.1,-.3)*(a.high>0))[:,None]; p=sm*.85*(1-up)+vv*(.15+.85*up)+(N*(1-up)+normals(vv,tris(q2))*up)*((.16+.42*w)[:,None]+.02*up)
     fold=.07*np.sin(r[:,0]*7+r[:,2]*6+np.sin(y*2.1)*2)*w; p=p+N*fold[:,None]; u,inv=np.unique(q,return_inverse=True); return p[u],inv.reshape(-1,4)
 def build(a,spec,extra=None,wear=None,chair=False,sub=1,res=1100,key=([-.7,.8,.62],9),rim=([.95,.2,-.45],.5),R=None,fill=.17,rimw=.5,keyw=1.):
     v=a.pose(spec); F=a.fields(); vv,q=subdivide(v,a.q); ff=np.stack([subdivide(np.repeat(F[:,k:k+1],3,1),a.q)[0][:,0] for k in range(3)],1); t=tris(q); parts=[(vv,t)]; mat=[np.zeros(len(vv))]; fl=[ff]

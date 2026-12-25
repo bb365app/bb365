@@ -3,9 +3,10 @@ from scipy.optimize import minimize
 from scipy.spatial.transform import Rotation as Ro
 def ss(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 class Man(Athlete):
-    def __init__(s,**k):
-        super().__init__(**k); r=s.v.copy(); x,y,z=np.abs(r[:,0]),r[:,1],r[:,2]; W=s.Wd; head=W[:,[s.names.index(n) for n in s.names if n in('head','jaw') or any(c in n for c in('special','oris','levator','risorius','temporalis','orbicularis','oculi','tongue','eye'))]].sum(1)
-        s.r=r; mid=ss(z,.1,.7); tr=np.minimum(1.62+.1*x-.12*mid-y,y-(.36+.74*np.maximum(x-.12,0)-(1-mid)*.28*x)); tr=np.where((x<2.3)&(y>-.5)&(y<2.6),tr,-1); s.trunks=tr
+    high=0. # how much higher the trunks sit on the back
+    def __init__(s,high=0.,**k):
+        s.high=high; super().__init__(**k); r=s.v.copy(); x,y,z=np.abs(r[:,0]),r[:,1],r[:,2]; W=s.Wd; head=W[:,[s.names.index(n) for n in s.names if n in('head','jaw') or any(c in n for c in('special','oris','levator','risorius','temporalis','orbicularis','oculi','tongue','eye'))]].sum(1)
+        s.r=r; mid=ss(z,.1,.7); tr=np.minimum(1.62+.1*x-.12*mid+s.high*ss(-z,-.1,.5)-y,y-(.36+.74*np.maximum(x-.12,0)-(1-mid)*.28*x)); tr=np.where((x<2.3)&(y>-.5)&(y<2.6),tr,-1); s.trunks=tr
         hl=np.interp(z,[-.6,-.2,.25,.55,.8,1.05,1.35,1.75],[7.75,7.8,8.0,8.42,8.72,8.98,9.08,9.12]); hair=np.where((head>.5)|(y>8.8),y-hl,-1); hair=np.where((x>.72)&(y<8.72),-1,hair); s.hair=hair
         up=7.98+.42*ss(x,.34,.66); lo=7.44+.12*ss(z,1.0,.5); bd=np.minimum(up-y,y-lo); lips=np.maximum(np.abs(y-7.82)/.115,x/.3); bd=np.where(lips<1,-.1,bd); s.beard=np.where((head>.4)&(z>.45)&(x<.74),bd,-1)
         N=normals(s.smooth(s.v,3),tris(s.q)); s.v=s.v+N*(.10*ss(hair,0,.22)+.035*ss(s.beard,0,.1))[:,None]
@@ -60,5 +61,8 @@ def POSES(a):
      'side':{**spine(-8,0),**headp(4,-42),**arm('L',[.5,-.8,.18],[-.72,.1,.68],[-.86,.1,.5],clav=8,fwd=10,ltw=20),**arm('R',[.42,-.88,-.1],[-.5,-.1,.86],[-.9,.05,.4],clav=4,fwd=22,ltw=40),**legs('L',[.06,-.95,.3],[.04,-.93,-.34],[0,-.75,.65]),**legs('R',[.12,-.99,0],[.05,-.99,-.1]),**H()},
      'phy':{**spine(-6,-14),**headp(4,20),**arm('L',[.66,-.74,-.16],[-.6,-.55,.5],[-.8,-.2,.4],clav=6),**arm('R',[.5,-.86,.06],[.3,-.93,.2],clav=2),**legs('L',[.1,-.98,.12],[.08,-.99,-.05]),**legs('R',[.24,-.96,.1],[.12,-.98,-.1]),**H(.55,.3)},
      'win':{**spine(-14),**headp(-16,0),**arms([.62,.78,.06],[.22,.97,.08],[.15,.98,.05],clav=24,sh=16),**st,**H()},
+     'blat':{**spine(-9),**headp(4,-26),**arms([.9,-.42,-.04],[-.66,-.6,.45],[-.75,-.35,.55],clav=8,sh=5,fwd=16),**legs('L',[.18,-.97,.05],[.1,-.98,-.12]),**legs('R',[.24,-.95,-.2],[.05,-.88,-.48]),**H()},
+     'tri':{**spine(-7,-8),**headp(2,-46),**arm('R',[.24,-.95,-.14],[.08,-.99,.02],[.06,-.99,-.04],clav=2,fwd=-6,ltw=-30),**arm('L',[.42,-.78,-.5],[-.8,-.36,-.48],[-.9,-.2,-.35],clav=6,fwd=-14,ltw=10),**legs('L',[.06,-.95,.3],[.04,-.93,-.34],[0,-.75,.65]),**legs('R',[.12,-.99,0],[.05,-.99,-.1]),**H(.75,.9)},
+     'abs':{**spine(2,0,0,15),**headp(6,0),**arms([.76,.62,.16],[-.92,.12,-.36],[-.92,-.12,-.36],clav=16,sh=11),**legs('L',[.2,-.92,.34],[.06,-.99,.06]),**legs('R',[.2,-.97,-.04],[.1,-.98,-.12]),**H(.5,.5)},
      'sit':{**spine(-6),**headp(2,20),**arms([.96,.22,.08],[-.55,.82,.16],[-.86,.45,.24],clav=12,sh=8,ltw=-25),**legs('L',[.16,-.12,.98],[.04,-.97,.2]),**legs('R',[.16,-.12,.98],[.04,-.97,.2]),**H()},
     }

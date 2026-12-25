@@ -24,7 +24,11 @@ def J(a,P):
      'dead':(dead,'iron',0,None,('bar',[R25,R25,B20]),(1500,1150),72,(0,2.6)),
      'curl':(curl,'iron',58,None,'db',(800,1100),84,(.3,3.0)),
      'cross':(cross,'iron',-6,None,None,(900,1000),104,(0,5.0)),
-     'tape':(P['lat'],'iron',0,None,'tape',(900,900),130,(0,3.4)),
+     'blat':(P['blat'],'iron',180,None,None,(1000,1180),92,(0,3.9)),
+     'tri':(P['tri'],'iron',64,None,None,(800,1100),90,(.1,3.4)),
+     'abs':(P['abs'],'iron',-10,None,None,(940,1150),90,(0,3.4)),
+     'phyb':(P['phy'],'physique',196,'shorts',None,(900,1250),80,(0,2.5)),
+     'tape':(P['lat'],'iron',0,None,'tape',(1000,1100),92,(0,3.6)),
     }
 def run(a,P,name,k=1.,seed=1,spec=None):
     sp,div,yaw,wear,ex,(w,h),s,(cx,cy)=J(a,P)[name]; sp=spec or sp; extra=None
@@ -55,7 +59,7 @@ def film(a,P,ts,w,h,s,c,seed0=1):
         sc=build(a,sp,res=700); out.append(np.clip(paint(sc,'iron',w,h,s,*c,seed0+i),0,255).astype(np.uint8))
     return out
 if __name__=='__main__':
-    t0=time.time(); a=Man(cut=(.3,.6,.75)); P=POSES(a)
+    t0=time.time(); a=Man(high=float(os.environ.get('HIGH','.85')),cut=(.3,.6,.75)); P=POSES(a)
     if sys.argv[1]=='film':
         TS=[0,-.05,-.1,.1,.34,.6,.82,.97,1.05,1.02,1,1,1]; k,n=int(sys.argv[2]),int(sys.argv[3]); 
         for i in range(k,len(TS),n): cv2.imwrite(f'out/film{i:02d}.png',film(a,P,[TS[i]],760,860,60,(0,4.35),i*3+1)[0]); print('film',i,round(time.time()-t0,1),flush=True)

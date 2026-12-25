@@ -28,11 +28,11 @@ const fill = (saved) => ({
   coach: { goal: "muscle", level: "inter", days: 4, mins: 60, equip: "gym", focus: [], avoid: [], ...obj(saved.coach) }, coachPlan: saved.coachPlan || null,
   food: obj(saved.food).v === 2 && obj(saved.food.items, null) ? saved.food : { v: 2, day: "", items: {} },
   alerts: { shows: true, results: true, follow: true, news: true, ...obj(saved.alerts) },
-  skin: saved.skin === "chalk" ? "chalk" : "iron", quiz: obj(saved.quiz), replay: obj(saved.replay), duels: obj(saved.duels), rpAt: obj(saved.rpAt), unsent: obj(saved.unsent), meal: obj(saved.meal), orm: obj(saved.orm), fat: obj(saved.fat), marks: obj(saved.marks), brand: saved.brand || "",
+  skin: saved.skin === "chalk" ? "chalk" : "iron", quiz: obj(saved.quiz), replay: obj(saved.replay), duels: obj(saved.duels), rpAt: obj(saved.rpAt), unsent: obj(saved.unsent), meal: obj(saved.meal), orm: obj(saved.orm), fat: obj(saved.fat), marks: obj(saved.marks), lifts: obj(saved.lifts), gymDays: obj(saved.gymDays), eaten: obj(saved.eaten), posing: obj(saved.posing), brand: saved.brand || "",
 });
 export const S = fill(saved);
 /* "delete what this phone keeps": everything goes except the language, the look and the country */
-export const forget = () => { const k = { lang: S.lang, skin: S.skin, countryManual: S.countryManual, country: S.country, langSet: true, suDone: true, brand: S.brand }; Object.keys(S).forEach((x) => delete S[x]); Object.assign(S, fill(k)); save(); };
+export const forget = () => { const k = { lang: S.lang, skin: S.skin, countryManual: S.countryManual, country: S.country, langSet: true, suDone: true, brand: S.brand }; Object.keys(S).forEach((x) => delete S[x]); Object.assign(S, fill(k)); try { indexedDB.deleteDatabase("bb365-photos"); } catch { /* no photo store */ } save(); };
 /* Lives only while the app is open. */
 export const V = { sheet: null, toast: null, asOf: PREVIEW ? read("tm") || 0 : 0, perms: null, online: true };
 
@@ -69,7 +69,8 @@ export const month = (i) => MON[i][L()];
 const part = (iso) => iso.split("-").map(Number);
 export const fDate = (iso, yr = true) => { if (!iso) return ""; const [y, m, d] = part(iso); return ar() ? `${d} ${month(m - 1)}${yr ? " " + y : ""}` : `${month(m - 1)} ${d}${yr ? ", " + y : ""}`; };
 export const fRange = (a, b, yr = true) => { if (!b || a === b) return fDate(a, yr); const [y, m, d] = part(a), [, m2, d2] = part(b); return m === m2 ? (ar() ? `${d}–${d2} ${month(m - 1)}${yr ? " " + y : ""}` : `${month(m - 1)} ${d}–${d2}${yr ? ", " + y : ""}`) : `${fDate(a, false)} – ${fDate(b, yr)}`; };
-export const wday = (iso) => WD[new Date(iso + "T12:00:00Z").getUTCDay()][L()];
+export const wdayN = (n) => WD[n % 7][L()];
+export const wday = (iso) => wdayN(new Date(iso + "T12:00:00Z").getUTCDay());
 export const daysTo = (iso) => Math.round((gulf(iso) - gulf(today())) / DAY);
 export const inDays = (iso) => { const n = daysTo(iso); return n < 0 ? "" : n === 0 ? t("Today", "اليوم") : n === 1 ? t("Tomorrow", "غدًا") : t(`In ${n} days`, n === 2 ? "بعد يومين" : `بعد ${nDays(n)}`); };
 export const ago = (ts) => { const s = Math.max(0, (now() - ts) / 1000); const u = (n, a, e) => (ar() ? `قبل ${cnt(n, a, e)}` : `${cnt(n, a, e)} ago`);
