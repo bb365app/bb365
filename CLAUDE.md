@@ -14,18 +14,22 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
 - Clubs and Shop are **hidden and empty** (owner, Dec 1 and Dec 5, 2026: no sample clubs or products; he adds real ones only after signing with them). He manages them himself in Admin panel > Clubs and shop (permission `partners`, tables `clubs`, `products`, `app_flags` and storage bucket `partners` in `supabase/step8_clubs_shop.sql`). The Clubs and Shop tabs appear only when he switches them on there; until then the bar has 4 tabs and old links go Home. No payments yet: "Contact the club" and "Buy" open the partner's own link.
 - Prices: KD for Kuwait, SAR for Saudi Arabia; country is detected from the phone's time zone and can be changed in Profile.
 - Welcome flow: animated logo and stage light, then Create account / Sign in (English), then language choice last. Accounts are real (owner, Dec 4, 2026): email + password through Supabase project `rnjljbtpxdbvomiklrpf` (Europe). Tables and rules are in `supabase/*.sql` (the owner pastes them in Supabase > SQL Editor). Predictions sync to the `predictions` table and lock per the `shows` table. "Confirm email" is off because the free mailer only sends to the owner. Only the publishable key lives in the app; never ask for or store the secret key.
-- Tools page: two-column grid of gold drawings.
+- Tools page: plain gold line icons on simple cards, no drawings and no pictures (owner, Dec 29, 2026: "natural, like other apps"; kept until he asks to change it).
 - Featured athletes: عشوي العنزي (@3shwe) and بدران (@vbadrann). Featured clubs: SHPOOOV and OXYGEN.
 
 ## How the code is laid out
-- `src/template.html` is the whole app (vanilla JS single page: `SCREENS`, state `S` in localStorage key `bb365-demo-v2`, `data-act` → `ACT` click handlers, hash routing). The English UI is translated by the `AR` dictionary and `AR_RX` patterns. `src/img/` holds the pictures.
-- `index.html` in the root is **built**; never edit it by hand. After changing `src/template.html`:
+- **`next/` is the live app since Dec 29, 2026** (approved by the owner). Preact + esbuild, plain CSS: `next/src/js`, `next/src/css` (joined in name order, `z-look.css` last), icons listed in `next/src/icons.txt`. Every text is written as `t("English", "Arabic")`.
   ```
-  python3 src/build.py src/template.html src/img /tmp/bb365_page.html /tmp/bb365_standalone.html
-  python3 src/make_site.py /tmp/bb365_page.html index.html
+  cd next && npm ci
+  LIVE_DATA=$(cd .. && pwd) node build.mjs                   # next/dist: the published site (real accounts)
+  LIVE_DATA=$(cd .. && pwd) node build.mjs --preview --dev   # next/preview: same app with a test server in the browser
   ```
-  Then open it in a phone-sized browser (390x844) in both English and Arabic and check there are no page errors.
-- Data files the app reads when hosted (no rebuild needed):
+  Neither folder is committed; the publish workflow builds `next/dist` itself. Check phone size (390x844) and computer size, Arabic and English.
+- `next/data/` is the app's own data. `people.json` and `race.json` are written by `next/scripts/make_data.py` from `season.json` (official results), `olympia.json` (official standings) and the root `athletes.json`; the hourly workflow runs them. Arabic names: `next/scripts/names_ar.txt`, then `make_names.py`.
+- `next/supabase/step9_leagues_and_scores.sql`: friend leagues, opening and scoring rounds, and public reading of what the team adds. The owner runs it himself.
+- What the visitor saved on the phone (localStorage `bb365-demo-v2`, session `bb365-sb`) is shared with the old app: keep the keys.
+- **The old app** is `src/template.html` with the built `index.html` in the root. It is no longer published, and is kept so it can be brought back (put back the publish workflow of commit `736aa09`). `scripts/fetch_athletes.py` still reads `src/template.html`.
+- Data files in the root (the publish workflow copies them into the site; no code change needed):
   - `news.json` from `scripts/fetch_news.py` (hourly GitHub Action)
   - `news_ar.json` Arabic headlines by story link (filled every 4 hours by a scheduled Claude task)
   - `events.json` from `scripts/fetch_events.py`, which reads the official IFBB Pro schedule (hourly)
@@ -38,7 +42,7 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
 - `.github/workflows/publish.yml` runs the robots and publishes to GitHub Pages on every push to `main` and every hour.
 
 ## Publishing
-- **Owner's rule (Nov 26, 2026): show every change first, publish only after he says yes.** Make the change, rebuild, then show him screenshots (phone size, Arabic) and update the in-Claude preview artifact. Do NOT push app changes to `main` (the live site) until he approves in chat. Ask: "أنزله على الموقع؟"
+- **Owner's rule (Nov 26, 2026): show every change first, publish only after he says yes.** Make the change in `next/`, build the preview, then show him screenshots (phone size, Arabic) and update the in-Claude preview artifact. Do NOT push app changes to `main` (the live site) until he approves in chat. Ask: "أنزله على الموقع؟"
 Changes go live only when they reach `main`. If you worked on a branch, tell the owner in plain words how to merge the pull request (or ask him whether you may push to `main`).
 
 ## Ideas he has asked about for later

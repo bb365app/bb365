@@ -1,0 +1,42 @@
+@font-face{font-family:Head;src:url(fonts/head.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Head;src:url(fonts/head-ar.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Body;src:url(fonts/body-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/body-ar-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Body;src:url(fonts/body-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/body-ar-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Body;src:url(fonts/body-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/body-ar-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Body;src:url(fonts/body-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/body-ar-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:City;src:url(fonts/city.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:City;src:url(fonts/city-i.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+:root{--red:#d9453d;--blue:#6f9bd8;--yel:#e8b63a;--grn:#5cc98a;--wht:#f6f5f1;--ink:#14110a;--chalk:#f6f5f1;
+--bg:#0a0a0b;--s1:#151517;--s2:#1f1f22;--line:#2a2a2d;--tx:#f6f5f1;--mut:#9d9b95;--acc:#e8b63a;--bad:#ff7a70;--ok:#5cc98a;--card:#111113;--gline:#4a3c16;
+--pad:18px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--top:calc(58px + var(--safe-t));--tab:calc(64px + var(--safe-b));--dir:1;--col:760px;
+--ease:cubic-bezier(.2,.9,.25,1)}
+[data-skin=chalk]{color-scheme:light;--bg:#f7f6f2;--s1:#fff;--s2:#eceae3;--line:#dddad0;--tx:#14110a;--mut:#66625a;--acc:#8a6100;--bad:#b3141b;--ok:#0b7038;--card:#fff;--gline:#d9c48a}
+[dir=rtl]{--dir:-1}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--top) + 8px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 Body,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+h1,h2,h3,h4,p,ul,ol,figure,fieldset,dl,dd{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+h1,h2,h3,.d{font-family:Head,Body,sans-serif;font-weight:400;line-height:1.04;text-wrap:balance}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .d{line-height:1.16}
+h1{font-size:clamp(38px,10vw,64px)}h2{font-size:clamp(29px,7.4vw,40px)}h3{font-size:22px}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+img{display:block;max-width:100%}b,strong{font-weight:650}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}h1:focus,h2:focus{outline:0}
+.ic{flex:none;display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.n,.plate text{font-family:Head}.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}bdi{unicode-bidi:isolate}
+/* colour fields: the five competition plates, iron and the two skins */
+.b-red,.b-blue,.b-yel,.b-grn,.b-wht,.b-iron,.b-ink{--c:var(--s1);--on:var(--tx);--o:var(--acc)}
+.blk{position:relative;isolation:isolate;display:block;background:var(--c);color:var(--on)}
+.tex{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:soft-light;opacity:.8}
+/* the page's own colour brushed over the foot of a colour field */
+.edge::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:30px;background:var(--under,var(--bg));pointer-events:none;z-index:2}
+.fig{pointer-events:none;user-select:none;-webkit-user-select:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.08)}}@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

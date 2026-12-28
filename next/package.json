@@ -1,0 +1,7 @@
+{
+  "name": "next-app",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "dev": "node build.mjs --watch" },
+  "devDependencies": { "esbuild": "0.25.0", "preact": "10.26.4", "@phosphor-icons/core": "2.1.1", "flag-icons": "7.3.2" }
+}

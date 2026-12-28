@@ -1,0 +1,28 @@
+/* One box for everything: athletes, shows, headlines and every page of the app, in Arabic or English. */
+import { useState } from "preact/hooks";
+import { S, V, DB, ar, t, save, fDate } from "./core.js";
+import { Ic, Go, Plate, DIV, dn, Dot, Flag, Head, Find, Sec, Empty, Need } from "./ui.jsx";
+import { useDb, useNews, news, trending, calendar, divOf } from "./db.js";
+import { nm, sn, plc, cn } from "./names.js";
+import { find } from "./athletes.jsx";
+import { NewsRow } from "./home.jsx";
+
+const PAGES = () => [
+  ["coach", "robot", t("Your coach", "مدربك الذكي"), "plan workout split خطة تمرين جدول"], ["form", "video-camera", t("Form check", "تحليل الأداء"), "video curl technique فيديو تكنيك بايسبس"], ["food", "fork-knife", t("Meal planner", "مخطط الوجبات"), "calories protein macros سعرات بروتين اكل وجبه"], ["nutrition", "gauge", t("Daily needs", "احتياجك اليومي"), "calories tdee سعرات بروتين تغذيه"], ["onerm", "barbell", t("One-rep max", "أقصى وزن"), "1rm strength قوه اقصى رفعه"], ["fat", "ruler", t("Body fat", "نسبة الدهون"), "bodyfat tape دهون قياس"], ["prep", "list-checks", t("Contest prep", "التجهيز للبطولة"), "checklist peak تحضير منصه"], ["progress", "chart-line-up", t("Progress", "تقدمي"), "weight photos وزن صور"], ["studies", "books", t("Research", "الدراسات"), "science study دراسات علم"], ["facts", "lightbulb", t("Did you know?", "هل تعلم؟"), "facts معلومات"],
+  ["race", "flag-checkered", t("Road to the Olympia", "سباق الأولمبيا"), "olympia qualification points تاهل نقاط"], ["ranks", "ranking", t("Rankings", "التصنيف"), "ranking top ترتيب"], ["compare", "arrows-left-right", t("Compare two athletes", "قارن بين لاعبين"), "versus head مقارنه ضد"], ["radar", "binoculars", t("Gulf radar", "رادار الخليج"), "gulf kuwait saudi كويت سعوديه خليج مواهب"], ["live", "broadcast", t("Live centre", "المركز المباشر"), "stream live بث مباشر"], ["archive", "archive", t("Past results", "النتائج السابقة"), "results archive نتائج ارشيف"], ["champs", "crown", t("Olympia champions", "أبطال الأولمبيا"), "mr olympia winners ابطال"], ["shows", "calendar-dots", t("Calendar", "التقويم"), "events schedule بطولات جدول مواعيد"],
+  ["predict", "target", t("Predictions", "التوقعات"), "picks توقع"], ["replay", "clock-counter-clockwise", t("Practice", "التدريب"), "practice replay تدريب"], ["leagues", "users-three", t("Leagues", "الدوريات"), "friends group ربع اصدقاء دوري"], ["quiz", "question", t("Who is he?", "من هو؟"), "quiz daily سؤال لغز"], ["corner", "heart", t("My corner", "ركني"), "follow favourites متابعه مفضله"], ["prefs", "sliders-horizontal", t("Settings", "الإعدادات"), "language country theme لغه دوله مظهر"], ["sources", "seal-check", t("Our sources", "مصادرنا"), "source credibility مصدر"], ["news", "newspaper", t("Headlines", "العناوين"), "news اخبار"],
+];
+const fold = (s) => String(s).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ً-ْـ]/g, "");
+const has = (s, Q) => { const f = fold(s); return Q.every((w) => f.includes(w)); };
+
+export const Search = () => { const ok = useDb(); useNews(); const [q, set] = useState(V.sq || ""); const on = (v) => { V.sq = v; set(v); }; const Q = fold(q).split(/\s+/).filter(Boolean);
+  const pg = PAGES(), P = Q.length ? pg.filter(([, , l, w]) => has(l + " " + w, Q)) : [], A = ok && Q.length ? find(q, 12) : [], N = Q.length ? news().filter((x) => has(x.t + " " + (x.ar || ""), Q)).slice(0, 6) : [];
+  const E = ok && Q.length ? [...calendar().filter((e) => e.s >= new Date(Date.now() - 864e5).toISOString().slice(0, 10) && has(`${e.n} ${sn(e.n)} ${plc(e.p)} ${e.p}`, Q)).slice(0, 6), ...DB.people.shows.filter((s) => has(`${s.n} ${sn(s.n)} ${s.y} ${plc(s.p || "")}`, Q)).sort((a, b) => b.y - a.y || (b.s || "").localeCompare(a.s || "")).slice(0, 10)].filter((e, i, l) => l.findIndex((z) => z.id === e.id) === i).slice(0, 10) : [];
+  const none = Q.length && ok && !P.length && !A.length && !N.length && !E.length;
+  const PL = ({ list }) => <div class="pgs">{list.map(([h, i, l]) => <a key={h} href={"#" + h}><Ic n={i} f s={25} /><b>{l}</b></a>)}</div>;
+  return <><Head title={t("Search", "بحث")} /><div class="pad"><Find auto label={t("Athlete, show or tool", "لاعب أو بطولة أو أداة")} v={q} on={on} /></div>
+    {!Q.length ? <>{ok ? <Sec title={t("In the news now", "الأكثر حضورًا الآن")}><div class="hot">{trending(8).map((x) => <a key={x.a.id} href={"#athlete-" + x.a.id}><Dot d={divOf(x.a.div)} /><b class="d">{nm(x.a.name)}</b></a>)}</div></Sec> : <Need names={["people"]} />}<Sec title={t("Everything in the app", "كل ما في التطبيق")}><PL list={pg} /></Sec></>
+      : <>{!ok && <Need names={["people", "ar"]} />}{A.length > 0 && <Sec title={t("Athletes", "اللاعبون")}><div class="list">{A.map((a) => <a key={a.id} class="row" href={"#athlete-" + a.id}><Flag c={a.c} s={30} /><div><b>{nm(a.name)}</b><small>{cn(a.c)} · {dn(divOf(a.div))}</small></div><Go /></a>)}</div></Sec>}
+        {E.length > 0 && <Sec title={t("Shows", "البطولات")}><div class="list">{E.map((e) => <a key={e.id} class="row" href={"#show-" + e.id}><span class="ad n">{e.s ? +e.s.slice(8) : "–"}<i>{e.s ? fDate(e.s, false).replace(/[\d\s]/g, "") : ""}</i></span><div><b>{sn(e.n)}</b><small>{e.s ? e.s.slice(0, 4) : e.y}{e.p ? " · " + plc(e.p, 1) : ""}</small></div><Go /></a>)}</div></Sec>}
+        {P.length > 0 && <Sec title={t("In the app", "في التطبيق")}><PL list={P} /></Sec>}{N.length > 0 && <Sec title={t("Headlines", "العناوين")}><div class="nws">{N.map((x) => <NewsRow key={x.url} x={x} />)}</div></Sec>}
+        {none ? <Empty fig="curl" title={t("Nothing found", "لا نتائج")} text={t("Try fewer letters, or the English spelling.", "جرّب حروفًا أقل، أو الاسم بالإنجليزي.")} /> : null}</>}</>; };

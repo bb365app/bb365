@@ -2,6 +2,9 @@
 # - Every hour the news robot fetches the latest bodybuilding news (news.json) and the events robot
 #   reads the official IFBB Pro League schedule (events.json). The streams robot finds official live-stream
 #   links on NPC News Online for shows happening now (streams_auto.json).
+# - The season robots read the official results and the Olympia point standings; next/scripts/make_data.py joins them
+#   with athletes.json into the app's own data (next/data).
+# - The app itself is built from next/ (node next/build.mjs) into next/dist, and that folder is the site.
 # - Every change you upload (and every news update) republishes the site.
 # Run it by hand any time: GitHub → Actions → "Publish BB365" → Run workflow.
 name: Publish BB365
@@ -33,6 +36,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: next/package-lock.json
+
       - name: Fetch the latest bodybuilding news
         continue-on-error: true
         run: python scripts/fetch_news.py
@@ -49,29 +58,39 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_streams.py
 
+      - name: Read the season's official results and the Olympia standings
+        continue-on-error: true
+        working-directory: next/scripts
+        run: |
+          python fetch_season.py || true
+          python fetch_olympia.py || true
+          python make_data.py || git checkout -- ../data
+          python settle.py
+
       - name: Save news.json if it changed
         run: |
-          if git diff --quiet -- news.json events.json competitors.json && [ -z "$(git status --porcelain -- streams_auto.json)" ]; then
+          if git diff --quiet -- news.json events.json competitors.json next/data && [ -z "$(git status --porcelain -- streams_auto.json)" ]; then
             echo "No news change."
           else
             git config user.name "bb365-news-robot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add news.json events.json competitors.json streams_auto.json
+            git add news.json events.json competitors.json streams_auto.json next/data
             git commit -m "Update news and events [skip ci]"
             git pull --rebase origin main || git rebase --abort
             git push || echo "Could not save the update this hour; the site is still published."
           fi
 
-      - name: Collect the site files
+      - name: Build the app
+        working-directory: next
         run: |
-          mkdir _site
-          cp -r vendor _site/
-          cp index.html news.json news_ar.json events.json events_manual.json streams.json streams_auto.json athletes.json athletes_ar.json competitors.json foods.json og.jpg manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png _site/
+          npm ci
+          LIVE_DATA="$GITHUB_WORKSPACE" node build.mjs
+          test -s dist/index.html && test -s dist/app.js && test -s dist/data/people.json
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: next/dist
 
   deploy:
     needs: publish

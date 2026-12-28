@@ -1,0 +1,7 @@
+/* One tool: a plain icon, its name and one short line (where you stand in it, or what it does). */
+import { t } from "./core.js";
+import { Ic } from "./ui.jsx";
+const ICON = { coach: "list-checks", form: "video-camera", onerm: "barbell", posing: "person-arms-spread", food: "fork-knife", nutrition: "fire", prep: "calendar-check", progress: "chart-line-up", fat: "ruler", studies: "books", facts: "lightbulb" };
+const NAME = () => ({ coach: t("Coach", "المدرب"), form: t("Form check", "تحليل الأداء"), onerm: t("One-rep max", "الوزن الأقصى"), posing: t("Posing practice", "تدريب الوضعيات"), food: t("Food diary", "يوميات الأكل"), nutrition: t("Calories", "حاسبة السعرات"), prep: t("Contest prep", "التجهيز للبطولة"), progress: t("Progress", "تقدّمك"), fat: t("Body fat", "نسبة الدهون"), studies: t("Studies", "الدراسات"), facts: t("Facts", "معلومات") });
+const ABOUT = () => ({ coach: t("Your weekly plan", "خطة أسبوعية"), form: t("A score for every rep", "درجة لكل عدّة"), onerm: t("Your heaviest lift", "أقصى وزن لك"), posing: t("The judge calls", "الحكم ينادي"), food: t("Write down your day", "سجّل أكلك"), nutrition: t("Your daily target", "سعراتك اليومية"), prep: t("A plan up to the show", "خطة حتى البطولة"), progress: t("Weight and photos", "وزنك وصورك"), fat: t("From a tape measure", "بشريط قياس"), facts: t("With their sources", "بمصادرها") });
+export const ToolCard = ({ k, line }) => <a class="tc" href={"#" + k}><Ic n={ICON[k]} s={28} /><b>{NAME()[k]}</b><small>{line || ABOUT()[k]}</small></a>;

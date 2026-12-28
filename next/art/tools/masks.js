@@ -1,0 +1,11 @@
+// Splits every drawing into its parts, one mask each, so each part can be painted by itself.
+// node masks.js <work folder> <page url> <fonts css file> [tools] : needs "Playpen Sans Arabic" in the css (npm @fontsource/playpen-sans-arabic)
+const { chromium } = require('playwright'); const T = require('./drawings.js'), fs = require('fs'); const [out, url, font, only] = process.argv.slice(2); const ids = only ? only.split(',') : T.ids, Z = 4;
+(async () => { fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch(); const meta = {}; const css = fs.readFileSync(font, 'utf8').split('\n').filter((x) => /Playpen/.test(x)).join('\n');
+  await Promise.all(ids.map(async (id) => { const p = await b.newPage({ viewport: { width: 336, height: 224 }, deviceScaleFactor: Z }); await p.goto(url);
+    for (const L of ['ar', 'en']) { await p.setContent(`<style>${css} body{margin:0;background:transparent}</style>${T.svg(id, L)}`); await p.evaluate(() => document.fonts.load('800 30px "Playpen Sans Arabic"', 'يلا GO').then(() => document.fonts.ready));
+      const parts = await p.evaluate(() => { const E = [...document.querySelectorAll('svg path,svg rect,svg circle,svg ellipse,svg text')], out = []; window.__E = E; E.forEach((e, i) => { const g = (a) => { let n = e; while (n && n.getAttribute) { const v = n.getAttribute(a); if (v) return v; n = n.parentNode; } return null; }; const f = g('fill'), s = e.getAttribute('stroke'); if (f && f !== 'none') out.push({ i, t: 'f', c: f, tag: e.tagName }); if (s && s !== 'none') out.push({ i, t: 's', c: s, tag: e.tagName }); }); return out; });
+      for (const [n, q] of parts.entries()) { const text = q.tag === 'text'; if (L === 'en' && !text) continue;
+        await p.evaluate((q) => { window.__E.forEach((e, i) => { const on = i === q.i; e.style.fill = on && q.t === 'f' ? '#fff' : 'none'; e.style.stroke = on && q.t === 's' ? '#fff' : 'none'; }); }, q); await p.screenshot({ path: `${out}/${id}_${text ? L + '_' : ''}${n}.png`, omitBackground: true }); }
+      meta[id + '_' + L] = parts; } await p.close(); }));
+  const f = out + '/meta.json', old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : {}; fs.writeFileSync(f, JSON.stringify(Object.assign(old, meta))); console.log(Object.keys(meta).length, 'drawings split'); await b.close(); })();

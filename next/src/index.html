@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="iron">
+<head>
+<meta charset="utf-8">
+<title>{{name}}</title>
+<meta name="{{descKey}}" content="{{desc}}">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+{{icons}}
+<link rel="preload" href="fonts/head-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/body-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>body{background:#0a0a0b;margin:0}.boot{position:fixed;inset:0;display:grid;place-items:center;background:#0a0a0b;color:#e8b63a;font:italic 900 52px/1 Head,Impact,sans-serif}</style>
+<link rel="stylesheet" href="app.css?v={{v}}">
+</head>
+<body>
+<div id="app"><div class="boot" dir="ltr">{{name}}</div></div>
+<noscript>Please turn on JavaScript to open the app. · فضلًا فعّل جافاسكربت لفتح التطبيق.</noscript>
+<script type="module" src="app.js?v={{v}}"></script>
+</body>
+</html>
