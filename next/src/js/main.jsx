@@ -5,6 +5,7 @@ import { cx, Ic, Plate, Mark, Word, SheetHost, ToastHost, Loading, Empty, Btn, F
 import { BRAND } from "./brand.js";
 import { Home, Aside } from "./home.jsx";
 import { Shows, Show, Live, Archive, Champs } from "./shows.jsx";
+import { NewProsPage } from "./newpros.jsx";
 import { Athletes, Athlete, Compare, Ranks, Radar, Race } from "./athletes.jsx";
 import { Predict, Replay, Duel } from "./predict.jsx";
 import { Leagues, League } from "./leagues.jsx";
@@ -27,8 +28,8 @@ const FLOOR = Object.fromEntries(Object.entries({ tools: "Tools", coach: "Coach"
 let ADM = null; const Admin = (p) => { const [bad, set] = useState(false); useEffect(() => { if (!ADM) import("./admin.jsx").then((m) => { ADM = m; bump(); }).catch(() => set(true)); }, []); return ADM ? <ADM.Admin {...p} /> : <><div class="head" />{bad ? <Fail /> : <Loading />}</>; };
 
 const TABS = () => [["home", "house", t("Home", "الرئيسية")], ["shows", "calendar-dots", t("Shows", "البطولات")], ["predict", "target", t("Predict", "توقّع")], ["athletes", "person-arms-spread", t("Athletes", "اللاعبون")], ["tools", "barbell", t("Tools", "الأدوات")]];
-const IN = { home: 0, news: 0, live: 1, shows: 1, show: 1, archive: 1, champs: 1, predict: 2, replay: 2, leagues: 2, league: 2, quiz: 2, duel: 2, athletes: 3, athlete: 3, compare: 3, ranks: 3, radar: 3, race: 3, tools: 4, coach: 4, form: 4, food: 4, nutrition: 4, onerm: 4, posing: 4, fat: 4, prep: 4, progress: 4, studies: 4, facts: 4, clubs: 4, shop: 4 };
-const R = { home: Home, shows: Shows, show: Show, live: Live, archive: Archive, champs: Champs, athletes: Athletes, athlete: Athlete, compare: Compare, ranks: Ranks, radar: Radar, race: Race, predict: Predict, replay: Replay, duel: Duel, leagues: Leagues, league: League, quiz: Quiz, news: News, search: Search, me: Me, corner: Corner, prefs: Prefs, join: Join, sources: Sources, about: About, privacy: Privacy, terms: Terms, admin: Admin, clubs: Clubs, shop: Shop, ...FLOOR };
+const IN = { home: 0, news: 0, live: 1, shows: 1, show: 1, archive: 1, champs: 1, predict: 2, replay: 2, leagues: 2, league: 2, quiz: 2, duel: 2, athletes: 3, athlete: 3, compare: 3, ranks: 3, radar: 3, newpros: 3, race: 3, tools: 4, coach: 4, form: 4, food: 4, nutrition: 4, onerm: 4, posing: 4, fat: 4, prep: 4, progress: 4, studies: 4, facts: 4, clubs: 4, shop: 4 };
+const R = { home: Home, shows: Shows, show: Show, live: Live, archive: Archive, champs: Champs, athletes: Athletes, athlete: Athlete, compare: Compare, ranks: Ranks, radar: Radar, newpros: NewProsPage, race: Race, predict: Predict, replay: Replay, duel: Duel, leagues: Leagues, league: League, quiz: Quiz, news: News, search: Search, me: Me, corner: Corner, prefs: Prefs, join: Join, sources: Sources, about: About, privacy: Privacy, terms: Terms, admin: Admin, clubs: Clubs, shop: Shop, ...FLOOR };
 
 const Brand = ({ s = 34 }) => <a class="logo" href="#home" aria-label={BRAND().name}><Word /></a>;
 const Top = ({ name }) => { const [up, setUp] = useState(true); const f = () => { const h = document.querySelector(".hero,.shero"); setUp(!!h && scrollY < h.offsetHeight - 190); if (h && h.matches(".shero")) document.documentElement.style.setProperty("--over", getComputedStyle(h).getPropertyValue("--on")); }; useEffect(f); useEffect(() => { addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);

@@ -14,11 +14,19 @@ export const SRC = {
 /* what the team adds from the admin panel (tables in Supabase); empty until the first answer */
 export const LIVE = { streams: {}, results: {}, events: [], flags: {}, clubs: [], products: [], names: {}, locks: {}, at: 0 };
 export const fresh0 = () => { memo.at = 0; };
+/* Amateur men with a page of their own. Their placings are read by hand from the league's amateur results on NPC News Online, so they have
+   no professional rows: the rankings and the career tables never count them. Country: from the owner, the results do not print it.
+   am: [show, year, page, division, class, place] */
+const NPCW = "https://contests.npcnewsonline.com/contests/";
+const AM = [
+  { id: "ali-alhaddad", name: "Ali Alhaddad", c: "KW", div: "physique", am: [["kwq", 2025, "2025/npc_worldwide_kuwait_pro_qualifier", "physique", "F", 1], ["kwq", 2025, "2025/npc_worldwide_kuwait_pro_qualifier", "physique", "35+", 1]] },
+  { id: "bader-aldhafeeri", name: "Bader Aldhafeeri", c: "SA", div: "physique", am: [["bif", 2026, "2026/npc_worldwide_tbjp_british_international_finals", "physique", "C", 1], ["tru", 2023, "2023/npc_worldwide_tru_athlete_games", "physique", "junior", 1], ["tru", 2023, "2023/npc_worldwide_tru_athlete_games", "classic", "junior", 1], ["tru", 2023, "2023/npc_worldwide_tru_athlete_games", "physique", "B", 5], ["tru", 2023, "2023/npc_worldwide_tru_athlete_games", "classic", "B", 8]] },
+].map((a) => ({ ...a, fv: false, r: [], am: a.am.map(([k, y, u, d, cl, p]) => ({ k, y, url: NPCW + u, d, cl, p })) }));
 /* ---- people.json ---- */
 onLoad("foods", (d) => { d.by = Object.fromEntries(d.foods.map((f) => [f.id, f])); });
 onLoad("people", (d) => {
   const shows = d.contests.map(([n, y, s, p, sl, off, media, fv], i) => ({ i, m: (media || []).map((k) => d.divs[k]), fv: fv ? `https://fitnessvolt.com/bodybuilding/contests/${fv}/` : "", n, y, s, p, id: off ? sl : sl.startsWith(y + "-") || !sl ? sl || slug(n) + "-" + y : sl, slug: sl, off: !!off, url: off ? `https://www.ifbbpro.com/competition/${sl}/` : sl ? `https://fitnessvolt.com/bodybuilding/contests/${sl}/` : SRC.fv.url, src: off ? "ifbb" : "fv" }));
-  const people = new Map(d.people.map(([id, name, c, dv, fv, r]) => [id, { id, name, c, div: d.divs[dv], fv: !!fv, r }]));
+  const people = new Map(d.people.map(([id, name, c, dv, fv, r]) => [id, { id, name, c, div: d.divs[dv], fv: !!fv, r }])); AM.forEach((a) => { if (!people.has(a.id)) people.set(a.id, a); }); /* once he has a pro record, that record takes over */
   const byId = new Map(); shows.forEach((s) => { if (!byId.has(s.id) || s.off) byId.set(s.id, s); });
   return { ...d, shows, people, byId };
 });

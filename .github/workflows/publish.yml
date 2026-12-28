@@ -64,6 +64,7 @@ jobs:
         run: |
           python fetch_season.py || true
           python fetch_olympia.py || true
+          python fetch_cards.py || true
           python make_data.py || git checkout -- ../data
           python settle.py
 

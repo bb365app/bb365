@@ -15,7 +15,8 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
 - Prices: KD for Kuwait, SAR for Saudi Arabia; country is detected from the phone's time zone and can be changed in Profile.
 - Welcome flow: animated logo and stage light, then Create account / Sign in (English), then language choice last. Accounts are real (owner, Dec 4, 2026): email + password through Supabase project `rnjljbtpxdbvomiklrpf` (Europe). Tables and rules are in `supabase/*.sql` (the owner pastes them in Supabase > SQL Editor). Predictions sync to the `predictions` table and lock per the `shows` table. "Confirm email" is off because the free mailer only sends to the owner. Only the publishable key lives in the app; never ask for or store the secret key.
 - Tools page: plain gold line icons on simple cards, no drawings and no pictures (owner, Dec 29, 2026: "natural, like other apps"; kept until he asks to change it).
-- Featured athletes: عشوي العنزي (@3shwe) and بدران (@vbadrann). Featured clubs: SHPOOOV and OXYGEN.
+- Featured athletes: none (he asked to remove عشوي العنزي and بدران on Dec 28, 2026). Featured clubs: none until he signs with them.
+- Ali Alhaddad (Kuwait) and Bader Aldhafeeri (Saudi Arabia) have athlete pages built from official amateur results (`AM` in `next/src/js/db.js`). No pro card is on record for them: never list them as professionals or count them in the pro rankings. He did not want a separate amateur list.
 
 ## How the code is laid out
 - **`next/` is the live app since Dec 29, 2026** (approved by the owner). Preact + esbuild, plain CSS: `next/src/js`, `next/src/css` (joined in name order, `z-look.css` last), icons listed in `next/src/icons.txt`. Every text is written as `t("English", "Arabic")`.
@@ -39,6 +40,8 @@ BB365 is a men's bodybuilding app for Kuwait and Saudi Arabia, in the spirit of 
   - `competitors.json` official competitor lists and results of the next shows, read hourly from each show's IFBB Pro League page by `scripts/fetch_competitors.py`. Powers the real predictions round (picks close at 00:00 Gulf time on show day, scored from the official results).
   - `foods.json` the Food calculator list, per 100 g: everyday foods from the USDA FoodData Central download (`scripts/build_foods.py`, run by hand); Gulf dishes to be added from official Gulf tables (Saudi SFDA food composition tables), each with its source.
   - `athletes_ar.json` Arabic athlete names, countries, divisions and the words inside contest names. New names the robot brings in need adding here.
+  - `next/data/cards.json` men who won a pro card, read from the league's pro card winners page by `next/scripts/fetch_cards.py` (hourly). Powers the "New professionals" page (`next/src/js/newpros.jsx`).
+  - Wrong countries in the Fitness Volt records are corrected by hand, each with its source, in `LANDS` in `next/scripts/make_data.py`.
 - `.github/workflows/publish.yml` runs the robots and publishes to GitHub Pages on every push to `main` and every hour.
 
 ## Publishing

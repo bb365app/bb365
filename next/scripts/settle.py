@@ -12,7 +12,7 @@ def bare(x):
     return [bare(v) for v in x] if isinstance(x, list) else x
 
 
-for name in ("season", "olympia", "people", "race"):
+for name in ("season", "olympia", "people", "race", "cards"):
     f = DATA / f"{name}.json"
     old = subprocess.run(["git", "show", f"HEAD:./{f.name}"], cwd=DATA, capture_output=True, text=True)
     if old.returncode:

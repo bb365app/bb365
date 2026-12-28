@@ -35,7 +35,7 @@ const ICONS = preview ? `<link rel="icon" href="img/icon.svg" type="image/svg+xm
 if (!preview) for (const f of SITE_FILES) cpSync(join(live, f), join(root, out, f));
 writeFileSync(join(root, out, "index.html"), readFileSync(join(root, "src/index.html"), "utf8").replace("{{icons}}", ICONS).replaceAll("{{v}}", v).replaceAll("{{name}}", NAME).replace("{{descKey}}", preview ? "claude:search" : "description").replaceAll("{{desc}}", DESC));
 for (const d of ["img", "fonts"]) cpSync(join(root, d), join(root, out, d), { recursive: true });
-for (const f of ["people.json", "race.json", "ar.json", "countries.json", "lineups.json", "model.json", "foods.json"]) cpSync(join(root, "data", f), join(root, out, "data", f));
+for (const f of ["people.json", "race.json", "ar.json", "cards.json", "countries.json", "lineups.json", "model.json", "foods.json"]) cpSync(join(root, "data", f), join(root, out, "data", f));
 // the live site's own data files, written by its robots
 for (const f of ["news.json", "news_ar.json", "events.json", "events_manual.json", "competitors.json", "streams.json", "streams_auto.json"]) { const s = process.env.LIVE_DATA && existsSync(join(process.env.LIVE_DATA, f)) ? join(process.env.LIVE_DATA, f) : join(live, f); cpSync(s, join(root, out, "data", f)); }
 if (existsSync(join(live, "vendor"))) cpSync(join(live, "vendor"), join(root, out, "vendor"), { recursive: true });

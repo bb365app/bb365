@@ -110,3 +110,9 @@ h1{font-size:clamp(36px,9.6vw,60px)}h2{font-size:27px}
 .plan{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px var(--pad) 0;padding:15px 17px;border-radius:16px;background:#e8b63a;color:#14110a;transition:transform .12s}.plan b{display:block;font-size:18px;line-height:1.35}.plan small{display:block;font-size:14px;color:#3d2f0a;line-height:1.45}
 @media (hover:hover){.tc:hover{border-color:var(--gline)}}
 @media (min-width:1000px){.tsec>h2{font-size:23px}}
+/* new professionals */
+.np-n{color:var(--mut);font-size:14px;margin-top:14px}.np-g{padding:22px var(--pad) 0}.np-g h2{display:flex;align-items:center;gap:9px;font-size:18px;margin-bottom:4px}.np-g h2 small{margin-inline-start:auto;color:var(--mut);font:400 13.5px/1.4 Body,sans-serif;white-space:nowrap}.np-i{color:var(--acc);flex:none}
+/* choosing a language: the man under a stage light, whole from the fists to the waist, fading out above the words */
+.wel-g button{position:relative;isolation:isolate;container-type:size;padding:24px 26px;background:radial-gradient(70% 66% at 50% 30%,#b98a2c,#6b4e19 38%,#241b0c 74%,#0f0e0c)}.wel-g button::before{display:none}.wel-g button::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 50%,rgba(15,14,12,.88) 80%,#0f0e0c)}
+.wel-g .fig,.wel-g button:first-child .fig{inset:auto;top:6cqh;left:50%;z-index:-2;opacity:1;filter:brightness(1.18) contrast(1.04);width:min(94cqw,104cqh);height:auto;max-height:none;transform:translateX(-50%)}.wel-g button:active .fig{transform:translateX(-50%) scale(1.03)}.wel-g small{max-width:none}
+@media (min-width:1000px){.wel-g button{padding:40px 44px}.wel-g .fig,.wel-g button:first-child .fig{top:9cqh;width:min(92cqw,84cqh)}.wel-g b{font-size:54px}.wel-g small{font-size:18px}}

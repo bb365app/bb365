@@ -29,6 +29,16 @@ ROOT = HERE.parent.parent
 KNOWN_AS = {"andrew-jacked": "Andrew Jacked"}  # the stage name people know
 APART = {"ahmed-mohamed"}  # one name, more than one man: one page per show
 SAME = {}  # checked by hand: two spellings, one man
+# Fitness Volt writes "United States" on many pages when it does not know the country. Checked by hand, each with where it is written
+LANDS = {"ahmad-ashkanani": "KW",  # npcnewsonline.com/ahmad-ashkanani-arnold-2017-212-winner-interviewed-by-tony-doherty/333886, and the owner
+         "mohammad-al-hababi": "KW",  # barbend.com/news/2023-dubai-pro-bodybuilding-show-results, npcnewsonline.com/2017-ifbb-kuwait-pro-competitor-list/387427
+         "sami-al-haddad": "BH",  # bahrainthisweek.com, newsofbahrain.com/bahrain/21304.html
+         "kamal-elgargni": "LY",  # fitnessvolt.com/kamal-elgargni-profile
+         "mohamed-makkawy": "EG",  # barbend.com/news/bodybuilder-mohamed-makkawy
+         "eduardo-correa": "BR",  # greatestphysiques.com/male-physiques/eduardo-correa
+         "diogo-ferreira-montenegro": "BR",  # greatestphysiques.com/male-physiques/diogo-montenegro
+         "joshua-lenartowicz": "AU",  # generationiron.com/josh-lenartowicz-profile-stats
+         "edouard-kawak": "FR"}  # en.wikipedia.org/wiki/Edward_Kawak
 TWIN = {"2026-marrakech-pro": "2026-marrekech-pro", "huanji-china-pro-hangzhou-2026": "2026-huanji-china-pro-6"}  # one show, two addresses
 # the database lists some old shows twice under two names. Each pair was compared: the same men in the same places
 ONE = {"prague-pro-championships-2015": "ifbb-evls-prague-pro-2015", "prague-pro-championships-2013": "ifbb-evl-prague-pro-2013", "ifbb-mexico-pro-2025": "2025-pharlabs-mexico-pro-am",
@@ -218,6 +228,7 @@ def main():
     for p in people.values():
         if not p["rows"]:
             continue
+        p["c"] = LANDS.get(p["id"], p["c"])
         p["rows"].sort(key=order, reverse=True)
         # his division: for a man still competing, the last two seasons with the newest counting double; for a retired one, his career
         last, votes = contests[p["rows"][0][0]][1], Counter()
