@@ -106,7 +106,9 @@ def athlete(slug):
         return None
     lines = html.unescape(re.sub(r"<[^>]+>", "\n", re.sub(r"<(script|style).*?</\1>", "", page, flags=re.S)))
     lines = "\n" + "\n".join(l.strip() for l in lines.split("\n") if l.strip()) + "\n"
-    if glance(lines, "Gender") != "Male":
+    # The site dropped the "Gender" line from its pages in December 2026. Every list here already asks for men only (gender=M);
+    # a page that still names another gender, or has any women's result, is refused.
+    if glance(lines, "Gender") not in ("", "Male"):
         return None
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, flags=re.S)
     name = clean(h1.group(1)) if h1 else slug.replace("-", " ").title()
@@ -121,7 +123,7 @@ def athlete(slug):
         p = re.search(r"#(\d+)", clean(place.group(1)))
         division = clean(div.group(1))
         if WOMEN.search(division):
-            continue
+            return None
         rows.append([int(clean(year.group(1)) or 0), clean(contest.group(1)), link.group(1) if link else "", division, int(p.group(1)) if p else None])
     if not rows:
         return None
